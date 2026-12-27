@@ -38,7 +38,7 @@ build_error.txt
 preview.log
 scratch/
 agent_keys.json
-gym_*.*
+/gym_*.*
 handoff.md
 puppeteer-test.js
 puppeteer-test.cjs
