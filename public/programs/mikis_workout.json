@@ -1,0 +1,191 @@
+{
+    "id": "mikis_workout",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "Mikis Workout",
+        "author": "Vincent",
+        "description": "A 3-day full-body workout split designed around work-life constraints, featuring a time-efficient machine-based weekday session and higher-energy quad and hip-hinge weekend sessions.",
+        "goal": "Hypertrophy",
+        "level": "Intermediate",
+        "tags": [
+            "hypertrophy",
+            "full_body",
+            "women-focus",
+            "3_day",
+            "glutes"
+        ]
+    },
+    "configuration": {
+        "duration_weeks": 1,
+        "frequency": 3
+    },
+    "weeks": [
+        {
+            "week_number": 1,
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Day 1: The Flexible Weekday (Time-Efficient, Glute/Ham Focus)",
+                    "exercises": [
+                        {
+                            "name": "Hip Thrust",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_hinge",
+                            "note": "Machine or barbell hip thrust. Keep rest periods short (~60s)."
+                        },
+                        {
+                            "name": "Leg Curl",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_accessory",
+                            "note": "Seated leg curl machine. Squeeze and control eccentric."
+                        },
+                        {
+                            "name": "Chest Press",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "upper_push",
+                            "note": "Machine chest press for stable, time-efficient horizontal pushing."
+                        },
+                        {
+                            "name": "Neutral Grip Machine Row",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "upper_pull",
+                            "note": "Neutral grip machine row or seated cable row with V-grip."
+                        },
+                        {
+                            "name": "Cable Pull-Through",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_hinge",
+                            "note": "Focus on hip hinge mechanics and forceful glute contraction at lockout."
+                        },
+                        {
+                            "name": "Hanging Leg Raise",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "9",
+                            "group": "core",
+                            "note": "Controlled cadence to technical failure."
+                        }
+                    ]
+                },
+                {
+                    "day_number": 2,
+                    "name": "Day 2: Saturday (Quad-Dominant & Compound Focus)",
+                    "exercises": [
+                        {
+                            "name": "Goblet Squat",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_squat",
+                            "note": "Dumbbell goblet squat. Elevate heels on small plates for quad focus. Rest 90-120s."
+                        },
+                        {
+                            "name": "Walking Lunge",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_squat",
+                            "note": "Dumbbell walking lunges. Maintain upright torso. Rest 90-120s."
+                        },
+                        {
+                            "name": "Dumbbell Shoulder Press",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "upper_push",
+                            "note": "Dumbbell seated shoulder press. Full range of motion. Rest 90-120s."
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "upper_pull",
+                            "note": "Wide-grip lat pulldown. Depress scapulae on descent."
+                        },
+                        {
+                            "name": "Dumbbell Lateral Raises",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "upper_isolation",
+                            "note": "Dumbbell lateral raises with strict form."
+                        },
+                        {
+                            "name": "Crunches",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "9",
+                            "group": "core",
+                            "note": "Controlled crunches to failure."
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Day 3: Sunday (Glute/Hamstring Dominant)",
+                    "exercises": [
+                        {
+                            "name": "Dumbbell Romanian Deadlift (RDL)",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_hinge",
+                            "note": "Dumbbell RDLs. Push hips back, feeling deep hamstring stretch. Rest 90-120s."
+                        },
+                        {
+                            "name": "Bulgarian Split Squat",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_squat",
+                            "note": "Dumbbell Bulgarian split squats. Lean torso slightly forward to bias glutes. Rest 90-120s."
+                        },
+                        {
+                            "name": "Cable Glute Kickbacks",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_accessory",
+                            "note": "Cable glute kickbacks at a slight 45-degree angle."
+                        },
+                        {
+                            "name": "Incline Dumbbell Press",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "upper_push",
+                            "note": "Incline dumbbell chest press with slight elbow tuck."
+                        },
+                        {
+                            "name": "Chest-Supported Dumbbell Row",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "upper_pull",
+                            "note": "Chest-supported dumbbell row on incline bench."
+                        },
+                        {
+                            "name": "Tricep Pushdown",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "upper_isolation",
+                            "note": "Tricep cable pushdowns. Keep elbows pinned at sides."
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

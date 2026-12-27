@@ -1,0 +1,306 @@
+{
+  "id": "vincents_high_frequency_hypertrophy_optimized",
+  "version": "1.1.0",
+  "metadata": {
+    "title": "Vincent's High Frequency Hypertrophy (Optimized)",
+    "author": "Vincent",
+    "level": "Advanced",
+    "goal": "Hypertrophy",
+    "description": "An optimized 5-day high-frequency hypertrophy routine structured to eliminate consecutive-day overlap, manage axial spinal loading, and maximize stimulus-to-fatigue ratio without direct bicep or anterior delt isolation.",
+    "tags": [
+      "hypertrophy",
+      "high_frequency",
+      "5_day",
+      "sfr_optimized"
+    ]
+  },
+  "configuration": {
+    "duration_weeks": 1,
+    "frequency": 5
+  },
+  "weeks": [
+    {
+      "week_number": 1,
+      "days": [
+        {
+          "day_number": 1,
+          "name": "Day 1: Upper A (Horizontal Press & Pull)",
+          "exercises": [
+            {
+              "name": "Bench Press",
+              "sets": 3,
+              "reps": "5",
+              "rpe": "9",
+              "group": "upper_push",
+              "note": "Primary mechanical tension compound; 1-2 RIR"
+            },
+            {
+              "name": "Lat Pulldown",
+              "sets": 3,
+              "reps": "6",
+              "rpe": "9",
+              "group": "upper_pull",
+              "note": "Neutral or pronated grip"
+            },
+            {
+              "name": "Pec Deck",
+              "sets": 3,
+              "reps": "7",
+              "rpe": "10",
+              "group": "upper_isolation",
+              "note": "Full stretch adduction; preserves triceps output"
+            },
+            {
+              "name": "Seated Cable Row",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "9",
+              "group": "upper_pull",
+              "note": "Wide or pronated grip for rhomboid and mid-trap focus"
+            },
+            {
+              "name": "Unilateral Cable Lateral Raise",
+              "sets": 4,
+              "reps": "8",
+              "rpe": "10",
+              "group": "upper_isolation",
+              "note": "Pulley set at wrist height for lengthened-range torque"
+            },
+            {
+              "name": "Overhead Cable Triceps Extension",
+              "sets": 3,
+              "reps": "10",
+              "rpe": "10",
+              "group": "upper_isolation",
+              "note": "Shoulder flexion to bias long head stretch"
+            },
+            {
+              "name": "Leg Raise",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "9",
+              "group": "core",
+              "note": "Focus on dynamic posterior pelvic tilt"
+            }
+          ]
+        },
+        {
+          "day_number": 2,
+          "name": "Day 2: Lower A & Posterior/Deltoid Accessory",
+          "exercises": [
+            {
+              "name": "Squat",
+              "sets": 3,
+              "reps": "5",
+              "rpe": "8",
+              "group": "lower_squat",
+              "note": "Primary axial quad compound; 2 RIR"
+            },
+            {
+              "name": "Leg Curl",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "10",
+              "group": "lower_accessory",
+              "note": "Hip flexion maximizes hamstring stretch-mediated hypertrophy"
+            },
+            {
+              "name": "Leg Extension",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "10",
+              "group": "lower_accessory",
+              "note": "Rectus femoris isolation"
+            },
+            {
+              "name": "Lateral Raise",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "10",
+              "group": "upper_isolation",
+              "note": "Strict form without trap momentum"
+            },
+            {
+              "name": "Reverse Pec Deck",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "10",
+              "group": "upper_isolation",
+              "note": "Transverse abduction for posterior deltoid"
+            },
+            {
+              "name": "Straight-Leg Calf Raise",
+              "sets": 3,
+              "reps": "10",
+              "rpe": "10",
+              "group": "lower_accessory",
+              "note": "2-second pause in full stretch to eliminate Achilles elastic recoil"
+            }
+          ]
+        },
+        {
+          "day_number": 3,
+          "name": "Day 4: Upper B (Incline Press & Chest-Supported Pull)",
+          "exercises": [
+            {
+              "name": "Incline Dumbbell Press",
+              "sets": 3,
+              "reps": "6",
+              "rpe": "9",
+              "group": "upper_push",
+              "note": "Clavicular pectoral bias"
+            },
+            {
+              "name": "V-Bar Pulldown",
+              "sets": 3,
+              "reps": "6",
+              "rpe": "9",
+              "group": "upper_pull",
+              "note": "Sagittal shoulder extension for lower lat recruitment"
+            },
+            {
+              "name": "Machine Row",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "9",
+              "group": "upper_pull",
+              "note": "Replaces Barbell Row to preserve lumbar erectors for Days 5 and 6"
+            },
+            {
+              "name": "Low-to-High Cable Fly",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "10",
+              "group": "upper_isolation",
+              "note": "High-tension adduction with zero systemic cost"
+            },
+            {
+              "name": "Unilateral Cable Lateral Raise",
+              "sets": 4,
+              "reps": "8",
+              "rpe": "10",
+              "group": "upper_isolation"
+            },
+            {
+              "name": "Cross-Body Cable Triceps Extension",
+              "sets": 3,
+              "reps": "10",
+              "rpe": "10",
+              "group": "upper_isolation",
+              "note": "Aligns cable vector with lateral and medial triceps heads"
+            },
+            {
+              "name": "Crunch",
+              "sets": 3,
+              "reps": "12",
+              "rpe": "9",
+              "group": "core",
+              "note": "Progressive lumbar spinal flexion"
+            }
+          ]
+        },
+        {
+          "day_number": 4,
+          "name": "Day 5: Lower B & Posterior Accessory",
+          "exercises": [
+            {
+              "name": "Hack Squat",
+              "sets": 3,
+              "reps": "5",
+              "rpe": "9",
+              "group": "lower_squat",
+              "note": "External back stabilization maximizes quad motor unit output"
+            },
+            {
+              "name": "Leg Curl",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "10",
+              "group": "lower_accessory"
+            },
+            {
+              "name": "Leg Extension",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "10",
+              "group": "lower_accessory"
+            },
+            {
+              "name": "Wide-Grip  Row",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "9",
+              "group": "upper_pull",
+              "note": "Rear delt and upper trap transverse extension"
+            },
+            {
+              "name": "Reverse Cable Fly",
+              "sets": 3,
+              "reps": "10",
+              "rpe": "10",
+              "group": "upper_isolation"
+            },
+            {
+              "name": "Straight-Leg Calf Raise",
+              "sets": 3,
+              "reps": "12",
+              "rpe": "10",
+              "group": "lower_accessory",
+              "note": "Full dorsiflexion stretch"
+            }
+          ]
+        },
+        {
+          "day_number": 5,
+          "name": "Day 6: Mixed Posterior Hinge & Upper C",
+          "exercises": [
+            {
+              "name": "Romanian Deadlift",
+              "sets": 3,
+              "reps": "6",
+              "rpe": "8-9",
+              "group": "lower_hinge",
+              "note": "Spinal erectors fully fresh due to chest-supported pulling on Day 4"
+            },
+            {
+              "name": "Incline Chest Press Machine",
+              "sets": 3,
+              "reps": "6",
+              "rpe": "9",
+              "group": "upper_push",
+              "note": "High motor unit recruitment with minimal axial fatigue"
+            },
+            {
+              "name": "Lat Pulldown",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "9",
+              "group": "upper_pull"
+            },
+            {
+              "name": "Seated Cable Row",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "9",
+              "group": "upper_pull"
+            },
+            {
+              "name": "Unilateral Cable Lateral Raise",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "10",
+              "group": "upper_isolation"
+            },
+            {
+              "name": "Unilateral Overhead Cable Triceps Extension",
+              "sets": 3,
+              "reps": "8",
+              "rpe": "10",
+              "group": "upper_isolation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

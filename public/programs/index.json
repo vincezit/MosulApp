@@ -1,0 +1,298 @@
+[
+    {
+        "id": "vincents_high_frequency_hypertrophy",
+        "title": "Vincent's High Frequency Hypertrophy",
+        "author": "Vincent",
+        "goal": "Hypertrophy",
+        "level": "Intermediate",
+        "weeks": 1,
+        "tags": [
+            "hypertrophy",
+            "high-frequency",
+            "5_day",
+            "full_body"
+        ],
+        "description": "A 5-day high-frequency hypertrophy routine balancing upper and lower body volume across the week."
+    },
+    {
+        "id": "valerias_custom_workout",
+        "title": "Valeria's Custom Workout",
+        "author": "Valeria",
+        "goal": "Hypertrophy",
+        "level": "Intermediate",
+        "weeks": 1,
+        "tags": [
+            "hypertrophy",
+            "aesthetic",
+            "women-focus",
+            "continuous"
+        ],
+        "description": "An every-second-day upper/lower split optimized for lat/shoulder width, posture, and a sculpted lower body."
+    },
+    {
+        "id": "mikis_workout",
+        "title": "Mikis Workout",
+        "author": "Vincent",
+        "goal": "Hypertrophy",
+        "level": "Intermediate",
+        "weeks": 1,
+        "tags": [
+            "hypertrophy",
+            "full_body",
+            "women-focus",
+            "3_day",
+            "glutes"
+        ],
+        "description": "A 3-day full-body split built around work-life constraints: a time-efficient weekday glute/ham session, plus higher-energy quad and hinge weekend workouts."
+    },
+    {
+        "id": "otskuis_plan",
+        "title": "Otskuis Plan",
+        "goal": "Hypertrophy",
+        "level": "Beginner",
+        "weeks": 2,
+        "tags": [
+            "machine",
+            "hypertrophy",
+            "beginner",
+            "rotation"
+        ],
+        "description": "A machine-based hypertrophy rotation focusing on steady 3x10 volume."
+    },
+    {
+        "id": "stronglifts_5x5",
+        "title": "StrongLifts 5x5",
+        "author": "Mehdi",
+        "level": "Beginner",
+        "goal": "Strength",
+        "tags": [
+            "barbell",
+            "beginner"
+        ],
+        "description": "Simple, effective 5x5 linear progression."
+    },
+    {
+        "id": "ppl_linear",
+        "title": "Linear PPL",
+        "author": "Reddit",
+        "level": "Intermediate",
+        "goal": "Hypertrophy",
+        "tags": [
+            "6_day",
+            "split"
+        ],
+        "description": "Push Pull Legs split for size and strength."
+    },
+    {
+        "id": "str_beg_ivysaur",
+        "title": "Ivysaur 4-4-8",
+        "goal": "Strength",
+        "level": "Beginner",
+        "weeks": 2,
+        "tags": [
+            "strength",
+            "linear",
+            "beginner"
+        ]
+    },
+    {
+        "id": "str_int_madcow",
+        "title": "Madcow 5x5",
+        "goal": "Strength",
+        "level": "Intermediate",
+        "weeks": 1,
+        "tags": [
+            "strength",
+            "5x5",
+            "intermediate"
+        ]
+    },
+    {
+        "id": "str_adv_sheiko29",
+        "title": "Sheiko #29",
+        "goal": "Strength",
+        "level": "Advanced",
+        "weeks": 4,
+        "tags": [
+            "strength",
+            "powerlifting",
+            "volume"
+        ]
+    },
+    {
+        "id": "str_spec_smolovjr",
+        "title": "Smolov Jr. (Squat)",
+        "goal": "Strength",
+        "level": "Advanced",
+        "weeks": 3,
+        "tags": [
+            "strength",
+            "squat",
+            "specialization"
+        ]
+    },
+    {
+        "id": "hyp_beg_fierce5",
+        "title": "Fierce 5 Novice",
+        "goal": "Hypertrophy",
+        "level": "Beginner",
+        "weeks": 2,
+        "tags": [
+            "hypertrophy",
+            "bodybuilding",
+            "beginner"
+        ]
+    },
+    {
+        "id": "hyp_int_gbr",
+        "title": "Lyle McDonald's GBR",
+        "goal": "Hypertrophy",
+        "level": "Intermediate",
+        "weeks": 1,
+        "tags": [
+            "hypertrophy",
+            "upper-lower",
+            "intermediate"
+        ]
+    },
+    {
+        "id": "hyp_int_phat",
+        "title": "PHAT",
+        "goal": "Hypertrophy",
+        "level": "Intermediate",
+        "weeks": 1,
+        "tags": [
+            "hypertrophy",
+            "powerbuilding",
+            "advanced"
+        ]
+    },
+    {
+        "id": "hyp_adv_doggcrapp",
+        "title": "Doggcrapp (DC)",
+        "goal": "Hypertrophy",
+        "level": "Advanced",
+        "weeks": 2,
+        "tags": [
+            "hypertrophy",
+            "hit",
+            "advanced"
+        ]
+    },
+    {
+        "id": "end_beg_c25k",
+        "title": "Couch to 5K",
+        "goal": "Endurance",
+        "level": "Beginner",
+        "weeks": 9,
+        "tags": [
+            "endurance",
+            "running",
+            "beginner"
+        ]
+    },
+    {
+        "id": "end_adv_pfitz1855",
+        "title": "Pfitzinger 18/55",
+        "goal": "Endurance",
+        "level": "Advanced",
+        "weeks": 12,
+        "tags": [
+            "endurance",
+            "marathon",
+            "advanced"
+        ]
+    },
+    {
+        "id": "kb_int_dfw",
+        "title": "Dry Fighting Weight",
+        "goal": "Hypertrophy",
+        "level": "Intermediate",
+        "weeks": 4,
+        "tags": [
+            "kettlebell",
+            "functional"
+        ]
+    },
+    {
+        "id": "kb_adv_rop",
+        "title": "Rite of Passage",
+        "goal": "Strength",
+        "level": "Advanced",
+        "weeks": 1,
+        "tags": [
+            "kettlebell",
+            "press",
+            "ladders"
+        ]
+    },
+    {
+        "id": "cal_beg_basic",
+        "title": "Start Bodyweight",
+        "goal": "Calisthenics",
+        "level": "Beginner",
+        "weeks": 1,
+        "tags": [
+            "calisthenics",
+            "bodyweight",
+            "beginner"
+        ]
+    },
+    {
+        "id": "cal_adv_statics",
+        "title": "Planche & Front Lever",
+        "goal": "Calisthenics",
+        "level": "Advanced",
+        "weeks": 1,
+        "tags": [
+            "calisthenics",
+            "statics"
+        ]
+    },
+    {
+        "id": "hyb_adv_tb_op",
+        "title": "Tactical Barbell (Op)",
+        "goal": "Hybrid",
+        "level": "Advanced",
+        "weeks": 3,
+        "tags": [
+            "hybrid",
+            "tactical"
+        ]
+    },
+    {
+        "id": "hyb_int_viada",
+        "title": "Viada Hybrid",
+        "goal": "Hybrid",
+        "level": "Intermediate",
+        "weeks": 1,
+        "tags": [
+            "hybrid",
+            "concurrent"
+        ]
+    },
+    {
+        "id": "hyb_var_vincents",
+        "title": "Vincent's Hybrid (8-Day)",
+        "goal": "Hybrid",
+        "level": "Advanced",
+        "weeks": 1,
+        "tags": [
+            "hybrid",
+            "8-day",
+            "advanced"
+        ]
+    },
+    {
+        "id": "test_12week_power",
+        "title": "12-Week Power Builder (Test)",
+        "author": "System",
+        "level": "Advanced",
+        "goal": "Strength",
+        "tags": [
+            "Test",
+            "Long Duration",
+            "Strength"
+        ]
+    }
+]

@@ -1,0 +1,283 @@
+{
+    "id": "hyp_int_phat",
+    "metadata": {
+        "title": "PHAT (Power Hypertrophy Adaptive Training)",
+        "author": "Layne Norton",
+        "description": "5-day split combining Heavy Power days with High Volume Hypertrophy days.",
+        "goal": "Hypertrophy",
+        "level": "Intermediate",
+        "source_url": "https://www.simplyshredded.com/mega-feature-layne-norton-training-series-full-powerhypertrophy-routine-updated-2011.html",
+        "tags": [
+            "hypertrophy",
+            "powerbuilding",
+            "advanced",
+            "5-day"
+        ]
+    },
+    "configuration": {
+        "days_per_week": 5,
+        "duration_weeks": 1,
+        "frequency": 5
+    },
+    "weeks": [
+        {
+            "name": "Weekly Training Block",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Upper Power",
+                    "exercises": [
+                        {
+                            "name": "Pendlay Row",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Pull Up",
+                            "sets": 2,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Dumbbell Press",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Weighted Dips",
+                            "sets": 2,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Shoulder Press",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Barbell Curl",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Skullcrusher",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 2,
+                    "name": "Lower Power",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Squat",
+                            "sets": 2,
+                            "reps": "10",
+                            "rpe": "7",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Leg Extension",
+                            "sets": 2,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Romanian Deadlift",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Leg Curl",
+                            "sets": 2,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Calf Raise",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "name": "Back & Shoulders Hypertrophy",
+                    "exercises": [
+                        {
+                            "name": "Pendlay Row",
+                            "sets": 6,
+                            "reps": "3",
+                            "rpe": "7",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Rack Pull",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Seated Row",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Dumbbell Shoulder Press",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Lateral Raise",
+                            "sets": 3,
+                            "reps": "15",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Lower Hypertrophy",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 6,
+                            "reps": "3",
+                            "rpe": "7",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Hack Squat",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Leg Press",
+                            "sets": 2,
+                            "reps": "15",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Leg Extension",
+                            "sets": 3,
+                            "reps": "15",
+                            "rpe": "9",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Romanian Deadlift",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Leg Curl",
+                            "sets": 2,
+                            "reps": "15",
+                            "rpe": "9",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "name": "Chest & Arms Hypertrophy",
+                    "exercises": [
+                        {
+                            "name": "Dumbbell Press",
+                            "sets": 6,
+                            "reps": "3",
+                            "rpe": "7",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Incline Dumbbell Press",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Chest Fly",
+                            "sets": 2,
+                            "reps": "15",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Preacher Curl",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Dumbbell Concentration Curl",
+                            "sets": 2,
+                            "reps": "15",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Tricep Extension",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Kickback",
+                            "sets": 2,
+                            "reps": "15",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

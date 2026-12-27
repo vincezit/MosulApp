@@ -1,0 +1,175 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "StrengthOpti Program Format V1",
+    "type": "object",
+    "required": [
+        "id",
+        "version",
+        "metadata",
+        "weeks"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "description": "Unique slug for the program"
+        },
+        "version": {
+            "type": "string"
+        },
+        "metadata": {
+            "type": "object",
+            "required": [
+                "title",
+                "author",
+                "level",
+                "goal"
+            ],
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "author": {
+                    "type": "string"
+                },
+                "level": {
+                    "type": "string",
+                    "enum": [
+                        "Beginner",
+                        "Intermediate",
+                        "Advanced"
+                    ]
+                },
+                "goal": {
+                    "type": "string",
+                    "enum": [
+                        "Strength",
+                        "Hypertrophy",
+                        "Endurance",
+                        "Hybrid"
+                    ]
+                },
+                "description": {
+                    "type": "string"
+                },
+                "source_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "Link to the original program source or author website"
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "configuration": {
+            "type": "object",
+            "properties": {
+                "duration_weeks": {
+                    "type": "integer"
+                },
+                "frequency": {
+                    "type": "integer"
+                }
+            }
+        },
+        "weeks": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "week_number",
+                    "days"
+                ],
+                "properties": {
+                    "week_number": {
+                        "type": "integer"
+                    },
+                    "days": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "day_number",
+                                "exercises"
+                            ],
+                            "properties": {
+                                "day_number": {
+                                    "type": "integer"
+                                },
+                                "name": {
+                                    "type": "string"
+                                },
+                                "exercises": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "required": [
+                                            "name",
+                                            "sets"
+                                        ],
+                                        "properties": {
+                                            "name": {
+                                                "type": "string"
+                                            },
+                                            "sets": {
+                                                "type": "integer"
+                                            },
+                                            "reps": {
+                                                "type": "string",
+                                                "description": "Display string like '5' or '8-12'"
+                                            },
+                                            "rpe": {
+                                                "type": "string"
+                                            },
+                                            "group": {
+                                                "type": "string"
+                                            },
+                                            "setScheme": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "reps": {
+                                                            "type": "integer"
+                                                        },
+                                                        "rpe": {
+                                                            "type": "number"
+                                                        },
+                                                        "type": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "primer",
+                                                                "work",
+                                                                "normal",
+                                                                "backoff"
+                                                            ]
+                                                        },
+                                                        "weight_type": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "percentage",
+                                                                "linear",
+                                                                "rpe"
+                                                            ]
+                                                        },
+                                                        "percent": {
+                                                            "type": "number",
+                                                            "description": "Percentage of 1RM if weight_type is percentage (e.g. 0.75)"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

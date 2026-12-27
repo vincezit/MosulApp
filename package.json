@@ -1,0 +1,92 @@
+{
+  "name": "strength-opti-app",
+  "private": true,
+  "version": "1.5.0-stable",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test:e2e": "node scratch/test_argon_e2e_suite.js",
+    "test:module2": "node scratch/test_module2_analytics.js",
+    "test:module3": "node scratch/test_module3_programs.js",
+    "test:module4": "node scratch/test_module4_workout.js",
+    "test:module5": "node scratch/test_module5_persistence.js",
+    "test:module6": "node scratch/test_module6_community.js",
+    "test:workout-db": "node scratch/test_workout_db_community.js",
+    "test:logic": "node verify_logic.js",
+    "test:calibration": "node verify_outliers.js",
+    "test:friends": "node scripts/test_friends_system.js",
+    "test:friends:live": "node scripts/test_friends_live_server.js",
+    "test:p2p:live": "node scripts/test_p2p_live_roundtrip.js",
+    "test:live-sync": "node scripts/test_live_supabase_roundtrip.js",
+    "test:security": "npm run build && node scripts/test_security_hardening.js && node scripts/test_security_postgres.js && node scripts/test_cloud_privacy.js && node scripts/test_backup_privacy.js && node scripts/test_security_ui.js && npm run test:sync && npm run test:routes && npm run test:ai-coach",
+    "test:sync": "node scripts/test_online_sync_guardrails.js",
+    "test:protocol": "node scripts/test_delta_sync.js",
+    "test:endurance": "node scripts/test_endurance_pipeline.js",
+    "test:gps": "node scripts/test_gps_engine.js",
+    "test:routes": "node scripts/test_route_compression.js",
+    "test:ai-coach": "node scripts/test_ai_coach_export.js",
+    "test:swarm": "node scripts/run_agent_swarm.js",
+    "mobile-update": "vite build && npx cap sync",
+    "build:apk": "vite build && npx cap sync && cd android && ./gradlew assembleDebug",
+    "build:release": "vite build && npx cap sync && cd android && ./gradlew bundleRelease",
+    "postinstall": "patch-package"
+  },
+  "dependencies": {
+    "@capacitor-community/keep-awake": "^8.0.0",
+    "@capacitor-community/sqlite": "^8.0.0",
+    "@capacitor/android": "^8.3.5",
+    "@capacitor/core": "^8.3.5",
+    "@capacitor/geolocation": "^8.0.0",
+    "@capacitor/preferences": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@supabase/supabase-js": "^2.112.2",
+    "clsx": "^2.1.1",
+    "dexie": "^4.3.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.555.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-leaflet": "^5.0.0",
+    "recharts": "^3.5.1",
+    "tailwind-merge": "^3.4.0",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.3.5",
+    "@electric-sql/pglite": "^0.6.4",
+    "@eslint/js": "^9.39.1",
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "autoprefixer": "^10.4.22",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "patch-package": "^8.0.1",
+    "postcss": "^8.5.6",
+    "postinstall-postinstall": "^2.1.0",
+    "puppeteer": "^26.3.0",
+    "tailwindcss": "^4.1.17",
+    "vite": "^7.3.8",
+    "vite-plugin-pwa": "^1.2.0"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "14.0.6"
+    },
+    "rimraf": {
+      "glob": "14.0.6"
+    },
+    "glob": {
+      "minimatch": "^11.0.10"
+    }
+  }
+}

@@ -1,0 +1,447 @@
+{
+    "id": "end_beg_c25k",
+    "metadata": {
+        "title": "Couch to 5K",
+        "author": "Josh Clark",
+        "description": "The classic 9-week progressive running plan to take you from sedentary to running 30 minutes continuous.",
+        "goal": "Endurance",
+        "source_url": "https://www.c25k.com/",
+        "level": "Beginner",
+        "tags": [
+            "endurance",
+            "running",
+            "beginner",
+            "couch-to-5k"
+        ]
+    },
+    "configuration": {
+        "days_per_week": 3,
+        "duration_weeks": 9,
+        "frequency": 3
+    },
+    "weeks": [
+        {
+            "name": "Week 1 (Introduction)",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Run 1",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "20min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Alt 60s Jog / 90s Walk"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Run 2",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "20min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Alt 60s Jog / 90s Walk"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Run 3",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "20min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Alt 60s Jog / 90s Walk"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 2",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Run 1",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "20min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Alt 90s Jog / 2m Walk"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Run 2",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "20min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Alt 90s Jog / 2m Walk"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Run 3",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "20min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Alt 90s Jog / 2m Walk"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 3",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Run 1",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "28min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 90s, Walk 90s, Jog 3m, Walk 3m"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Run 2",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "28min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 90s, Walk 90s, Jog 3m, Walk 3m"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Run 3",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "28min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 90s, Walk 90s, Jog 3m, Walk 3m"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 4",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Run 1",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "22min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 3m, Walk 90s, Jog 5m, Walk 2.5m, Jog 3m, Walk 90s, Jog 5m"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Run 2",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "22min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Same structure"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Run 3",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "22min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Same structure"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 5 (Crucial Week)",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Run 1",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "21min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 5m, Walk 3m, Jog 5m, Walk 3m, Jog 5m"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Run 2",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "21min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 8m, Walk 5m, Jog 8m"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Run 3",
+                    "exercises": [
+                        {
+                            "name": "Continuous Run",
+                            "sets": 1,
+                            "reps": "20min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 20 mins continuous"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 6",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Run 1",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "24min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 5m, Walk 3m, Jog 8m, Walk 3m, Jog 5m"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Run 2",
+                    "exercises": [
+                        {
+                            "name": "Run/Walk Intervals",
+                            "sets": 1,
+                            "reps": "20min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 10m, Walk 3m, Jog 10m"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Run 3",
+                    "exercises": [
+                        {
+                            "name": "Continuous Run",
+                            "sets": 1,
+                            "reps": "22min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 22 mins continuous"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 7",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Run 1",
+                    "exercises": [
+                        {
+                            "name": "Continuous Run",
+                            "sets": 1,
+                            "reps": "25min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 25 mins continuous"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Run 2",
+                    "exercises": [
+                        {
+                            "name": "Continuous Run",
+                            "sets": 1,
+                            "reps": "25min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 25 mins continuous"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Run 3",
+                    "exercises": [
+                        {
+                            "name": "Continuous Run",
+                            "sets": 1,
+                            "reps": "25min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 25 mins continuous"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 8",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Run 1",
+                    "exercises": [
+                        {
+                            "name": "Continuous Run",
+                            "sets": 1,
+                            "reps": "28min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 28 mins continuous"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Run 2",
+                    "exercises": [
+                        {
+                            "name": "Continuous Run",
+                            "sets": 1,
+                            "reps": "28min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 28 mins continuous"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Run 3",
+                    "exercises": [
+                        {
+                            "name": "Continuous Run",
+                            "sets": 1,
+                            "reps": "28min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 28 mins continuous"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 9 (Graduation)",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Run 1",
+                    "exercises": [
+                        {
+                            "name": "Continuous Run",
+                            "sets": 1,
+                            "reps": "30min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 30 mins continuous"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Run 2",
+                    "exercises": [
+                        {
+                            "name": "Continuous Run",
+                            "sets": 1,
+                            "reps": "30min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 30 mins continuous"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Run 3",
+                    "exercises": [
+                        {
+                            "name": "Continuous Run",
+                            "sets": 1,
+                            "reps": "30min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "Jog 30 mins continuous"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,88 @@
+{
+    "id": "kb_int_dfw",
+    "metadata": {
+        "title": "Dry Fighting Weight (DFW)",
+        "author": "Geoff Neupert",
+        "description": "Double Kettlebell program. Auto-regulated 30 minute time blocks. Clean & Press + Front Squat.",
+        "goal": "Hypertrophy",
+        "level": "Intermediate",
+        "tags": [
+            "kettlebell",
+            "functional",
+            "time-boxed",
+            "auto-regulation"
+        ]
+    },
+    "configuration": {
+        "days_per_week": 3,
+        "duration_weeks": 4,
+        "frequency": 3
+    },
+    "weeks": [
+        {
+            "name": "Week 1",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Ladders (1,2,3)",
+                    "exercises": [
+                        {
+                            "name": "Double KB Clean & Press",
+                            "sets": 1,
+                            "reps": "30min",
+                            "type": "amrap",
+                            "note": "Ladders 1,2,3 reps. Rest as needed."
+                        },
+                        {
+                            "name": "Double KB Front Squat",
+                            "sets": 1,
+                            "reps": "30min",
+                            "type": "amrap",
+                            "note": "Perform after C&P set. Match reps."
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Sets of 1",
+                    "exercises": [
+                        {
+                            "name": "Double KB Clean & Press",
+                            "sets": 1,
+                            "reps": "30min",
+                            "type": "amrap",
+                            "note": "Sets of 1 rep. Focus on power."
+                        },
+                        {
+                            "name": "Double KB Front Squat",
+                            "sets": 1,
+                            "reps": "30min",
+                            "type": "amrap",
+                            "note": "Sets of 1 rep."
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Ladders (1,2,3)",
+                    "exercises": [
+                        {
+                            "name": "Double KB Clean & Press",
+                            "sets": 1,
+                            "reps": "30min",
+                            "type": "amrap",
+                            "note": "Ladders 1,2,3 reps."
+                        },
+                        {
+                            "name": "Double KB Front Squat",
+                            "sets": 1,
+                            "reps": "30min",
+                            "type": "amrap",
+                            "note": "Match reps."
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

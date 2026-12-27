@@ -1,0 +1,214 @@
+{
+    "id": "hyb_var_vincents",
+    "metadata": {
+        "title": "Vincent's Hybrid (8-Day)",
+        "author": "Vincent",
+        "description": "An 8-day hybrid cycle focusing on maximal neural drive and posterior chain hypertrophy. Features heavy S/B/D days mixed with technical and variational work.",
+        "goal": "Hybrid",
+        "level": "Advanced",
+        "tags": [
+            "hybrid",
+            "strength",
+            "hypertrophy",
+            "8-day-split",
+            "advanced"
+        ]
+    },
+    "configuration": {
+        "days_per_week": "Variable (8-Day Cycle)",
+        "duration_weeks": 1,
+        "frequency": 5
+    },
+    "weeks": [
+        {
+            "name": "8-Day Microcycle",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Squat (Heavy) / Bench (Heavy)",
+                    "exercises": [
+                        {
+                            "name": "Low Bar Squat",
+                            "sets": 4,
+                            "reps": "1,3,3,3",
+                            "rpe": "8,8.5,8.5,8.5",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 4,
+                            "reps": "1,3,3,3",
+                            "rpe": "8,9,9,9",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Lateral Raise",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Tricep Pushdown",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Leg Raises",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "core"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 2,
+                    "name": "Rest",
+                    "exercises": []
+                },
+                {
+                    "day_number": 3,
+                    "name": "Deadlift (Heavy) / Pull",
+                    "exercises": [
+                        {
+                            "name": "Deadlift",
+                            "sets": 3,
+                            "reps": "1,2,2",
+                            "rpe": "8,8.5,8.5",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Cable Row",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "9",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "9",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Preacher Curl",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "name": "Rest",
+                    "exercises": []
+                },
+                {
+                    "day_number": 5,
+                    "name": "Squat (Tech) / Bench (Vol)",
+                    "exercises": [
+                        {
+                            "name": "Squat (Technical/Speed)",
+                            "sets": 4,
+                            "reps": "4",
+                            "rpe": "6",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press (Larson/Feet Up)",
+                            "sets": 3,
+                            "reps": "6",
+                            "rpe": "7.5",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Lateral Raise",
+                            "sets": 4,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Tricep Pushdown",
+                            "sets": 4,
+                            "reps": "15",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Cable Crunch",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "core"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "name": "Deadlift (Var) / Pull",
+                    "exercises": [
+                        {
+                            "name": "Deadlift Variation",
+                            "sets": 3,
+                            "reps": "3",
+                            "rpe": "7",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Chest Supported Row",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "9",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Preacher Curl",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 7,
+                    "name": "Bench (Heavy Var) / Squat (Med)",
+                    "exercises": [
+                        {
+                            "name": "Bench Variation",
+                            "sets": 4,
+                            "reps": "1,4,4,4",
+                            "rpe": "8,8.5,8.5,8.5",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Squat (Pause / Tempo 3-0-0)",
+                            "sets": 3,
+                            "reps": "3",
+                            "rpe": "7",
+                            "group": "lower_squat"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 8,
+                    "name": "Rest",
+                    "exercises": []
+                }
+            ]
+        }
+    ]
+}

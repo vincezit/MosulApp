@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrengthOpti - Granular Exercise Profiler</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #38bdf8;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-weight: 900;
+    }
+
+    p.subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin-top: -1.5rem;
+      margin-bottom: 2rem;
+      font-family: monospace;
+    }
+
+    .card {
+      background-color: #1e293b;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2rem;
+      height: 600px;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Granular Muscle & Systemic Profiler</h1>
+    <p class="subtitle">Comparing relative Autonomic footprints across Key Lifts.</p>
+
+    <div class="card" style="height: 400px;">
+      <canvas id="systemicChart"></canvas>
+    </div>
+
+    <div class="card" style="height: 600px;">
+      <canvas id="muscleChart"></canvas>
+    </div>
+  </div>
+
+  <script>
+    // New Vector Data Structure
+    const data = [
+      { name: "Squat", muscles: { quads: 60, glutes: 20, hamstrings: 10, calves: 10 }, cns: 1.2, axial: 1.5 },
+      { name: "Front Squat", muscles: { quads: 80, glutes: 10, core: 10 }, cns: 1.0, axial: 1.2 },
+      { name: "Deadlift", muscles: { hamstrings: 40, glutes: 30, erectors: 20, lats: 10 }, cns: 1.5, axial: 2.0 },
+      { name: "RDL", muscles: { hamstrings: 60, glutes: 30, erectors: 10 }, cns: 1.0, axial: 1.4 },
+      { name: "Bench Press", muscles: { chest: 70, triceps: 20, front_delt: 10 }, cns: 0.6, axial: 0.0 },
+      { name: "Incline Bench", muscles: { chest: 60, front_delt: 30, triceps: 10 }, cns: 0.6, axial: 0.0 },
+      { name: "Overhead Press", muscles: { front_delt: 60, side_delt: 20, triceps: 20 }, cns: 0.7, axial: 0.5 },
+      { name: "Pull Up", muscles: { lats: 60, biceps: 30, rhomboids: 10 }, cns: 0.6, axial: 0.1 },
+      { name: "Barbell Row", muscles: { lats: 40, rhomboids: 30, erectors: 20, biceps: 10 }, cns: 0.8, axial: 0.8 },
+      { name: "Bicep Curl", muscles: { biceps: 100 }, cns: 0.1, axial: 0.0 },
+      { name: "Tricep Extension", muscles: { triceps: 100 }, cns: 0.1, axial: 0.0 },
+      { name: "Lateral Raise", muscles: { side_delt: 100 }, cns: 0.1, axial: 0.0 }
+    ];
+
+    // Auto-normalize function for charts
+    const normalize = (musclesObj) => {
+      let sum = 0;
+      for (let m in musclesObj) sum += musclesObj[m];
+      const res = {};
+      for (let m in musclesObj) res[m] = (musclesObj[m] / sum) * 100;
+      return res;
+    };
+
+    // Extract all unique muscles
+    const allMusclesSet = new Set();
+    data.forEach(item => {
+      const norm = normalize(item.muscles);
+      item.normalizedMuscles = norm;
+      Object.keys(norm).forEach(m => allMusclesSet.add(m));
+    });
+    const allMuscles = Array.from(allMusclesSet);
+
+    // Color Palette
+    const colors = [
+      '#f87171', '#fb923c', '#fbbf24', '#a3e635', '#4ade80',
+      '#2dd4bf', '#22d3ee', '#38bdf8', '#818cf8', '#c084fc',
+      '#e879f9', '#f472b6', '#fb7185'
+    ];
+
+    // 1. Systemic & Axial Chart
+    const sysCtx = document.getElementById('systemicChart').getContext('2d');
+    new Chart(sysCtx, {
+      type: 'bar',
+      data: {
+        labels: data.map(d => d.name),
+        datasets: [
+          {
+            label: 'CNS (Systemic) Multiplier',
+            data: data.map(d => d.cns),
+            backgroundColor: '#a855f7',
+            borderRadius: 4
+          },
+          {
+            label: 'Axial (Spinal) Factor',
+            data: data.map(d => d.axial),
+            backgroundColor: '#ef4444',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: { display: true, text: 'Neural & Spinal Tax Breakdown', color: '#f8fafc' },
+          legend: { labels: { color: '#94a3b8' } }
+        },
+        scales: {
+          x: { ticks: { color: '#94a3b8' } },
+          y: { ticks: { color: '#94a3b8' }, title: { display: true, text: 'Multiplier', color: '#94a3b8' } }
+        }
+      }
+    });
+
+    // 2. Normalized Muscle Footprint Stacked Bar
+    const muscleDatasets = allMuscles.map((muscle, idx) => {
+      return {
+        label: muscle,
+        data: data.map(d => d.normalizedMuscles[muscle] || 0),
+        backgroundColor: colors[idx % colors.length]
+      };
+    });
+
+    const musCtx = document.getElementById('muscleChart').getContext('2d');
+    new Chart(musCtx, {
+      type: 'bar',
+      data: {
+        labels: data.map(d => d.name),
+        datasets: muscleDatasets
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        indexAxis: 'y',
+        plugins: {
+          title: { display: true, text: 'Muscle Recruitment Vector (Normalized %)', color: '#f8fafc' },
+          legend: { position: 'right', labels: { color: '#94a3b8', font: { size: 10 } } }
+        },
+        scales: {
+          x: {
+            stacked: true,
+            max: 100,
+            ticks: { color: '#94a3b8' },
+            title: { display: true, text: 'Percentage Contribution', color: '#94a3b8' }
+          },
+          y: {
+            stacked: true,
+            ticks: { color: '#f8fafc' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

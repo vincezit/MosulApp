@@ -1,0 +1,262 @@
+{
+    "id": "end_adv_pfitz1855",
+    "metadata": {
+        "title": "Pfitzinger 18/55 (12-Week Peak)",
+        "author": "Pete Pfitzinger",
+        "description": "A truncated 12-week block based on Advanced Marathoning. Peaks at 55 miles/week. Includes MLRs and Threshold work.",
+        "goal": "Endurance",
+        "level": "Advanced",
+        "tags": [
+            "endurance",
+            "marathon",
+            "advanced",
+            "pfitz"
+        ]
+    },
+    "configuration": {
+        "days_per_week": 6,
+        "duration_weeks": 12,
+        "frequency": 6
+    },
+    "weeks": [
+        {
+            "name": "Week 1 (Base)",
+            "days": [
+                {
+                    "day_number": 2,
+                    "name": "General Aerobic",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "8mi",
+                            "type": "run",
+                            "rpe": "6"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Medium Long Run",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "11mi",
+                            "type": "run",
+                            "rpe": "7"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "name": "Recovery",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "4mi",
+                            "type": "run",
+                            "rpe": "4"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Lactate Threshold",
+                    "exercises": [
+                        {
+                            "name": "LT Run",
+                            "sets": 1,
+                            "reps": "9mi",
+                            "type": "run",
+                            "rpe": "8",
+                            "note": "4mi @ LT Pace"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "name": "Recovery",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "4mi",
+                            "type": "run",
+                            "rpe": "4"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 7,
+                    "name": "Long Run",
+                    "exercises": [
+                        {
+                            "name": "Long Run",
+                            "sets": 1,
+                            "reps": "13mi",
+                            "type": "run",
+                            "rpe": "7"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 6 (Peak Volume)",
+            "days": [
+                {
+                    "day_number": 2,
+                    "name": "General Aerobic",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "8mi",
+                            "type": "run",
+                            "rpe": "6"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Medium Long Run",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "12mi",
+                            "type": "run",
+                            "rpe": "7"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "name": "Recovery",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "5mi",
+                            "type": "run",
+                            "rpe": "4"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Lactate Threshold",
+                    "exercises": [
+                        {
+                            "name": "LT Run",
+                            "sets": 1,
+                            "reps": "10mi",
+                            "type": "run",
+                            "rpe": "8",
+                            "note": "5mi @ LT Pace"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "name": "Recovery",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "5mi",
+                            "type": "run",
+                            "rpe": "4"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 7,
+                    "name": "Long Run",
+                    "exercises": [
+                        {
+                            "name": "Long Run",
+                            "sets": 1,
+                            "reps": "18mi",
+                            "type": "run",
+                            "rpe": "7"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 12 (Taper/Race)",
+            "days": [
+                {
+                    "day_number": 2,
+                    "name": "Recovery",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "5mi",
+                            "type": "run",
+                            "rpe": "5"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Dress Rehearsal",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "7mi",
+                            "type": "run",
+                            "rpe": "7",
+                            "note": "2mi @ MP"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "name": "Recovery",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "4mi",
+                            "type": "run",
+                            "rpe": "4"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "name": "Shakeout",
+                    "exercises": [
+                        {
+                            "name": "Run",
+                            "sets": 1,
+                            "reps": "3mi",
+                            "type": "run",
+                            "rpe": "3"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 7,
+                    "name": "MARATHON",
+                    "exercises": [
+                        {
+                            "name": "Marathon",
+                            "sets": 1,
+                            "reps": "26.2mi",
+                            "type": "run",
+                            "rpe": "10"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

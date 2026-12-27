@@ -1,0 +1,205 @@
+{
+    "id": "valerias_custom_workout",
+    "version": "1.0",
+    "metadata": {
+        "title": "Valeria's Custom Workout",
+        "author": "Valeria",
+        "description": "An elegant every-second-day split designed to sculpt lats, capped lateral deltoids, glutes, and hamstrings for an athletic figure and a visual waist taper.",
+        "goal": "Hypertrophy",
+        "level": "Intermediate",
+        "tags": [
+            "hypertrophy",
+            "aesthetic",
+            "women-focus",
+            "continuous"
+        ]
+    },
+    "configuration": {
+        "duration_weeks": 1,
+        "frequency": 3
+    },
+    "weeks": [
+        {
+            "week_number": 1,
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Upper A: Vert Pull & Shoulders",
+                    "exercises": [
+                        {
+                            "name": "Neutral Grip Lat Pulldown",
+                            "sets": 3,
+                            "reps": "10-12",
+                            "rpe": "8",
+                            "group": "upper_pull",
+                            "note": "Use V-bar or parallel grips. Focus on shoulder blade depression."
+                        },
+                        {
+                            "name": "Converging Chest Press Machine",
+                            "sets": 2,
+                            "reps": "10-12",
+                            "rpe": "8",
+                            "group": "upper_push",
+                            "note": "Baseline pushing volume for structural balance."
+                        },
+                        {
+                            "name": "Chest-Supported Row (Wide Grip)",
+                            "sets": 3,
+                            "reps": "12-15",
+                            "rpe": "9",
+                            "group": "upper_pull",
+                            "note": "Pronated grip. Drive elbows out and back."
+                        },
+                        {
+                            "name": "Cable Lateral Raises",
+                            "sets": 4,
+                            "reps": "12-15",
+                            "rpe": "9",
+                            "group": "upper_isolation",
+                            "note": "Constant tension compared to dumbbells. Ensures shoulder capping."
+                        },
+                        {
+                            "name": "Triceps Pushdown (Cable)",
+                            "sets": 3,
+                            "reps": "12-15",
+                            "rpe": "8",
+                            "group": "upper_isolation",
+                            "note": "Component of arm superset. Superset with curls."
+                        },
+                        {
+                            "name": "Incline Dumbbell Biceps Curl",
+                            "sets": 3,
+                            "reps": "12-15",
+                            "rpe": "8",
+                            "group": "upper_isolation",
+                            "note": "Superset with triceps to maximize time efficiency."
+                        }
+                    ]
+                },
+                {
+                    "day_number": 2,
+                    "name": "Rest Day",
+                    "exercises": []
+                },
+                {
+                    "day_number": 3,
+                    "name": "Lower: Glutes & Hamstrings",
+                    "exercises": [
+                        {
+                            "name": "Dumbbell Romanian Deadlift (RDL)",
+                            "sets": 4,
+                            "reps": "10-12",
+                            "rpe": "8",
+                            "group": "lower_hinge",
+                            "note": "Keep dumbbells close to thighs. Drive hips back, focusing on hamstring stretch."
+                        },
+                        {
+                            "name": "Hack Squat",
+                            "sets": 3,
+                            "reps": "10-12",
+                            "rpe": "8",
+                            "group": "lower_squat",
+                            "note": "Place feet slightly higher on the platform to emphasize glutes."
+                        },
+                        {
+                            "name": "Lying Leg Curl",
+                            "sets": 3,
+                            "reps": "12-15",
+                            "rpe": "9",
+                            "group": "lower_accessory",
+                            "note": "Keep hips pressed flat against the pad. Squeeze at the top of each rep."
+                        },
+                        {
+                            "name": "Leg Extension Machine",
+                            "sets": 2,
+                            "reps": "12-15",
+                            "rpe": "9",
+                            "group": "lower_accessory",
+                            "note": "Pause at peak contraction. Focus on controlled descent."
+                        },
+                        {
+                            "name": "Seated Calf Raise",
+                            "sets": 3,
+                            "reps": "12-15",
+                            "rpe": "9",
+                            "group": "lower_accessory",
+                            "note": "Superset with glute kickbacks. Hold stretch at bottom."
+                        },
+                        {
+                            "name": "Cable Glute Kickbacks",
+                            "sets": 3,
+                            "reps": "12-15",
+                            "rpe": "9",
+                            "group": "lower_accessory",
+                            "note": "Kick back at a 45-degree angle to target glute medius shelf."
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "name": "Rest Day",
+                    "exercises": []
+                },
+                {
+                    "day_number": 5,
+                    "name": "Upper B: Horiz Pull & Width",
+                    "exercises": [
+                        {
+                            "name": "Chest-Supported Dumbbell Row",
+                            "sets": 3,
+                            "reps": "10-12",
+                            "rpe": "8",
+                            "group": "upper_pull",
+                            "note": "Use a semi-pronated grip. Pull elbows toward hips to maximize lat engagement."
+                        },
+                        {
+                            "name": "Incline Dumbbell Press",
+                            "sets": 3,
+                            "reps": "10-12",
+                            "rpe": "8",
+                            "group": "upper_push",
+                            "note": "Set bench to a low incline (~30 degrees). Keep elbows tucked slightly."
+                        },
+                        {
+                            "name": "Cable Face Pulls (with Rope)",
+                            "sets": 3,
+                            "reps": "12-15",
+                            "rpe": "9",
+                            "group": "upper_pull",
+                            "note": "Pull rope toward nose/eyes and flare hands apart at peak contraction."
+                        },
+                        {
+                            "name": "Dumbbell Lateral Raises",
+                            "sets": 4,
+                            "reps": "12-15",
+                            "rpe": "9",
+                            "group": "upper_isolation",
+                            "note": "Tilt torso slightly forward. Raise weights in scapular plane."
+                        },
+                        {
+                            "name": "Overhead Dumbbell Triceps Extension",
+                            "sets": 3,
+                            "reps": "12-15",
+                            "rpe": "8",
+                            "group": "upper_isolation",
+                            "note": "Superset with hammer curls. Keep elbows close to head."
+                        },
+                        {
+                            "name": "Dumbbell Hammer Curl",
+                            "sets": 3,
+                            "reps": "12-15",
+                            "rpe": "8",
+                            "group": "upper_isolation",
+                            "note": "Superset with triceps extension. Focus on slow, controlled eccentric."
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "name": "Rest Day",
+                    "exercises": []
+                }
+            ]
+        }
+    ]
+}

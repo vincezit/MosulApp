@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StrengthOpti - Granular Fatigue Simulator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js CDN -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Mermaid.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+        .font-mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+        .animate-pulse-subtle { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-slate-200 font-sans p-4 md:p-8" x-data="simulator" x-init="init()">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="mb-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div>
+                <h1 class="text-4xl font-black tracking-tighter text-white mb-2">GRANULAR FATIGUE <span class="text-blue-500">SIMULATOR</span></h1>
+                <p class="text-slate-400 max-w-xl">Interactive tool to verify the normalized vector muscle maps, CNS, and Axial generation.</p>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column: Workout Simulation -->
+            <div class="lg:col-span-2 space-y-8">
+                <template x-for="(ex, exIdx) in exercises" :key="exIdx">
+                    <div class="bg-slate-900 border-l-4 border-blue-600 rounded-r-xl shadow-2xl overflow-hidden">
+                        <!-- Exercise Header -->
+                        <div class="p-6 bg-slate-900/50 border-b border-slate-800 flex justify-between items-center">
+                            <div>
+                                <div class="text-[10px] font-mono text-slate-500 mb-1" x-text="`0${exIdx + 1} // ${ex.type.toUpperCase()}`"></div>
+                                <h2 class="text-2xl font-bold text-white tracking-tight" x-text="ex.name"></h2>
+                            </div>
+                            <div class="text-right">
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Starting 1RM (kg)</label>
+                                <input type="number" x-model.number="ex.start1RM" class="w-24 bg-slate-950 border border-slate-700 rounded p-1 text-center font-bold text-blue-400 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Muscle Footprint Preview -->
+                        <div class="px-6 py-3 bg-slate-950/50 flex flex-wrap gap-3 border-b border-slate-800/50">
+                            <span class="text-[10px] font-bold text-slate-500 uppercase flex items-center">Footprint:</span>
+                            <template x-for="(perc, muscle) in normalizeMuscles(getExerciseMeta(ex.name).muscles)" :key="muscle">
+                                <span class="text-[10px] px-2 py-1 bg-slate-800 text-slate-300 rounded" x-text="`${muscle}: ${(perc * 100).toFixed(0)}%`"></span>
+                            </template>
+                            <span class="text-[10px] px-2 py-1 bg-purple-900/50 text-purple-400 rounded" x-text="`CNS: ${getExerciseMeta(ex.name).cns}x`"></span>
+                            <template x-if="getExerciseMeta(ex.name).axial > 0">
+                                <span class="text-[10px] px-2 py-1 bg-red-900/50 text-red-400 rounded" x-text="`Axial: ${getExerciseMeta(ex.name).axial}x`"></span>
+                            </template>
+                        </div>
+
+                        <!-- Sets Table -->
+                        <div class="p-6">
+                            <table class="w-full text-left">
+                                <thead>
+                                    <tr class="text-[10px] text-slate-500 uppercase tracking-widest border-b border-slate-800 pb-2">
+                                        <th class="pb-2 font-bold w-12 text-center">Set</th>
+                                        <th class="pb-2 font-bold w-1/4">Suggestion</th>
+                                        <th class="pb-2 font-bold w-20 text-center">Weight</th>
+                                        <th class="pb-2 font-bold w-16 text-center">Reps</th>
+                                        <th class="pb-2 font-bold w-16 text-center">RPE</th>
+                                        <th class="pb-2 font-bold text-right">Generated Stress</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-800/50">
+                                    <template x-for="(set, sIdx) in ex.sets" :key="sIdx">
+                                        <tr class="group hover:bg-slate-800/20 transition-colors">
+                                            <td class="py-4 text-center font-mono text-slate-600 font-bold" x-text="sIdx + 1"></td>
+                                            <td class="py-4">
+                                                <template x-if="sIdx === 0 || ex.sets[sIdx-1].weight">
+                                                    <div class="flex items-baseline gap-2">
+                                                        <span class="text-lg font-black text-white" x-text="`${calculateSuggestion(ex, sIdx).load}kg`"></span>
+                                                        <template x-if="calculateSuggestion(ex, sIdx).isDiscounted">
+                                                            <span class="text-[10px] bg-red-950 text-red-500 px-1 rounded font-bold" x-text="`-${(100 - calculateSuggestion(ex, sIdx).discount * 100).toFixed(0)}%`"></span>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </td>
+                                            <td class="py-4 text-center">
+                                                <input type="number" x-model.number="set.weight" class="w-16 bg-slate-950 border border-slate-800 rounded px-1 py-1 text-center font-mono font-bold text-white outline-none" placeholder="-">
+                                            </td>
+                                            <td class="py-4 text-center">
+                                                <input type="number" x-model.number="set.reps" class="w-12 bg-slate-950 border border-slate-800 rounded px-1 py-1 text-center font-mono font-bold text-white outline-none">
+                                            </td>
+                                            <td class="py-4 text-center">
+                                                <input type="number" step="0.5" x-model.number="set.rpe" class="w-12 bg-slate-950 border border-slate-800 rounded px-1 py-1 text-center font-mono font-bold outline-none" :class="set.rpe >= 9 ? 'text-red-400' : 'text-green-400'">
+                                            </td>
+                                            <td class="py-4 text-right">
+                                                <template x-if="set.weight && set.reps && set.rpe">
+                                                    <div class="font-mono text-sm text-slate-500 text-[10px]" x-html="renderStress(set, ex.live1RM, ex.name)"></div>
+                                                </template>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                            <button @click="resetEx(exIdx)" class="mt-4 text-[10px] font-bold text-slate-500 uppercase hover:text-red-400">Reset Exercise</button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Right Column: Summary -->
+            <div class="space-y-8">
+                <!-- Global Fatigue State -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-xl space-y-4">
+                    <h2 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-2">Aggregated Session Fatigue</h2>
+                    
+                    <div class="space-y-3">
+                        <div class="text-[10px] font-bold text-purple-400 uppercase mt-4 mb-2">Central / Systemic</div>
+                        <template x-for="(val, key) in getNonPeripheral()" :key="key">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-mono text-slate-300 uppercase" x-text="key"></span>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-32 h-2 bg-slate-950 rounded-full border border-slate-800 overflow-hidden">
+                                        <div class="h-full bg-purple-500" :style="`width: ${Math.min(100, val * 2)}%`"></div>
+                                    </div>
+                                    <span class="text-xs font-mono font-bold text-purple-400" x-text="val.toFixed(1)"></span>
+                                </div>
+                            </div>
+                        </template>
+
+                        <div class="text-[10px] font-bold text-blue-400 uppercase mt-6 mb-2">Peripheral (Muscle)</div>
+                        <template x-for="(val, key) in fatigue.peripheral" :key="key">
+                            <template x-if="val > 0.1">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-mono text-slate-300 uppercase" x-text="key"></span>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-32 h-2 bg-slate-950 rounded-full border border-slate-800 overflow-hidden">
+                                            <div class="h-full bg-blue-500" :style="`width: ${Math.min(100, val * 4)}%`"></div>
+                                        </div>
+                                        <span class="text-xs font-mono font-bold text-blue-400" x-text="val.toFixed(1)"></span>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('simulator', () => ({
+                sensitivity: 0.02,
+                kBase: 30,
+                RPE_K: 0.3,
+                V_K: 1.0,
+                
+                fatigue: {
+                    peripheral: {},
+                    cns: 0,
+                    axial: 0
+                },
+
+                database: {
+                    'back_squat': { muscles: { quads: 60, glutes: 20, hamstrings: 10, calves: 10 }, cns: 1.2, axial: 1.5 },
+                    'bench_press': { muscles: { chest: 70, triceps: 20, front_delt: 10 }, cns: 0.6, axial: 0.0 },
+                    'deadlift': { muscles: { hamstrings: 40, glutes: 30, erectors: 20, lats: 10 }, cns: 1.5, axial: 2.0 },
+                    'overhead_press': { muscles: { front_delt: 60, side_delt: 20, triceps: 20 }, cns: 0.7, axial: 0.5 },
+                    'barbell_row': { muscles: { lats: 50, rhomboids: 20, biceps: 10, erectors: 20 }, cns: 0.8, axial: 0.8 }
+                },
+
+                exercises: [
+                    { name: 'Back Squat', id: 'back_squat', type: 'strength', start1RM: 140, live1RM: 140, sets: [{ weight: null, reps: 5, rpe: 8 }, { weight: null, reps: 5, rpe: 8 }] },
+                    { name: 'Bench Press', id: 'bench_press', type: 'strength', start1RM: 100, live1RM: 100, sets: [{ weight: null, reps: 5, rpe: 8 }, { weight: null, reps: 5, rpe: 8 }] },
+                    { name: 'Deadlift', id: 'deadlift', type: 'strength', start1RM: 180, live1RM: 180, sets: [{ weight: null, reps: 5, rpe: 8 }] }
+                ],
+
+                init() {
+                    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+                    this.$watch('exercises', () => this.reevaluate(), { deep: true });
+                },
+
+                resetEx(idx) {
+                    this.exercises[idx].sets.forEach(s => s.weight = null);
+                    this.exercises[idx].live1RM = this.exercises[idx].start1RM;
+                },
+
+                getNonPeripheral() {
+                    return { CNS: this.fatigue.cns, Axial: this.fatigue.axial };
+                },
+
+                getExerciseMeta(name) {
+                    const id = name.toLowerCase().replace(' ', '_');
+                    return this.database[id] || { muscles: { unknown: 100 }, cns: 1, axial: 0 };
+                },
+
+                normalizeMuscles(musclesObj) {
+                    let sum = 0;
+                    for (let m in musclesObj) sum += musclesObj[m];
+                    const normalized = {};
+                    for (let m in musclesObj) normalized[m] = musclesObj[m] / sum;
+                    return normalized;
+                },
+
+                calculateE1RM(w, r, rpe) {
+                    return w * (1 + (r + (10 - rpe)) / this.kBase);
+                },
+
+                calculateBaseStress(weight, reps, rpe, e1RM) {
+                    const v = Math.log(reps + 1) * this.V_K;
+                    const i = weight / e1RM;
+                    const rFactor = Math.exp(rpe * this.RPE_K);
+                    return v * i * rFactor;
+                },
+
+                renderStress(set, oneRM, name) {
+                    const e1RM = this.calculateE1RM(set.weight, set.reps, set.rpe);
+                    const stress = this.calculateBaseStress(set.weight, set.reps, set.rpe, e1RM);
+                    return `Base: <span class="text-white font-bold">${stress.toFixed(1)}</span>`;
+                },
+
+                reevaluate() {
+                    this.fatigue = { peripheral: {}, cns: 0, axial: 0 };
+
+                    this.exercises.forEach(ex => {
+                        let runningMax = ex.start1RM;
+                        
+                        ex.sets.forEach(set => {
+                            if (set.weight && set.reps && set.rpe) {
+                                const e1rm = this.calculateE1RM(set.weight, set.reps, set.rpe);
+                                if (set.rpe >= 6 && e1rm > runningMax) runningMax = e1rm;
+
+                                const baseStress = this.calculateBaseStress(set.weight, set.reps, set.rpe, runningMax);
+                                const meta = this.getExerciseMeta(ex.name);
+                                
+                                const norm = this.normalizeMuscles(meta.muscles);
+                                for(let key in norm) {
+                                    this.fatigue.peripheral[key] = (this.fatigue.peripheral[key] || 0) + (baseStress * norm[key]);
+                                }
+                                this.fatigue.cns += (baseStress * meta.cns);
+                                this.fatigue.axial += (baseStress * meta.axial);
+                            }
+                        });
+                        ex.live1RM = runningMax;
+                    });
+                },
+
+                calculateSuggestion(ex, sIdx) {
+                    let runningMax = ex.start1RM;
+                    const meta = this.getExerciseMeta(ex.name);
+                    const norm = this.normalizeMuscles(meta.muscles);
+
+                    const targetSet = ex.sets[sIdx];
+                    const rpe = targetSet.rpe || 8;
+                    const reps = targetSet.reps || 5;
+                    const basis = runningMax * 1.02; 
+                    
+                    let load = basis / (1 + (reps + (10 - rpe)) / this.kBase);
+
+                    // Mock local fatigue impact checking
+                    let localFatigueAgg = 0;
+                    for(let key in norm) {
+                        localFatigueAgg += (this.fatigue.peripheral[key] || 0) * norm[key];
+                    }
+
+                    // A very basic translation of new stress scale onto the old sensitivity logic 
+                    const relevant = (localFatigueAgg) + (this.fatigue.cns * meta.cns * 0.1) + (this.fatigue.axial * meta.axial * 0.1);
+                    
+                    let discount = 1.0;
+                    let isDiscounted = false;
+                    const threshold = 15; // Adjusted threshold for new base stress scale (which often hits 20+ per set)
+
+                    if (relevant > threshold) {
+                        const delta = relevant - threshold;
+                        discount = Math.max(0.5, 1 - (delta * 0.005));
+                        if (discount < 1) {
+                            isDiscounted = true;
+                            load *= discount;
+                        }
+                    }
+
+                    return { load: Math.round(load / 2.5) * 2.5, isDiscounted, discount };
+                }
+            }));
+        });
+    </script>
+</body>
+</html>

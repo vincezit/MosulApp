@@ -1,0 +1,38 @@
+{
+  "status": "proposed v1 contract; verify against actual exercise vocabulary and asset exporter",
+  "muscleScoreRange": [0, 100],
+  "bodyWeightRange": [0, 1],
+  "bodyTargetPrefix": "muscle_",
+  "muscleOrder": ["chest", "front_delt", "side_delt", "rear_delt", "traps", "sternocleidomastoid", "biceps", "triceps", "forearms", "lats", "rhomboids", "erectors", "core", "obliques", "glutes", "quads", "hamstrings", "adductors", "calves", "abductors", "hip_flexors"],
+  "aliasSuggestions": {
+    "abs": {"core": 1},
+    "shoulders": {"front_delt": 0.34, "side_delt": 0.33, "rear_delt": 0.33},
+    "delts": {"front_delt": 0.34, "side_delt": 0.33, "rear_delt": 0.33},
+    "upper_back": {"rhomboids": 0.5, "traps": 0.3, "rear_delt": 0.2},
+    "back": {"lats": 0.5, "rhomboids": 0.25, "erectors": 0.25},
+    "arms": {"biceps": 0.4, "triceps": 0.4, "forearms": 0.2},
+    "legs": {"quads": 0.35, "hamstrings": 0.25, "glutes": 0.25, "calves": 0.15},
+    "neck": {"sternocleidomastoid": 1}
+  },
+  "legacyUpper": ["chest", "front_delt", "side_delt", "rear_delt", "traps", "sternocleidomastoid", "biceps", "triceps", "forearms", "lats", "rhomboids"],
+  "legacyLower": ["glutes", "quads", "hamstrings", "adductors", "calves", "abductors", "hip_flexors"],
+  "legacyCore": ["erectors", "core", "obliques"],
+  "faceMorphRanges": {
+    "masculine": [0,1], "feminine": [0,1], "head_square": [0,1], "head_round": [0,1],
+    "jaw_wide": [-0.4,1], "chin_strong": [-0.4,1], "cheekbones": [0,1],
+    "nose_wide": [-0.4,1], "nose_long": [-0.4,1], "eye_size": [-0.4,1],
+    "mouth_wide": [-0.4,1], "lips_full": [-0.4,1]
+  },
+  "hairIds": ["none", "short01", "short02", "short03", "short04", "bob01", "bob02", "ponytail01", "braid01", "long01", "afro01"],
+  "diagnosticProfiles": {
+    "beginner": {"all": 0},
+    "early": {"all": 0.25},
+    "balanced": {"all": 0.5},
+    "advanced": {"all": 0.75},
+    "maximum": {"all": 1},
+    "upper_only": {"all": 0, "chest": 0.9, "front_delt": 0.7, "side_delt": 0.8, "rear_delt": 0.6, "biceps": 0.8, "triceps": 0.9, "lats": 0.8, "rhomboids": 0.6, "traps": 0.7},
+    "lower_only": {"all": 0, "quads": 1, "glutes": 0.9, "hamstrings": 0.85, "calves": 0.8, "adductors": 0.7},
+    "arms_only": {"all": 0, "biceps": 1, "triceps": 0.75, "forearms": 0.7},
+    "back_only": {"all": 0, "lats": 1, "traps": 0.8, "rhomboids": 0.9, "rear_delt": 0.7, "erectors": 0.6}
+  }
+}

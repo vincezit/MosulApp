@@ -1,0 +1,426 @@
+{
+    "id": "hyb_adv_tb_op",
+    "metadata": {
+        "title": "Tactical Barbell (Operator)",
+        "author": "K. Black",
+        "description": "The Operator template. 3 Lifting days, 3 Conditioning days. Uses forced progression waves (70/80/90%).",
+        "goal": "Hybrid",
+        "level": "Advanced",
+        "tags": [
+            "hybrid",
+            "tactical",
+            "strength",
+            "conditioning"
+        ]
+    },
+    "configuration": {
+        "days_per_week": 6,
+        "duration_weeks": 3,
+        "frequency": 6
+    },
+    "weeks": [
+        {
+            "name": "Week 1 (70%)",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Strength",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "6",
+                            "weight": "70%",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "6",
+                            "weight": "70%",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Weighted Pull Up",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "6",
+                            "weight": "70%",
+                            "group": "upper_pull"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 2,
+                    "name": "Conditioning",
+                    "exercises": [
+                        {
+                            "name": "HIC (Hill Sprints)",
+                            "sets": 10,
+                            "reps": "100m",
+                            "type": "run",
+                            "group": "cardio"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Strength",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "6",
+                            "weight": "70%",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "6",
+                            "weight": "70%",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Weighted Pull Up",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "6",
+                            "weight": "70%",
+                            "group": "upper_pull"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "name": "Conditioning",
+                    "exercises": [
+                        {
+                            "name": "E (LSS Run)",
+                            "sets": 1,
+                            "reps": "45min",
+                            "type": "run",
+                            "group": "cardio"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Strength",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "6",
+                            "weight": "70%",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "6",
+                            "weight": "70%",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Weighted Pull Up",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "6",
+                            "weight": "70%",
+                            "group": "upper_pull"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "name": "Conditioning",
+                    "exercises": [
+                        {
+                            "name": "Fast Ruck",
+                            "sets": 1,
+                            "reps": "60min",
+                            "type": "run",
+                            "group": "cardio",
+                            "note": "With 30lb pack"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 2 (80%)",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Strength",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "7.5",
+                            "weight": "80%",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "7.5",
+                            "weight": "80%",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Weighted Pull Up",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "7.5",
+                            "weight": "80%",
+                            "group": "upper_pull"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 2,
+                    "name": "Conditioning",
+                    "exercises": [
+                        {
+                            "name": "HIC (Intervals)",
+                            "sets": 1,
+                            "reps": "20min",
+                            "type": "run",
+                            "group": "cardio"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Strength",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "7.5",
+                            "weight": "80%",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "7.5",
+                            "weight": "80%",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Weighted Pull Up",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "7.5",
+                            "weight": "80%",
+                            "group": "upper_pull"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "name": "Conditioning",
+                    "exercises": [
+                        {
+                            "name": "E (LSS Run)",
+                            "sets": 1,
+                            "reps": "45min",
+                            "type": "run",
+                            "group": "cardio"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Strength",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "7.5",
+                            "weight": "80%",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "7.5",
+                            "weight": "80%",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Weighted Pull Up",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "7.5",
+                            "weight": "80%",
+                            "group": "upper_pull"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "name": "Conditioning",
+                    "exercises": [
+                        {
+                            "name": "Fast Ruck",
+                            "sets": 1,
+                            "reps": "60min",
+                            "type": "run",
+                            "group": "cardio"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 3 (90%)",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Strength",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "3",
+                            "rpe": "9",
+                            "weight": "90%",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench",
+                            "sets": 3,
+                            "reps": "3",
+                            "rpe": "9",
+                            "weight": "90%",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Weighted Pull Up",
+                            "sets": 3,
+                            "reps": "3",
+                            "rpe": "9",
+                            "weight": "90%",
+                            "group": "upper_pull"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 2,
+                    "name": "Conditioning",
+                    "exercises": [
+                        {
+                            "name": "HIC (Hill Sprints)",
+                            "sets": 10,
+                            "reps": "100m",
+                            "type": "run",
+                            "group": "cardio"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Strength",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "3",
+                            "rpe": "9",
+                            "weight": "90%",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench",
+                            "sets": 3,
+                            "reps": "3",
+                            "rpe": "9",
+                            "weight": "90%",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Weighted Pull Up",
+                            "sets": 3,
+                            "reps": "3",
+                            "rpe": "9",
+                            "weight": "90%",
+                            "group": "upper_pull"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "name": "Conditioning",
+                    "exercises": [
+                        {
+                            "name": "E (LSS Run)",
+                            "sets": 1,
+                            "reps": "45min",
+                            "type": "run",
+                            "group": "cardio"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Strength",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "3",
+                            "rpe": "9",
+                            "weight": "90%",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench",
+                            "sets": 3,
+                            "reps": "3",
+                            "rpe": "9",
+                            "weight": "90%",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Weighted Pull Up",
+                            "sets": 3,
+                            "reps": "3",
+                            "rpe": "9",
+                            "weight": "90%",
+                            "group": "upper_pull"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "name": "Conditioning",
+                    "exercises": [
+                        {
+                            "name": "Fast Ruck",
+                            "sets": 1,
+                            "reps": "60min",
+                            "type": "run",
+                            "group": "cardio"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

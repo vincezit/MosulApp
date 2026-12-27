@@ -1,0 +1,297 @@
+{
+    "id": "hyp_adv_doggcrapp",
+    "metadata": {
+        "title": "Doggcrapp (DC) Training",
+        "author": "Dante Trudel",
+        "description": "Low volume, high intensity. One 'Rest-Pause' set to failure per muscle group.",
+        "goal": "Hypertrophy",
+        "level": "Advanced",
+        "tags": [
+            "hypertrophy",
+            "hit",
+            "advanced",
+            "rest-pause"
+        ]
+    },
+    "configuration": {
+        "days_per_week": 3,
+        "duration_weeks": 2,
+        "frequency": 3
+    },
+    "weeks": [
+        {
+            "name": "Week A-B-A",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Workout A",
+                    "exercises": [
+                        {
+                            "name": "Incline Bench Press",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Overhead Press",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Close Grip Bench Press",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Deadlift",
+                            "sets": 2,
+                            "reps": "6,9",
+                            "rpe": "9,9",
+                            "group": "lower_hinge"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Workout B",
+                    "exercises": [
+                        {
+                            "name": "Barbell Curl",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Hammer Curl",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Calf Raise",
+                            "sets": 1,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Leg Curl",
+                            "sets": 1,
+                            "reps": "20",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Squat",
+                            "sets": 2,
+                            "reps": "8,20",
+                            "rpe": "9,10",
+                            "group": "lower_squat"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Workout A",
+                    "exercises": [
+                        {
+                            "name": "Incline Bench Press",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Overhead Press",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Close Grip Bench Press",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Deadlift",
+                            "sets": 2,
+                            "reps": "6,9",
+                            "rpe": "9,9",
+                            "group": "lower_hinge"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week B-A-B",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Workout B",
+                    "exercises": [
+                        {
+                            "name": "Barbell Curl",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Hammer Curl",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Calf Raise",
+                            "sets": 1,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Leg Curl",
+                            "sets": 1,
+                            "reps": "20",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Squat",
+                            "sets": 2,
+                            "reps": "8,20",
+                            "rpe": "9,10",
+                            "group": "lower_squat"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Workout A",
+                    "exercises": [
+                        {
+                            "name": "Incline Bench Press",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Overhead Press",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Close Grip Bench Press",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Deadlift",
+                            "sets": 2,
+                            "reps": "6,9",
+                            "rpe": "9,9",
+                            "group": "lower_hinge"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Workout B",
+                    "exercises": [
+                        {
+                            "name": "Barbell Curl",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Hammer Curl",
+                            "sets": 1,
+                            "reps": "15",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Calf Raise",
+                            "sets": 1,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Leg Curl",
+                            "sets": 1,
+                            "reps": "20",
+                            "rpe": "10",
+                            "type": "rest-pause",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Squat",
+                            "sets": 2,
+                            "reps": "8,20",
+                            "rpe": "9,10",
+                            "group": "lower_squat"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

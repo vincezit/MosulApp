@@ -1,0 +1,437 @@
+{
+    "id": "str_adv_sheiko29",
+    "metadata": {
+        "title": "Sheiko #29 (Prep Cycle)",
+        "author": "Boris Sheiko",
+        "description": "A high-volume, sub-maximal program typical of Soviet programming. Focuses on motor learning and accumulated fatigue.",
+        "goal": "Strength",
+        "level": "Advanced",
+        "tags": [
+            "strength",
+            "powerlifting",
+            "volume",
+            "russian"
+        ]
+    },
+    "configuration": {
+        "days_per_week": 3,
+        "duration_weeks": 4,
+        "frequency": 3
+    },
+    "weeks": [
+        {
+            "name": "Week 1 (Introduction)",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Day 1",
+                    "exercises": [
+                        {
+                            "name": "Bench Press",
+                            "sets": 5,
+                            "reps": "5,4,4,3,3",
+                            "rpe": "5,6,6,7,7.5",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Squat",
+                            "sets": 5,
+                            "reps": "5,5,5,4,4",
+                            "rpe": "5,6,6,7,7",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 4,
+                            "reps": "6,6,6,6",
+                            "rpe": "6",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Dumbbell Fly",
+                            "sets": 5,
+                            "reps": "10",
+                            "rpe": "7",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Good Morning",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "7",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Day 2",
+                    "exercises": [
+                        {
+                            "name": "Deadlift",
+                            "sets": 5,
+                            "reps": "3,3,3,3,3",
+                            "rpe": "5,6,7,7,7.5",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Incline Bench Press",
+                            "sets": 4,
+                            "reps": "6",
+                            "rpe": "7",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Dips",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Rack Pull",
+                            "sets": 5,
+                            "reps": "4,4,4,3,3",
+                            "rpe": "6,7,8,8.5,8.5",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Walking Lunge",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "7",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Day 3",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 6,
+                            "reps": "5,4,4,3,3,3",
+                            "rpe": "5,6,6,7,7.5,7.5",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 6,
+                            "reps": "5,4,4,3,3,3",
+                            "rpe": "5,6,6,7,7.5,7.5",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Dumbbell Fly",
+                            "sets": 5,
+                            "reps": "10",
+                            "rpe": "7",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Good Morning",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "7",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 2 (Accumulation)",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Day 1",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 6,
+                            "reps": "5,4,3,2,2,2",
+                            "rpe": "5,6,7,8,8,8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 6,
+                            "reps": "5,4,3,2,2,2",
+                            "rpe": "5,6,7,8,8,8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Dumbbell Fly",
+                            "sets": 5,
+                            "reps": "10",
+                            "rpe": "7",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Push Up",
+                            "sets": 5,
+                            "reps": "10",
+                            "rpe": "7",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Good Morning",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "7",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Day 2",
+                    "exercises": [
+                        {
+                            "name": "Deadlift",
+                            "sets": 5,
+                            "reps": "3,3,3,3,3",
+                            "rpe": "5,6,7,7,7.5",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 5,
+                            "reps": "4,4,4,4,4",
+                            "rpe": "6,7,7,7,7",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Dumbbell Fly",
+                            "sets": 5,
+                            "reps": "10",
+                            "rpe": "7",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Rack Pull",
+                            "sets": 5,
+                            "reps": "4,4,3,3,2",
+                            "rpe": "6,7,8,8.5,9",
+                            "group": "lower_hinge"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Day 3",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 6,
+                            "reps": "5,4,3,2,2,2",
+                            "rpe": "5,6,7,8,8,8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 6,
+                            "reps": "5,4,3,2,2,2",
+                            "rpe": "5,6,7,8,8,8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Dumbbell Fly",
+                            "sets": 5,
+                            "reps": "10",
+                            "rpe": "7",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Good Morning",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "7",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 3 (Peak Load)",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Day 1",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 7,
+                            "reps": "5,4,3,3,3,3,3",
+                            "rpe": "5,6,7,8,8.5,8.5,8.5",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 7,
+                            "reps": "5,4,3,3,3,3,3",
+                            "rpe": "5,6,7,8,8.5,8.5,8.5",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Dumbbell Fly",
+                            "sets": 5,
+                            "reps": "10",
+                            "rpe": "7",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Good Morning",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "7",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Day 2",
+                    "exercises": [
+                        {
+                            "name": "Deadlift",
+                            "sets": 5,
+                            "reps": "3,3,3,2,2",
+                            "rpe": "5,6,7,8,9",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 5,
+                            "reps": "5,5,5,5,5",
+                            "rpe": "6,6,6,6,6",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Rack Pull",
+                            "sets": 4,
+                            "reps": "3,3,2,2",
+                            "rpe": "7,8,9,9.5",
+                            "group": "lower_hinge"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Day 3",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 5,
+                            "reps": "5,4,3,3,3",
+                            "rpe": "5,6,7,8,8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 6,
+                            "reps": "5,4,3,3,3,3",
+                            "rpe": "5,6,7,8,8,8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Good Morning",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "7",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week 4 (Deload)",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Day 1",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 5,
+                            "reps": "5,4,4,4,4",
+                            "rpe": "5,6,7,7,7",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 5,
+                            "reps": "5,4,4,4,4",
+                            "rpe": "5,6,7,7,7",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Dumbbell Fly",
+                            "sets": 5,
+                            "reps": "10",
+                            "rpe": "7",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Day 2",
+                    "exercises": [
+                        {
+                            "name": "Deadlift",
+                            "sets": 4,
+                            "reps": "3,3,3,3",
+                            "rpe": "5,6,7,7",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 4,
+                            "reps": "5,5,5,5",
+                            "rpe": "6,6,6,6",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Tricep Extension",
+                            "sets": 5,
+                            "reps": "10",
+                            "rpe": "7",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Day 3",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 5,
+                            "reps": "5,4,3,3,3",
+                            "rpe": "5,6,7,7.5,7.5",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 5,
+                            "reps": "5,4,4,4,4",
+                            "rpe": "5,6,7,7,7",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Good Morning",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "7",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

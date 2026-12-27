@@ -1,0 +1,138 @@
+{
+    "id": "cal_adv_statics",
+    "metadata": {
+        "title": "Planche & Front Lever Protocol",
+        "author": "Unknown",
+        "description": "Straight-Arm Strength (SAS) routine. Alternates static holds with dynamic accessory work.",
+        "goal": "Calisthenics",
+        "level": "Advanced",
+        "tags": [
+            "calisthenics",
+            "statics",
+            "planche",
+            "front-lever"
+        ]
+    },
+    "configuration": {
+        "days_per_week": 4,
+        "duration_weeks": 1,
+        "frequency": 4
+    },
+    "weeks": [
+        {
+            "name": "Standard Week",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Upper Statics",
+                    "exercises": [
+                        {
+                            "name": "Tuck Planche Hold",
+                            "sets": 5,
+                            "reps": "10s",
+                            "type": "iso",
+                            "rpe": "9",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Adv. Tuck Front Lever",
+                            "sets": 5,
+                            "reps": "10s",
+                            "type": "iso",
+                            "rpe": "9",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Planche Lean",
+                            "sets": 3,
+                            "reps": "30s",
+                            "type": "iso",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Pseudo Planche Push Up",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 2,
+                    "name": "Lower Body",
+                    "exercises": [
+                        {
+                            "name": "Pistol Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Nordic Curl",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "9",
+                            "group": "lower_hinge"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "name": "Upper Dynamic",
+                    "exercises": [
+                        {
+                            "name": "Handstand Push Up",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Weighted Pull Up",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Ring Dip",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Front Lever Row",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "9",
+                            "group": "upper_pull"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Lower Body",
+                    "exercises": [
+                        {
+                            "name": "Shrimp Squat",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Glute Ham Raise",
+                            "sets": 3,
+                            "reps": "10",
+                            "rpe": "8",
+                            "group": "lower_hinge"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

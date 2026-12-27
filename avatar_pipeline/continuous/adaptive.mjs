@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import { avatarShares, adaptivePhysique } from '../../src/utils/avatar/adaptivePhysique.js';
+import { MUSCLES } from '../../src/utils/avatar/muscleScores.js';
+import { initialTraining, simulateTraining } from '../../src/components/prototypes/trainingSimulation.js';
+import { computeHypertrophyPhysique, buildFriendGymProfile, buildLocalGymProfile } from '../../src/utils/avatar/gymStatsEngine.js';
+import { encodeGymAvatarToken, decodeGymAvatarToken } from '../../src/utils/avatar/avatarStore.js';
+import { CORE_EXERCISES } from '../../src/utils/constants.js';
+
+const day=86400000;
+const now=Date.UTC(2026,11,20,12);
+const sim=(settings={},gender='male')=>simulateTraining({...initialTraining,...settings},gender);
+const high={weeks:104,frequency:3,sets:16};
+const near=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol, a+' vs '+b);
+for (const gender of ['male','female']) {
+    const best=sim(high,gender);
+    const off=sim({...high,rest:30},gender);
+    const regular=sim({weeks:104,frequency:1},gender);
+    assert.equal(best.muscleScores.chest,100);
+    assert.equal(best.muscleScores.quads,100);
+    assert.ok(regular.muscleScores.chest<96);
+    assert.deepEqual(sim({...high,rest:7},gender),best);
+    for(const k of MUSCLES) near(off.muscleScores[k],best.muscleScores[k]/2);
+    const veteran=sim({weeks:260,breaks:true},gender);
+    assert.ok(veteran.upperScore>sim({},gender).upperScore);
+    const returning=sim({...high,rest:90,comeback:4},gender);
+    const inactive=sim({...high,rest:90},gender);
+    assert.ok(returning.upperScore-inactive.upperScore>sim({weeks:4},gender).upperScore);
+    assert.ok(returning.upperScore<best.upperScore);
+    const skip=sim({routine:'Upper only'},gender);
+    assert.equal(skip.lowerScore,0);
+    assert.equal(skip.imbalanceLabel,'Skip-Leg-Day Alert');
+    const incomplete=sim({routine:'Missing tags'},gender);
+    assert.ok(incomplete.muscleScores.triceps>35 && incomplete.muscleScores.rhomboids>35);
+    const compounds=sim({routine:'Compounds'},gender);
+    assert.ok(MUSCLES.every(k=>compounds.muscleScores[k]>20));
+    const token=encodeGymAvatarToken({gender,hypertrophy:off,upperStep:off.upperStep,lowerStep:off.lowerStep});
+    const guest=buildFriendGymProfile({gym_avatar_state:token});
+    assert.equal(guest.upperStep,off.upperStep);
+    for(const k of MUSCLES) {
+        near(guest.hypertrophy.muscleScores[k],off.muscleScores[k],.2);
+        near(guest.hypertrophy.muscleCondition[k],off.muscleCondition[k],.2);
+    }
+    const buf=Buffer.from(token.slice(3),'base64url');
+    buf[37]=1;
+    assert.equal(decodeGymAvatarToken('g2:'+buf.toString('base64url')),null);
+    console.log(gender,'2 years, 30 days off, 90 days off, four weeks back', [best,off,inactive,returning].map(p=>p.upperScore));
+}
+const history=(exercise,weight,count=8)=>Array.from({length:26},(_,i)=>({
+    exercise,timestamp:now-i*day*7,sets:Array(count).fill({reps:8,weight})
+}));
+const score=logs=>computeHypertrophyPhysique(logs,{now});
+assert.deepEqual(score(history('Lateral Raise',16)),score(history('Lateral Raise',26)));
+const bench=history('Bench Press',80);
+assert.deepEqual(score(bench),score([...bench].reverse()));
+const delta=score(history('Bench Press',160)).muscleScores.chest-score(history('Bench Press',20)).muscleScores.chest;
+assert.ok(delta>0 && delta<=3);
+assert.deepEqual(score(bench),score([...bench,{...bench[0],timestamp:now+day}]));
+const cached = time => buildLocalGymProfile({workoutHistory:bench,now:time});
+const initial = cached(now);
+const later = cached(now+day*30);
+near(later.hypertrophy.muscleScores.chest,initial.hypertrophy.muscleScores.chest*.5);
+assert.deepEqual(initial.provenMaxes,later.provenMaxes);
+assert.equal(encodeGymAvatarToken({...initial,hypertrophy:{...initial.hypertrophy,muscleCondition:{}}}),null);
+const edited=bench.pop();
+assert.ok(cached(now).hypertrophy.muscleScores.chest<initial.hypertrophy.muscleScores.chest);
+bench.push(edited);
+assert.deepEqual(cached(now).hypertrophy.muscleScores,initial.hypertrophy.muscleScores);
+const legs=history('Leg Curl',40);
+const partial=score([...bench,...legs.map(l=>({...l,timestamp:l.timestamp-day*30}))]);
+near(partial.muscleScores.chest,score(bench).muscleScores.chest);
+near(partial.muscleScores.hamstrings,score(legs).muscleScores.hamstrings*.5);
+const days=Object.fromEntries(MUSCLES.map(k=>[k,new Map()]));
+days.chest.set(4,8);
+const solo=adaptivePhysique(days,4);
+near(solo.muscleScores.triceps,solo.muscleScores.chest*.25/11);
+assert.equal(solo.lowerScore,0);
+const before=JSON.stringify(CORE_EXERCISES);
+assert.equal(avatarShares('Custom Bench Press',{chest:100}).get('triceps'),.4);
+assert.equal(avatarShares('Custom Bench Press',{chest:80,triceps:20}).get('triceps'),.4);
+assert.equal(avatarShares('Custom name',{unknown:100}).size,0);
+assert.equal(avatarShares('Cardio Rowing',{}).size,0);
+assert.equal(avatarShares('Custom Row',{quads:100}).size,1);
+for(const e of CORE_EXERCISES) avatarShares(e.name,e.muscles);
+assert.equal(JSON.stringify(CORE_EXERCISES),before);
+console.log('PASS adaptive replay, rest, return, incomplete tags, specialization, strength cap, profile sync');

@@ -1,0 +1,148 @@
+{
+    "id": "stronglifts_5x5",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "StrongLifts 5x5",
+        "author": "Mehdi",
+        "level": "Beginner",
+        "goal": "Strength",
+        "description": "The classic 5x5 linear progression program. Alternate Workout A and B three times a week.",
+        "source_url": "https://stronglifts.com/5x5/",
+        "tags": [
+            "full_body",
+            "barbell",
+            "strength"
+        ]
+    },
+    "configuration": {
+        "duration_weeks": 12,
+        "frequency": 3
+    },
+    "weeks": [
+        {
+            "week_number": 1,
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Workout A",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower",
+                            "setScheme": [
+                                {
+                                    "reps": 5,
+                                    "rpe": 7.5,
+                                    "type": "work"
+                                },
+                                {
+                                    "reps": 5,
+                                    "rpe": 8,
+                                    "type": "work"
+                                },
+                                {
+                                    "reps": 5,
+                                    "rpe": 8,
+                                    "type": "work"
+                                },
+                                {
+                                    "reps": 5,
+                                    "rpe": 8.5,
+                                    "type": "work"
+                                },
+                                {
+                                    "reps": 5,
+                                    "rpe": 9,
+                                    "type": "work"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper",
+                            "setScheme": [
+                                {
+                                    "reps": 5,
+                                    "rpe": 8,
+                                    "type": "work"
+                                },
+                                {
+                                    "reps": 5,
+                                    "rpe": 8,
+                                    "type": "work"
+                                },
+                                {
+                                    "reps": 5,
+                                    "rpe": 8,
+                                    "type": "work"
+                                },
+                                {
+                                    "reps": 5,
+                                    "rpe": 8,
+                                    "type": "work"
+                                },
+                                {
+                                    "reps": 5,
+                                    "rpe": 8,
+                                    "type": "work"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Row",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 2,
+                    "name": "Rest Day",
+                    "exercises": []
+                },
+                {
+                    "day_number": 3,
+                    "name": "Workout B",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower"
+                        },
+                        {
+                            "name": "Overhead Press",
+                            "sets": 5,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper"
+                        },
+                        {
+                            "name": "Deadlift",
+                            "sets": 1,
+                            "reps": "5",
+                            "rpe": "9",
+                            "group": "lower",
+                            "setScheme": [
+                                {
+                                    "reps": 5,
+                                    "rpe": 9,
+                                    "type": "work"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

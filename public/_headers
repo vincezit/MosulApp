@@ -1,0 +1,13 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://server.arcgisonline.com https://*.basemaps.cartocdn.com https://tile.openstreetmap.org; worker-src 'self' blob:; connect-src 'self' blob: https://uwfiyzkqoevhtrvmuxcf.supabase.co wss://uwfiyzkqoevhtrvmuxcf.supabase.co https://api.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://raw.githubusercontent.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+
+/index.html
+  Cache-Control: max-age=0, no-cache, no-store, must-revalidate
+
+/sw.js
+  Cache-Control: max-age=0, no-cache, no-store, must-revalidate

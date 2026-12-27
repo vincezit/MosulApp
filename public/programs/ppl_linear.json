@@ -1,0 +1,280 @@
+{
+    "id": "ppl_linear",
+    "version": "1.0.0",
+    "metadata": {
+        "title": "Linear PPL",
+        "author": "Reddit",
+        "level": "Intermediate",
+        "goal": "Hypertrophy",
+        "description": "The classic 6-day Push/Pull/Legs linear progression for building size and strength.",
+        "source_url": "https://www.reddit.com/r/Fitness/comments/37ylk5/a_linear_progression_based_ppl_program_for/",
+        "tags": [
+            "6_day",
+            "split",
+            "hypertrophy",
+            "linear"
+        ]
+    },
+    "configuration": {
+        "duration_weeks": 1,
+        "frequency": 6
+    },
+    "weeks": [
+        {
+            "week_number": 1,
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Push A",
+                    "exercises": [
+                        {
+                            "name": "Bench Press",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Overhead Press",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Incline Dumbbell Press",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Lateral Raise",
+                            "sets": 3,
+                            "reps": "20",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Tricep Pushdown",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 2,
+                    "name": "Pull A",
+                    "exercises": [
+                        {
+                            "name": "Deadlift",
+                            "sets": 1,
+                            "reps": "5",
+                            "rpe": "9",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Seated Row",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Facepull",
+                            "sets": 3,
+                            "reps": "20",
+                            "rpe": "9",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Hammer Curl",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Legs A",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Romanian Deadlift",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Leg Press",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Leg Curl",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "lower_isolation"
+                        },
+                        {
+                            "name": "Calf Raise",
+                            "sets": 5,
+                            "reps": "20",
+                            "rpe": "9",
+                            "group": "lower_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "name": "Push B",
+                    "exercises": [
+                        {
+                            "name": "Overhead Press",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Chest Fly",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Lateral Raise",
+                            "sets": 3,
+                            "reps": "20",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Tricep Extension",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Pull B",
+                    "exercises": [
+                        {
+                            "name": "Barbell Row",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Pullup",
+                            "sets": 3,
+                            "reps": "AMRAP",
+                            "rpe": "9",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "One Arm Row",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Facepull",
+                            "sets": 3,
+                            "reps": "20",
+                            "rpe": "9",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Bicep Curl",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "name": "Legs B",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Romanian Deadlift",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Leg Extension",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "8",
+                            "group": "lower_isolation"
+                        },
+                        {
+                            "name": "Leg Curl",
+                            "sets": 3,
+                            "reps": "12",
+                            "rpe": "9",
+                            "group": "lower_isolation"
+                        },
+                        {
+                            "name": "Calf Raise",
+                            "sets": 5,
+                            "reps": "20",
+                            "rpe": "9",
+                            "group": "lower_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 7,
+                    "name": "Rest Day",
+                    "exercises": []
+                }
+            ]
+        }
+    ]
+}

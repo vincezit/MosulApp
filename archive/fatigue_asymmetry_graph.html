@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fatigue Asymmetry Curves</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: white; padding: 2rem; }
+        .chart-container { background: #1e293b; padding: 1rem; border-radius: 8px; margin-top: 2rem; max-width: 800px; }
+    </style>
+</head>
+<body>
+    <h2>Fatigue Stress vs Reps (at RPE 9)</h2>
+    <p>This graph shows how the new formulas distribute stress across the three pools as reps increase on a max-effort set.</p>
+    <div class="chart-container">
+        <canvas id="fatigueChart"></canvas>
+    </div>
+
+    <script>
+        // Brzycki reverse relative intensity
+        // 1RM = Weight * (36 / (37 - Reps)) -> Weight/1RM = (37 - Reps) / 36
+        function getRelativeIntensity(reps) {
+            return (37 - reps) / 36;
+        }
+
+        const labels = Array.from({length: 20}, (_, i) => i + 1); // 1 to 20 reps
+        const rpe = 9;
+        const rpeFactor = Math.pow(1.6, rpe - 8); // Same constant for all
+
+        const cnsData = labels.map(reps => {
+            const relInt = getRelativeIntensity(reps);
+            return Math.pow(relInt, 2.5) * Math.pow(reps, 0.2) * rpeFactor * 2.0;
+        });
+
+        const axialData = labels.map(reps => {
+            const relInt = getRelativeIntensity(reps);
+            return Math.pow(relInt, 1.5) * Math.pow(reps, 0.3) * rpeFactor * 1.5;
+        });
+
+        const peripheralData = labels.map(reps => {
+            const relInt = getRelativeIntensity(reps);
+            return Math.pow(relInt, 1.0) * Math.pow(reps, 0.6) * rpeFactor * 1.0;
+        });
+
+        const oldFormulaData = labels.map(reps => {
+            const relInt = getRelativeIntensity(reps);
+            const volumeFactor = Math.pow(Math.max(1, reps), 0.55);
+            return relInt * rpeFactor * volumeFactor;
+        });
+
+        const ctx = document.getElementById('fatigueChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'CNS Fatigue (Intensity Bias)',
+                        data: cnsData,
+                        borderColor: '#60a5fa', // blue
+                        tension: 0.3,
+                        borderWidth: 3
+                    },
+                    {
+                        label: 'Axial Fatigue (Mixed Bias)',
+                        data: axialData,
+                        borderColor: '#a78bfa', // purple
+                        tension: 0.3,
+                        borderWidth: 3
+                    },
+                    {
+                        label: 'Peripheral Fatigue (Volume Bias)',
+                        data: peripheralData,
+                        borderColor: '#f472b6', // pink
+                        tension: 0.3,
+                        borderWidth: 3
+                    },
+                    {
+                        label: 'OLD Unsplit Formula (Raw Value)',
+                        data: oldFormulaData,
+                        borderColor: '#94a3b8', // standard gray
+                        borderDash: [5, 5],
+                        tension: 0.3,
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: { title: { display: true, text: 'Reps (at RPE 9)', color: '#94a3b8' }, grid: { color: '#334155' }, ticks: { color: '#cbd5e1' } },
+                    y: { title: { display: true, text: 'Generated Stress', color: '#94a3b8' }, grid: { color: '#334155' }, ticks: { color: '#cbd5e1' }, beginAtZero: true }
+                },
+                plugins: {
+                    legend: { labels: { color: '#cbd5e1' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

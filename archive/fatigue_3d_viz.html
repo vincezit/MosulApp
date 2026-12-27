@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Fatigue Asymmetry</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: white; padding: 2rem; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .plot-container { background: #1e293b; padding: 1rem; border-radius: 8px; height: 500px; }
+    </style>
+</head>
+<body>
+    <h2>Fatigue Stress vs Reps vs RPE</h2>
+    <p>3D Surface plots showing the non-linear relationship between Volume (Reps), Intensity (RPE), and Generated Stress.</p>
+    
+    <div class="grid">
+        <div class="plot-container" id="cnsPlot"></div>
+        <div class="plot-container" id="axialPlot"></div>
+        <div class="plot-container" id="peripheralPlot"></div>
+        <div class="plot-container" id="oldPlot"></div>
+    </div>
+
+    <script>
+        function getRelativeIntensity(reps) {
+            return (37 - reps) / 36;
+        }
+
+        const repsRange = Array.from({length: 20}, (_, i) => i + 1); // 1 to 20
+        const rpeRange = Array.from({length: 6}, (_, i) => i + 5);   // 5 to 10
+
+        // Create 2D arrays for Z axis (Stress)
+        const cnsZ = rpeRange.map(rpe => 
+            repsRange.map(reps => {
+                const relInt = getRelativeIntensity(reps);
+                const rpeFactor = Math.pow(1.6, rpe - 8);
+                return Math.pow(relInt, 2.5) * Math.pow(reps, 0.2) * rpeFactor * 2.0;
+            })
+        );
+
+        const axialZ = rpeRange.map(rpe => 
+            repsRange.map(reps => {
+                const relInt = getRelativeIntensity(reps);
+                const rpeFactor = Math.pow(1.6, rpe - 8);
+                return Math.pow(relInt, 1.5) * Math.pow(reps, 0.3) * rpeFactor * 1.5;
+            })
+        );
+
+        const periphZ = rpeRange.map(rpe => 
+            repsRange.map(reps => {
+                const relInt = getRelativeIntensity(reps);
+                const rpeFactor = Math.pow(1.6, rpe - 8);
+                return Math.pow(relInt, 1.0) * Math.pow(reps, 0.6) * rpeFactor * 1.0;
+            })
+        );
+
+        const oldZ = rpeRange.map(rpe => 
+            repsRange.map(reps => {
+                const relInt = getRelativeIntensity(reps);
+                const rpeFactor = Math.pow(1.6, rpe - 8);
+                const volFactor = Math.pow(Math.max(1, reps), 0.55);
+                return relInt * rpeFactor * volFactor;
+            })
+        );
+
+        const layoutBase = {
+            scene: {
+                xaxis: { title: 'Reps', color: '#cbd5e1', gridcolor: '#334155' },
+                yaxis: { title: 'RPE', color: '#cbd5e1', gridcolor: '#334155' },
+                zaxis: { title: 'Stress', color: '#cbd5e1', gridcolor: '#334155' },
+                camera: { eye: {x: 1.5, y: -1.5, z: 1.2} }
+            },
+            paper_bgcolor: 'transparent',
+            font: { color: '#cbd5e1' },
+            margin: { l: 0, r: 0, b: 0, t: 30 }
+        };
+
+        Plotly.newPlot('cnsPlot', [{
+            z: cnsZ, x: repsRange, y: rpeRange, type: 'surface', colorscale: 'Blues', showscale: false
+        }], { ...layoutBase, title: 'CNS Fatigue (Intensity Bias)' });
+
+        Plotly.newPlot('axialPlot', [{
+            z: axialZ, x: repsRange, y: rpeRange, type: 'surface', colorscale: 'Purples', showscale: false
+        }], { ...layoutBase, title: 'Axial Fatigue (Mixed Bias)' });
+
+        Plotly.newPlot('peripheralPlot', [{
+            z: periphZ, x: repsRange, y: rpeRange, type: 'surface', colorscale: 'Reds', showscale: false
+        }], { ...layoutBase, title: 'Peripheral Fatigue (Volume Bias)' });
+
+        Plotly.newPlot('oldPlot', [{
+            z: oldZ, x: repsRange, y: rpeRange, type: 'surface', colorscale: 'Greys', showscale: false
+        }], { ...layoutBase, title: 'Old Formula (Volume Bias)' });
+
+    </script>
+</body>
+</html>

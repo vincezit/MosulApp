@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Schema & Data Flow</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1,
+        h2 {
+            color: #38bdf8;
+            text-align: center;
+        }
+
+        .card {
+            background-color: #1e293b;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            overflow: auto;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>SQL Database Structure & Data Flow</h1>
+
+        <h2>Database Schema (ERD)</h2>
+        <div class="card">
+            <pre class="mermaid">
+erDiagram
+    logs ||--o{ sets : "has"
+    logs {
+        INTEGER id PK
+        TEXT exercise
+        INTEGER programDay
+        TEXT sessionId
+        INTEGER timestamp
+        TEXT sets
+        REAL weight
+        INTEGER reps
+        TEXT notes
+        TEXT type
+        TEXT superSetId
+    }
+    sets {
+        INTEGER id PK
+        INTEGER log_id FK
+        TEXT exercise
+        REAL weight
+        INTEGER reps
+        REAL rpe
+        INTEGER timestamp
+    }
+    user_stats {
+        INTEGER id PK
+        TEXT data
+        INTEGER last_updated
+    }
+    settings {
+        TEXT key PK
+        TEXT value
+    }
+    exercises {
+        TEXT name PK
+        TEXT category
+        TEXT bodyPart
+        TEXT data
+    }
+            </pre>
+        </div>
+
+        <h2>Data Flow Diagram</h2>
+        <div class="card">
+            <pre class="mermaid">
+graph TD
+    User((User)) -->|Inputs Reps/Weight/RPE| UI[ExerciseCard / SupersetCard]
+    UI -->|onSave| Logic[Workout Logic / Engine]
+    Logic -->|saveLog| DBService[DatabaseService]
+    
+    subgraph Database Operation
+        DBService -->|INSERT| L[logs Table]
+        L -->|Returns logId| DBService
+        DBService -->|INSERT for each set| S[sets Table]
+        DBService -->|INSERT OR REPLACE| US[user_stats Table]
+    end
+
+    DBService -->|sync| Storage[(SQLite File / WebStore)]
+    
+    subgraph Recovery and Analytics
+        Storage -->|queryLogs| Analytics[Analytics / Dashboard]
+        Storage -->|getStats| Gamification[XP and Progression]
+    end
+            </pre>
+        </div>
+    </div>
+</body>
+
+</html>

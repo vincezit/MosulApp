@@ -1,0 +1,6823 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adaptive 12-Week Simulation</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>body{font-family:sans-serif;background:#111;color:#eee;padding:20px;} canvas{background:#222;margin-bottom:20px;border-radius:10px;}</style>
+</head>
+<body>
+    <h1>Adaptive 12-Week Simulation (Gap Model)</h1>
+    <p>Model: <em>Adaptation = Buffer * (1 - Current/Potential)</em>. Potential adapts if gains exceed expectations.</p>
+    
+    <h2>1. Squat 1RM Progression (kg)</h2>
+    <canvas id="squatChart"></canvas>
+    
+    <h2>2. Systemic Fatigue Levels</h2>
+    <canvas id="fatigueChart"></canvas>
+    
+    <h2>3. Critical Speed (m/s)</h2>
+    <canvas id="runChart"></canvas>
+    
+    <script>
+        const data = [
+  {
+    "profile": "Total Beginner",
+    "data": [
+      {
+        "day": 1,
+        "fatigue": 22,
+        "squat": 41,
+        "bench": 30,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 2,
+        "fatigue": 11,
+        "squat": 41,
+        "bench": 30,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 3,
+        "fatigue": 29,
+        "squat": 41,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 4,
+        "fatigue": 15,
+        "squat": 41,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 5,
+        "fatigue": 7,
+        "squat": 41,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 6,
+        "fatigue": 4,
+        "squat": 41,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 7,
+        "fatigue": 2,
+        "squat": 41,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 9.6
+      },
+      {
+        "day": 8,
+        "fatigue": 22,
+        "squat": 42,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 9,
+        "fatigue": 11,
+        "squat": 42,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 10,
+        "fatigue": 29,
+        "squat": 42,
+        "bench": 32,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 11,
+        "fatigue": 15,
+        "squat": 42,
+        "bench": 32,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 12,
+        "fatigue": 7,
+        "squat": 42,
+        "bench": 32,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 13,
+        "fatigue": 4,
+        "squat": 42,
+        "bench": 32,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 14,
+        "fatigue": 2,
+        "squat": 42,
+        "bench": 32,
+        "cs": 2.39,
+        "runDist": 9.7
+      },
+      {
+        "day": 15,
+        "fatigue": 22,
+        "squat": 43,
+        "bench": 32,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 16,
+        "fatigue": 11,
+        "squat": 43,
+        "bench": 32,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 17,
+        "fatigue": 29,
+        "squat": 43,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 18,
+        "fatigue": 15,
+        "squat": 43,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 19,
+        "fatigue": 7,
+        "squat": 43,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 20,
+        "fatigue": 4,
+        "squat": 43,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 21,
+        "fatigue": 2,
+        "squat": 43,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 9.7
+      },
+      {
+        "day": 22,
+        "fatigue": 22,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 23,
+        "fatigue": 11,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 24,
+        "fatigue": 29,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 25,
+        "fatigue": 15,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 26,
+        "fatigue": 7,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 27,
+        "fatigue": 4,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 28,
+        "fatigue": 2,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 9.7
+      },
+      {
+        "day": 29,
+        "fatigue": 22,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 30,
+        "fatigue": 11,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 31,
+        "fatigue": 29,
+        "squat": 44,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 32,
+        "fatigue": 15,
+        "squat": 44,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 33,
+        "fatigue": 7,
+        "squat": 44,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 34,
+        "fatigue": 4,
+        "squat": 44,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 35,
+        "fatigue": 2,
+        "squat": 44,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 9.7
+      },
+      {
+        "day": 36,
+        "fatigue": 22,
+        "squat": 45,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 37,
+        "fatigue": 11,
+        "squat": 45,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 38,
+        "fatigue": 29,
+        "squat": 45,
+        "bench": 35,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 39,
+        "fatigue": 15,
+        "squat": 45,
+        "bench": 35,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 40,
+        "fatigue": 7,
+        "squat": 45,
+        "bench": 35,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 41,
+        "fatigue": 4,
+        "squat": 45,
+        "bench": 35,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 42,
+        "fatigue": 2,
+        "squat": 45,
+        "bench": 35,
+        "cs": 2.4,
+        "runDist": 9.7
+      },
+      {
+        "day": 43,
+        "fatigue": 22,
+        "squat": 46,
+        "bench": 35,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 44,
+        "fatigue": 11,
+        "squat": 46,
+        "bench": 35,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 45,
+        "fatigue": 29,
+        "squat": 46,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 46,
+        "fatigue": 15,
+        "squat": 46,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 47,
+        "fatigue": 7,
+        "squat": 46,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 48,
+        "fatigue": 4,
+        "squat": 46,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 49,
+        "fatigue": 2,
+        "squat": 46,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 9.7
+      },
+      {
+        "day": 50,
+        "fatigue": 22,
+        "squat": 47,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 51,
+        "fatigue": 11,
+        "squat": 47,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 52,
+        "fatigue": 29,
+        "squat": 47,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 53,
+        "fatigue": 15,
+        "squat": 47,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 54,
+        "fatigue": 7,
+        "squat": 47,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 55,
+        "fatigue": 4,
+        "squat": 47,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 56,
+        "fatigue": 2,
+        "squat": 47,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 9.7
+      },
+      {
+        "day": 57,
+        "fatigue": 22,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 58,
+        "fatigue": 11,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 59,
+        "fatigue": 29,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 60,
+        "fatigue": 15,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 61,
+        "fatigue": 7,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 62,
+        "fatigue": 4,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 63,
+        "fatigue": 2,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.41,
+        "runDist": 9.7
+      },
+      {
+        "day": 64,
+        "fatigue": 22,
+        "squat": 49,
+        "bench": 37,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 65,
+        "fatigue": 11,
+        "squat": 49,
+        "bench": 37,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 66,
+        "fatigue": 29,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 67,
+        "fatigue": 15,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 68,
+        "fatigue": 7,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 69,
+        "fatigue": 4,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 70,
+        "fatigue": 2,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 9.7
+      },
+      {
+        "day": 71,
+        "fatigue": 22,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 72,
+        "fatigue": 11,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 73,
+        "fatigue": 29,
+        "squat": 49,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 74,
+        "fatigue": 15,
+        "squat": 49,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 75,
+        "fatigue": 7,
+        "squat": 49,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 76,
+        "fatigue": 4,
+        "squat": 49,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 77,
+        "fatigue": 2,
+        "squat": 49,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 9.8
+      },
+      {
+        "day": 78,
+        "fatigue": 22,
+        "squat": 50,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 79,
+        "fatigue": 11,
+        "squat": 50,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 80,
+        "fatigue": 29,
+        "squat": 50,
+        "bench": 40,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 81,
+        "fatigue": 15,
+        "squat": 50,
+        "bench": 40,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 82,
+        "fatigue": 7,
+        "squat": 50,
+        "bench": 40,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 83,
+        "fatigue": 4,
+        "squat": 50,
+        "bench": 40,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 84,
+        "fatigue": 2,
+        "squat": 50,
+        "bench": 40,
+        "cs": 2.42,
+        "runDist": 9.8
+      }
+    ]
+  },
+  {
+    "profile": "Powerlifter",
+    "data": [
+      {
+        "day": 1,
+        "fatigue": 32,
+        "squat": 220,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 2,
+        "fatigue": 37,
+        "squat": 220,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 3,
+        "fatigue": 40,
+        "squat": 220,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 4,
+        "fatigue": 20,
+        "squat": 220,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 5,
+        "fatigue": 34,
+        "squat": 220,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 6,
+        "fatigue": 41,
+        "squat": 220,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 7,
+        "fatigue": 20,
+        "squat": 220,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 8,
+        "fatigue": 42,
+        "squat": 220,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 9,
+        "fatigue": 43,
+        "squat": 220,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 10,
+        "fatigue": 43,
+        "squat": 221,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 11,
+        "fatigue": 21,
+        "squat": 221,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 12,
+        "fatigue": 34,
+        "squat": 221,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 13,
+        "fatigue": 41,
+        "squat": 221,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 14,
+        "fatigue": 20,
+        "squat": 221,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 15,
+        "fatigue": 42,
+        "squat": 221,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 16,
+        "fatigue": 43,
+        "squat": 221,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 17,
+        "fatigue": 43,
+        "squat": 221,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 18,
+        "fatigue": 21,
+        "squat": 221,
+        "bench": 160,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 19,
+        "fatigue": 34,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 20,
+        "fatigue": 41,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 21,
+        "fatigue": 20,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 22,
+        "fatigue": 42,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 23,
+        "fatigue": 43,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 24,
+        "fatigue": 43,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 25,
+        "fatigue": 21,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 26,
+        "fatigue": 34,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 27,
+        "fatigue": 41,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 28,
+        "fatigue": 20,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 29,
+        "fatigue": 42,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 30,
+        "fatigue": 43,
+        "squat": 221,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 31,
+        "fatigue": 43,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 32,
+        "fatigue": 21,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 33,
+        "fatigue": 34,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 34,
+        "fatigue": 41,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 35,
+        "fatigue": 20,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 36,
+        "fatigue": 42,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 37,
+        "fatigue": 43,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 38,
+        "fatigue": 43,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 39,
+        "fatigue": 21,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 40,
+        "fatigue": 34,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 41,
+        "fatigue": 41,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 42,
+        "fatigue": 20,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 43,
+        "fatigue": 42,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 44,
+        "fatigue": 43,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 45,
+        "fatigue": 43,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 46,
+        "fatigue": 21,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 47,
+        "fatigue": 34,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 48,
+        "fatigue": 41,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 49,
+        "fatigue": 20,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 50,
+        "fatigue": 42,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 51,
+        "fatigue": 43,
+        "squat": 222,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 52,
+        "fatigue": 43,
+        "squat": 223,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 53,
+        "fatigue": 21,
+        "squat": 223,
+        "bench": 161,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 54,
+        "fatigue": 34,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 55,
+        "fatigue": 41,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 56,
+        "fatigue": 20,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 57,
+        "fatigue": 42,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 58,
+        "fatigue": 43,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 59,
+        "fatigue": 43,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 60,
+        "fatigue": 21,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 61,
+        "fatigue": 34,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 62,
+        "fatigue": 41,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 63,
+        "fatigue": 20,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 64,
+        "fatigue": 42,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 65,
+        "fatigue": 43,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 66,
+        "fatigue": 43,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 67,
+        "fatigue": 21,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 68,
+        "fatigue": 34,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 69,
+        "fatigue": 41,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 70,
+        "fatigue": 20,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 71,
+        "fatigue": 42,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 72,
+        "fatigue": 43,
+        "squat": 223,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 73,
+        "fatigue": 43,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 74,
+        "fatigue": 21,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 75,
+        "fatigue": 34,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 76,
+        "fatigue": 41,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 77,
+        "fatigue": 20,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 78,
+        "fatigue": 42,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 79,
+        "fatigue": 43,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 80,
+        "fatigue": 43,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 81,
+        "fatigue": 21,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 82,
+        "fatigue": 34,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 83,
+        "fatigue": 41,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 84,
+        "fatigue": 20,
+        "squat": 224,
+        "bench": 162,
+        "cs": 2.38,
+        "runDist": 0
+      }
+    ]
+  },
+  {
+    "profile": "Marathon Runner",
+    "data": [
+      {
+        "day": 1,
+        "fatigue": 22,
+        "squat": 61,
+        "bench": 40,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 2,
+        "fatigue": 11,
+        "squat": 61,
+        "bench": 40,
+        "cs": 4.63,
+        "runDist": 8.3
+      },
+      {
+        "day": 3,
+        "fatigue": 29,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 4,
+        "fatigue": 15,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 9.4
+      },
+      {
+        "day": 5,
+        "fatigue": 7,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 6,
+        "fatigue": 4,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 7,
+        "fatigue": 2,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 18.8
+      },
+      {
+        "day": 8,
+        "fatigue": 22,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 9,
+        "fatigue": 11,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 8.3
+      },
+      {
+        "day": 10,
+        "fatigue": 29,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 11,
+        "fatigue": 15,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 9.4
+      },
+      {
+        "day": 12,
+        "fatigue": 7,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 13,
+        "fatigue": 4,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 14,
+        "fatigue": 2,
+        "squat": 61,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 18.8
+      },
+      {
+        "day": 15,
+        "fatigue": 22,
+        "squat": 62,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 16,
+        "fatigue": 11,
+        "squat": 62,
+        "bench": 41,
+        "cs": 4.63,
+        "runDist": 8.3
+      },
+      {
+        "day": 17,
+        "fatigue": 29,
+        "squat": 62,
+        "bench": 42,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 18,
+        "fatigue": 15,
+        "squat": 62,
+        "bench": 42,
+        "cs": 4.63,
+        "runDist": 9.4
+      },
+      {
+        "day": 19,
+        "fatigue": 7,
+        "squat": 62,
+        "bench": 42,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 20,
+        "fatigue": 4,
+        "squat": 62,
+        "bench": 42,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 21,
+        "fatigue": 2,
+        "squat": 62,
+        "bench": 42,
+        "cs": 4.63,
+        "runDist": 18.8
+      },
+      {
+        "day": 22,
+        "fatigue": 22,
+        "squat": 63,
+        "bench": 42,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 23,
+        "fatigue": 11,
+        "squat": 63,
+        "bench": 42,
+        "cs": 4.63,
+        "runDist": 8.3
+      },
+      {
+        "day": 24,
+        "fatigue": 29,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 25,
+        "fatigue": 15,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 9.4
+      },
+      {
+        "day": 26,
+        "fatigue": 7,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 27,
+        "fatigue": 4,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 28,
+        "fatigue": 2,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 18.8
+      },
+      {
+        "day": 29,
+        "fatigue": 22,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 30,
+        "fatigue": 11,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 8.3
+      },
+      {
+        "day": 31,
+        "fatigue": 29,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 32,
+        "fatigue": 15,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 9.4
+      },
+      {
+        "day": 33,
+        "fatigue": 7,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 34,
+        "fatigue": 4,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 35,
+        "fatigue": 2,
+        "squat": 63,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 18.8
+      },
+      {
+        "day": 36,
+        "fatigue": 22,
+        "squat": 64,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 37,
+        "fatigue": 11,
+        "squat": 64,
+        "bench": 43,
+        "cs": 4.63,
+        "runDist": 8.3
+      },
+      {
+        "day": 38,
+        "fatigue": 29,
+        "squat": 64,
+        "bench": 44,
+        "cs": 4.63,
+        "runDist": 0
+      },
+      {
+        "day": 39,
+        "fatigue": 15,
+        "squat": 64,
+        "bench": 44,
+        "cs": 4.64,
+        "runDist": 9.4
+      },
+      {
+        "day": 40,
+        "fatigue": 7,
+        "squat": 64,
+        "bench": 44,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 41,
+        "fatigue": 4,
+        "squat": 64,
+        "bench": 44,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 42,
+        "fatigue": 2,
+        "squat": 64,
+        "bench": 44,
+        "cs": 4.64,
+        "runDist": 18.8
+      },
+      {
+        "day": 43,
+        "fatigue": 22,
+        "squat": 65,
+        "bench": 44,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 44,
+        "fatigue": 11,
+        "squat": 65,
+        "bench": 44,
+        "cs": 4.64,
+        "runDist": 8.3
+      },
+      {
+        "day": 45,
+        "fatigue": 29,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 46,
+        "fatigue": 15,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 9.4
+      },
+      {
+        "day": 47,
+        "fatigue": 7,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 48,
+        "fatigue": 4,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 49,
+        "fatigue": 2,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 18.8
+      },
+      {
+        "day": 50,
+        "fatigue": 22,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 51,
+        "fatigue": 11,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 8.3
+      },
+      {
+        "day": 52,
+        "fatigue": 29,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 53,
+        "fatigue": 15,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 9.4
+      },
+      {
+        "day": 54,
+        "fatigue": 7,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 55,
+        "fatigue": 4,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 56,
+        "fatigue": 2,
+        "squat": 65,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 18.8
+      },
+      {
+        "day": 57,
+        "fatigue": 22,
+        "squat": 66,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 58,
+        "fatigue": 11,
+        "squat": 66,
+        "bench": 45,
+        "cs": 4.64,
+        "runDist": 8.3
+      },
+      {
+        "day": 59,
+        "fatigue": 29,
+        "squat": 66,
+        "bench": 46,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 60,
+        "fatigue": 15,
+        "squat": 66,
+        "bench": 46,
+        "cs": 4.64,
+        "runDist": 9.4
+      },
+      {
+        "day": 61,
+        "fatigue": 7,
+        "squat": 66,
+        "bench": 46,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 62,
+        "fatigue": 4,
+        "squat": 66,
+        "bench": 46,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 63,
+        "fatigue": 2,
+        "squat": 66,
+        "bench": 46,
+        "cs": 4.64,
+        "runDist": 18.8
+      },
+      {
+        "day": 64,
+        "fatigue": 22,
+        "squat": 67,
+        "bench": 46,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 65,
+        "fatigue": 11,
+        "squat": 67,
+        "bench": 46,
+        "cs": 4.64,
+        "runDist": 8.3
+      },
+      {
+        "day": 66,
+        "fatigue": 29,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 67,
+        "fatigue": 15,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 9.4
+      },
+      {
+        "day": 68,
+        "fatigue": 7,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 69,
+        "fatigue": 4,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 70,
+        "fatigue": 2,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 18.8
+      },
+      {
+        "day": 71,
+        "fatigue": 22,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 72,
+        "fatigue": 11,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 8.4
+      },
+      {
+        "day": 73,
+        "fatigue": 29,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 74,
+        "fatigue": 15,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 9.4
+      },
+      {
+        "day": 75,
+        "fatigue": 7,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 76,
+        "fatigue": 4,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 77,
+        "fatigue": 2,
+        "squat": 67,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 18.8
+      },
+      {
+        "day": 78,
+        "fatigue": 22,
+        "squat": 68,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 79,
+        "fatigue": 11,
+        "squat": 68,
+        "bench": 47,
+        "cs": 4.64,
+        "runDist": 8.4
+      },
+      {
+        "day": 80,
+        "fatigue": 29,
+        "squat": 68,
+        "bench": 48,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 81,
+        "fatigue": 15,
+        "squat": 68,
+        "bench": 48,
+        "cs": 4.64,
+        "runDist": 9.4
+      },
+      {
+        "day": 82,
+        "fatigue": 7,
+        "squat": 68,
+        "bench": 48,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 83,
+        "fatigue": 4,
+        "squat": 68,
+        "bench": 48,
+        "cs": 4.64,
+        "runDist": 0
+      },
+      {
+        "day": 84,
+        "fatigue": 2,
+        "squat": 68,
+        "bench": 48,
+        "cs": 4.64,
+        "runDist": 18.8
+      }
+    ]
+  },
+  {
+    "profile": "Hybrid Elite",
+    "data": [
+      {
+        "day": 1,
+        "fatigue": 32,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 2,
+        "fatigue": 16,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 7.9
+      },
+      {
+        "day": 3,
+        "fatigue": 30,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 4,
+        "fatigue": 15,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 5,
+        "fatigue": 31,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 6,
+        "fatigue": 37,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 7,
+        "fatigue": 19,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 17.7
+      },
+      {
+        "day": 8,
+        "fatigue": 41,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 9,
+        "fatigue": 21,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 7.9
+      },
+      {
+        "day": 10,
+        "fatigue": 32,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 11,
+        "fatigue": 16,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 12,
+        "fatigue": 32,
+        "squat": 180,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 13,
+        "fatigue": 37,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 14,
+        "fatigue": 19,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 17.7
+      },
+      {
+        "day": 15,
+        "fatigue": 41,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 16,
+        "fatigue": 21,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 7.9
+      },
+      {
+        "day": 17,
+        "fatigue": 32,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 18,
+        "fatigue": 16,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 19,
+        "fatigue": 32,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 20,
+        "fatigue": 37,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 21,
+        "fatigue": 19,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 17.7
+      },
+      {
+        "day": 22,
+        "fatigue": 41,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 23,
+        "fatigue": 21,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 7.9
+      },
+      {
+        "day": 24,
+        "fatigue": 32,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 25,
+        "fatigue": 16,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 26,
+        "fatigue": 32,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 27,
+        "fatigue": 37,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 28,
+        "fatigue": 19,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 17.8
+      },
+      {
+        "day": 29,
+        "fatigue": 41,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 30,
+        "fatigue": 21,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 7.9
+      },
+      {
+        "day": 31,
+        "fatigue": 32,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 32,
+        "fatigue": 16,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 33,
+        "fatigue": 32,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 34,
+        "fatigue": 37,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 35,
+        "fatigue": 19,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 17.8
+      },
+      {
+        "day": 36,
+        "fatigue": 41,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 37,
+        "fatigue": 21,
+        "squat": 181,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 7.9
+      },
+      {
+        "day": 38,
+        "fatigue": 32,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 39,
+        "fatigue": 16,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 40,
+        "fatigue": 32,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 41,
+        "fatigue": 37,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.38,
+        "runDist": 0
+      },
+      {
+        "day": 42,
+        "fatigue": 19,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 17.8
+      },
+      {
+        "day": 43,
+        "fatigue": 41,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 44,
+        "fatigue": 21,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 7.9
+      },
+      {
+        "day": 45,
+        "fatigue": 32,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 46,
+        "fatigue": 16,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 47,
+        "fatigue": 32,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 48,
+        "fatigue": 37,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 49,
+        "fatigue": 19,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 17.8
+      },
+      {
+        "day": 50,
+        "fatigue": 41,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 51,
+        "fatigue": 21,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 7.9
+      },
+      {
+        "day": 52,
+        "fatigue": 32,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 53,
+        "fatigue": 16,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 54,
+        "fatigue": 32,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 55,
+        "fatigue": 37,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 56,
+        "fatigue": 19,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 17.8
+      },
+      {
+        "day": 57,
+        "fatigue": 41,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 58,
+        "fatigue": 21,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 7.9
+      },
+      {
+        "day": 59,
+        "fatigue": 32,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 60,
+        "fatigue": 16,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 61,
+        "fatigue": 32,
+        "squat": 182,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 62,
+        "fatigue": 37,
+        "squat": 183,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 63,
+        "fatigue": 19,
+        "squat": 183,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 17.8
+      },
+      {
+        "day": 64,
+        "fatigue": 41,
+        "squat": 183,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 65,
+        "fatigue": 21,
+        "squat": 183,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 7.9
+      },
+      {
+        "day": 66,
+        "fatigue": 32,
+        "squat": 183,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 67,
+        "fatigue": 16,
+        "squat": 183,
+        "bench": 140,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 68,
+        "fatigue": 32,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 69,
+        "fatigue": 37,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 70,
+        "fatigue": 19,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 17.8
+      },
+      {
+        "day": 71,
+        "fatigue": 41,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 72,
+        "fatigue": 21,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 7.9
+      },
+      {
+        "day": 73,
+        "fatigue": 32,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 74,
+        "fatigue": 16,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 75,
+        "fatigue": 32,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 76,
+        "fatigue": 37,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 77,
+        "fatigue": 19,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 17.8
+      },
+      {
+        "day": 78,
+        "fatigue": 41,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 79,
+        "fatigue": 21,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 7.9
+      },
+      {
+        "day": 80,
+        "fatigue": 32,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 81,
+        "fatigue": 16,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 82,
+        "fatigue": 32,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 83,
+        "fatigue": 37,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 0
+      },
+      {
+        "day": 84,
+        "fatigue": 19,
+        "squat": 183,
+        "bench": 141,
+        "cs": 4.39,
+        "runDist": 17.8
+      }
+    ]
+  },
+  {
+    "profile": "Bro Split",
+    "data": [
+      {
+        "day": 1,
+        "fatigue": 22,
+        "squat": 101,
+        "bench": 100,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 2,
+        "fatigue": 11,
+        "squat": 101,
+        "bench": 100,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 3,
+        "fatigue": 29,
+        "squat": 101,
+        "bench": 100,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 4,
+        "fatigue": 15,
+        "squat": 101,
+        "bench": 100,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 5,
+        "fatigue": 29,
+        "squat": 101,
+        "bench": 100,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 6,
+        "fatigue": 14,
+        "squat": 101,
+        "bench": 100,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 7,
+        "fatigue": 7,
+        "squat": 101,
+        "bench": 100,
+        "cs": 2.77,
+        "runDist": 11.2
+      },
+      {
+        "day": 8,
+        "fatigue": 25,
+        "squat": 102,
+        "bench": 100,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 9,
+        "fatigue": 13,
+        "squat": 102,
+        "bench": 100,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 10,
+        "fatigue": 30,
+        "squat": 102,
+        "bench": 101,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 11,
+        "fatigue": 15,
+        "squat": 102,
+        "bench": 101,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 12,
+        "fatigue": 29,
+        "squat": 102,
+        "bench": 101,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 13,
+        "fatigue": 15,
+        "squat": 102,
+        "bench": 101,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 14,
+        "fatigue": 7,
+        "squat": 102,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 11.2
+      },
+      {
+        "day": 15,
+        "fatigue": 25,
+        "squat": 103,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 16,
+        "fatigue": 13,
+        "squat": 103,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 17,
+        "fatigue": 30,
+        "squat": 103,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 18,
+        "fatigue": 15,
+        "squat": 103,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 19,
+        "fatigue": 29,
+        "squat": 103,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 20,
+        "fatigue": 15,
+        "squat": 103,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 21,
+        "fatigue": 7,
+        "squat": 103,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 11.2
+      },
+      {
+        "day": 22,
+        "fatigue": 25,
+        "squat": 104,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 23,
+        "fatigue": 13,
+        "squat": 104,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 24,
+        "fatigue": 30,
+        "squat": 104,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 25,
+        "fatigue": 15,
+        "squat": 104,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 26,
+        "fatigue": 29,
+        "squat": 104,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 27,
+        "fatigue": 15,
+        "squat": 104,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 28,
+        "fatigue": 7,
+        "squat": 104,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 11.2
+      },
+      {
+        "day": 29,
+        "fatigue": 25,
+        "squat": 105,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 30,
+        "fatigue": 13,
+        "squat": 105,
+        "bench": 101,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 31,
+        "fatigue": 30,
+        "squat": 105,
+        "bench": 102,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 32,
+        "fatigue": 15,
+        "squat": 105,
+        "bench": 102,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 33,
+        "fatigue": 29,
+        "squat": 106,
+        "bench": 102,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 34,
+        "fatigue": 15,
+        "squat": 106,
+        "bench": 102,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 35,
+        "fatigue": 7,
+        "squat": 106,
+        "bench": 102,
+        "cs": 2.78,
+        "runDist": 11.3
+      },
+      {
+        "day": 36,
+        "fatigue": 25,
+        "squat": 106,
+        "bench": 102,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 37,
+        "fatigue": 13,
+        "squat": 106,
+        "bench": 102,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 38,
+        "fatigue": 30,
+        "squat": 106,
+        "bench": 102,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 39,
+        "fatigue": 15,
+        "squat": 106,
+        "bench": 102,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 40,
+        "fatigue": 29,
+        "squat": 107,
+        "bench": 102,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 41,
+        "fatigue": 15,
+        "squat": 107,
+        "bench": 102,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 42,
+        "fatigue": 7,
+        "squat": 107,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 11.3
+      },
+      {
+        "day": 43,
+        "fatigue": 25,
+        "squat": 107,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 44,
+        "fatigue": 13,
+        "squat": 107,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 45,
+        "fatigue": 30,
+        "squat": 107,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 46,
+        "fatigue": 15,
+        "squat": 107,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 47,
+        "fatigue": 29,
+        "squat": 108,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 48,
+        "fatigue": 15,
+        "squat": 108,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 49,
+        "fatigue": 7,
+        "squat": 108,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 11.3
+      },
+      {
+        "day": 50,
+        "fatigue": 25,
+        "squat": 108,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 51,
+        "fatigue": 13,
+        "squat": 108,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 52,
+        "fatigue": 30,
+        "squat": 108,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 53,
+        "fatigue": 15,
+        "squat": 108,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 54,
+        "fatigue": 29,
+        "squat": 109,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 55,
+        "fatigue": 15,
+        "squat": 109,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 56,
+        "fatigue": 7,
+        "squat": 109,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 11.3
+      },
+      {
+        "day": 57,
+        "fatigue": 25,
+        "squat": 109,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 58,
+        "fatigue": 13,
+        "squat": 109,
+        "bench": 102,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 59,
+        "fatigue": 30,
+        "squat": 109,
+        "bench": 103,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 60,
+        "fatigue": 15,
+        "squat": 109,
+        "bench": 103,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 61,
+        "fatigue": 29,
+        "squat": 110,
+        "bench": 103,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 62,
+        "fatigue": 15,
+        "squat": 110,
+        "bench": 103,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 63,
+        "fatigue": 7,
+        "squat": 110,
+        "bench": 103,
+        "cs": 2.79,
+        "runDist": 11.3
+      },
+      {
+        "day": 64,
+        "fatigue": 25,
+        "squat": 110,
+        "bench": 103,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 65,
+        "fatigue": 13,
+        "squat": 110,
+        "bench": 103,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 66,
+        "fatigue": 30,
+        "squat": 110,
+        "bench": 103,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 67,
+        "fatigue": 15,
+        "squat": 110,
+        "bench": 103,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 68,
+        "fatigue": 29,
+        "squat": 111,
+        "bench": 103,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 69,
+        "fatigue": 15,
+        "squat": 111,
+        "bench": 103,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 70,
+        "fatigue": 7,
+        "squat": 111,
+        "bench": 103,
+        "cs": 2.8,
+        "runDist": 11.3
+      },
+      {
+        "day": 71,
+        "fatigue": 25,
+        "squat": 111,
+        "bench": 103,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 72,
+        "fatigue": 13,
+        "squat": 111,
+        "bench": 103,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 73,
+        "fatigue": 30,
+        "squat": 111,
+        "bench": 103,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 74,
+        "fatigue": 15,
+        "squat": 111,
+        "bench": 103,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 75,
+        "fatigue": 29,
+        "squat": 112,
+        "bench": 103,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 76,
+        "fatigue": 15,
+        "squat": 112,
+        "bench": 103,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 77,
+        "fatigue": 7,
+        "squat": 112,
+        "bench": 103,
+        "cs": 2.8,
+        "runDist": 11.3
+      },
+      {
+        "day": 78,
+        "fatigue": 25,
+        "squat": 112,
+        "bench": 103,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 79,
+        "fatigue": 13,
+        "squat": 112,
+        "bench": 103,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 80,
+        "fatigue": 30,
+        "squat": 112,
+        "bench": 104,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 81,
+        "fatigue": 15,
+        "squat": 112,
+        "bench": 104,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 82,
+        "fatigue": 29,
+        "squat": 113,
+        "bench": 104,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 83,
+        "fatigue": 15,
+        "squat": 113,
+        "bench": 104,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 84,
+        "fatigue": 7,
+        "squat": 113,
+        "bench": 104,
+        "cs": 2.8,
+        "runDist": 11.3
+      }
+    ]
+  },
+  {
+    "profile": "Busy Parent",
+    "data": [
+      {
+        "day": 1,
+        "fatigue": 22,
+        "squat": 51,
+        "bench": 40,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 2,
+        "fatigue": 11,
+        "squat": 51,
+        "bench": 40,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 3,
+        "fatigue": 29,
+        "squat": 51,
+        "bench": 41,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 4,
+        "fatigue": 15,
+        "squat": 51,
+        "bench": 41,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 5,
+        "fatigue": 7,
+        "squat": 51,
+        "bench": 41,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 6,
+        "fatigue": 4,
+        "squat": 51,
+        "bench": 41,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 7,
+        "fatigue": 2,
+        "squat": 51,
+        "bench": 41,
+        "cs": 2.6,
+        "runDist": 10.5
+      },
+      {
+        "day": 8,
+        "fatigue": 22,
+        "squat": 52,
+        "bench": 41,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 9,
+        "fatigue": 11,
+        "squat": 52,
+        "bench": 41,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 10,
+        "fatigue": 29,
+        "squat": 52,
+        "bench": 41,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 11,
+        "fatigue": 15,
+        "squat": 52,
+        "bench": 41,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 12,
+        "fatigue": 7,
+        "squat": 52,
+        "bench": 41,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 13,
+        "fatigue": 4,
+        "squat": 52,
+        "bench": 41,
+        "cs": 2.6,
+        "runDist": 0
+      },
+      {
+        "day": 14,
+        "fatigue": 2,
+        "squat": 52,
+        "bench": 41,
+        "cs": 2.61,
+        "runDist": 10.5
+      },
+      {
+        "day": 15,
+        "fatigue": 22,
+        "squat": 52,
+        "bench": 41,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 16,
+        "fatigue": 11,
+        "squat": 52,
+        "bench": 41,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 17,
+        "fatigue": 29,
+        "squat": 52,
+        "bench": 42,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 18,
+        "fatigue": 15,
+        "squat": 52,
+        "bench": 42,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 19,
+        "fatigue": 7,
+        "squat": 52,
+        "bench": 42,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 20,
+        "fatigue": 4,
+        "squat": 52,
+        "bench": 42,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 21,
+        "fatigue": 2,
+        "squat": 52,
+        "bench": 42,
+        "cs": 2.61,
+        "runDist": 10.6
+      },
+      {
+        "day": 22,
+        "fatigue": 22,
+        "squat": 53,
+        "bench": 42,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 23,
+        "fatigue": 11,
+        "squat": 53,
+        "bench": 42,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 24,
+        "fatigue": 29,
+        "squat": 53,
+        "bench": 43,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 25,
+        "fatigue": 15,
+        "squat": 53,
+        "bench": 43,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 26,
+        "fatigue": 7,
+        "squat": 53,
+        "bench": 43,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 27,
+        "fatigue": 4,
+        "squat": 53,
+        "bench": 43,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 28,
+        "fatigue": 2,
+        "squat": 53,
+        "bench": 43,
+        "cs": 2.61,
+        "runDist": 10.6
+      },
+      {
+        "day": 29,
+        "fatigue": 22,
+        "squat": 54,
+        "bench": 43,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 30,
+        "fatigue": 11,
+        "squat": 54,
+        "bench": 43,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 31,
+        "fatigue": 29,
+        "squat": 54,
+        "bench": 44,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 32,
+        "fatigue": 15,
+        "squat": 54,
+        "bench": 44,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 33,
+        "fatigue": 7,
+        "squat": 54,
+        "bench": 44,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 34,
+        "fatigue": 4,
+        "squat": 54,
+        "bench": 44,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 35,
+        "fatigue": 2,
+        "squat": 54,
+        "bench": 44,
+        "cs": 2.61,
+        "runDist": 10.6
+      },
+      {
+        "day": 36,
+        "fatigue": 22,
+        "squat": 55,
+        "bench": 44,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 37,
+        "fatigue": 11,
+        "squat": 55,
+        "bench": 44,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 38,
+        "fatigue": 29,
+        "squat": 55,
+        "bench": 44,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 39,
+        "fatigue": 15,
+        "squat": 55,
+        "bench": 44,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 40,
+        "fatigue": 7,
+        "squat": 55,
+        "bench": 44,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 41,
+        "fatigue": 4,
+        "squat": 55,
+        "bench": 44,
+        "cs": 2.61,
+        "runDist": 0
+      },
+      {
+        "day": 42,
+        "fatigue": 2,
+        "squat": 55,
+        "bench": 44,
+        "cs": 2.62,
+        "runDist": 10.6
+      },
+      {
+        "day": 43,
+        "fatigue": 22,
+        "squat": 55,
+        "bench": 44,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 44,
+        "fatigue": 11,
+        "squat": 55,
+        "bench": 44,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 45,
+        "fatigue": 29,
+        "squat": 55,
+        "bench": 45,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 46,
+        "fatigue": 15,
+        "squat": 55,
+        "bench": 45,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 47,
+        "fatigue": 7,
+        "squat": 55,
+        "bench": 45,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 48,
+        "fatigue": 4,
+        "squat": 55,
+        "bench": 45,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 49,
+        "fatigue": 2,
+        "squat": 55,
+        "bench": 45,
+        "cs": 2.62,
+        "runDist": 10.6
+      },
+      {
+        "day": 50,
+        "fatigue": 22,
+        "squat": 56,
+        "bench": 45,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 51,
+        "fatigue": 11,
+        "squat": 56,
+        "bench": 45,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 52,
+        "fatigue": 29,
+        "squat": 56,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 53,
+        "fatigue": 15,
+        "squat": 56,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 54,
+        "fatigue": 7,
+        "squat": 56,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 55,
+        "fatigue": 4,
+        "squat": 56,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 56,
+        "fatigue": 2,
+        "squat": 56,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 10.6
+      },
+      {
+        "day": 57,
+        "fatigue": 22,
+        "squat": 57,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 58,
+        "fatigue": 11,
+        "squat": 57,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 59,
+        "fatigue": 29,
+        "squat": 57,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 60,
+        "fatigue": 15,
+        "squat": 57,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 61,
+        "fatigue": 7,
+        "squat": 57,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 62,
+        "fatigue": 4,
+        "squat": 57,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 63,
+        "fatigue": 2,
+        "squat": 57,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 10.6
+      },
+      {
+        "day": 64,
+        "fatigue": 22,
+        "squat": 58,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 65,
+        "fatigue": 11,
+        "squat": 58,
+        "bench": 46,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 66,
+        "fatigue": 29,
+        "squat": 58,
+        "bench": 47,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 67,
+        "fatigue": 15,
+        "squat": 58,
+        "bench": 47,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 68,
+        "fatigue": 7,
+        "squat": 58,
+        "bench": 47,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 69,
+        "fatigue": 4,
+        "squat": 58,
+        "bench": 47,
+        "cs": 2.62,
+        "runDist": 0
+      },
+      {
+        "day": 70,
+        "fatigue": 2,
+        "squat": 58,
+        "bench": 47,
+        "cs": 2.63,
+        "runDist": 10.6
+      },
+      {
+        "day": 71,
+        "fatigue": 22,
+        "squat": 58,
+        "bench": 47,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 72,
+        "fatigue": 11,
+        "squat": 58,
+        "bench": 47,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 73,
+        "fatigue": 29,
+        "squat": 58,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 74,
+        "fatigue": 15,
+        "squat": 58,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 75,
+        "fatigue": 7,
+        "squat": 58,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 76,
+        "fatigue": 4,
+        "squat": 58,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 77,
+        "fatigue": 2,
+        "squat": 58,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 10.6
+      },
+      {
+        "day": 78,
+        "fatigue": 22,
+        "squat": 59,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 79,
+        "fatigue": 11,
+        "squat": 59,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 80,
+        "fatigue": 29,
+        "squat": 59,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 81,
+        "fatigue": 15,
+        "squat": 59,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 82,
+        "fatigue": 7,
+        "squat": 59,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 83,
+        "fatigue": 4,
+        "squat": 59,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 0
+      },
+      {
+        "day": 84,
+        "fatigue": 2,
+        "squat": 59,
+        "bench": 48,
+        "cs": 2.63,
+        "runDist": 10.7
+      }
+    ]
+  },
+  {
+    "profile": "Senior Lifter",
+    "data": [
+      {
+        "day": 1,
+        "fatigue": 22,
+        "squat": 81,
+        "bench": 60,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 2,
+        "fatigue": 11,
+        "squat": 81,
+        "bench": 60,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 3,
+        "fatigue": 29,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 4,
+        "fatigue": 15,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 5,
+        "fatigue": 7,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 6,
+        "fatigue": 4,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 7,
+        "fatigue": 2,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.08,
+        "runDist": 8.4
+      },
+      {
+        "day": 8,
+        "fatigue": 22,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 9,
+        "fatigue": 11,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 10,
+        "fatigue": 29,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 11,
+        "fatigue": 15,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 12,
+        "fatigue": 7,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 13,
+        "fatigue": 4,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.08,
+        "runDist": 0
+      },
+      {
+        "day": 14,
+        "fatigue": 2,
+        "squat": 81,
+        "bench": 61,
+        "cs": 2.09,
+        "runDist": 8.4
+      },
+      {
+        "day": 15,
+        "fatigue": 22,
+        "squat": 82,
+        "bench": 61,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 16,
+        "fatigue": 11,
+        "squat": 82,
+        "bench": 61,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 17,
+        "fatigue": 29,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 18,
+        "fatigue": 15,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 19,
+        "fatigue": 7,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 20,
+        "fatigue": 4,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 21,
+        "fatigue": 2,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 8.4
+      },
+      {
+        "day": 22,
+        "fatigue": 22,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 23,
+        "fatigue": 11,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 24,
+        "fatigue": 29,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 25,
+        "fatigue": 15,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 26,
+        "fatigue": 7,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 27,
+        "fatigue": 4,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 28,
+        "fatigue": 2,
+        "squat": 82,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 8.5
+      },
+      {
+        "day": 29,
+        "fatigue": 22,
+        "squat": 83,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 30,
+        "fatigue": 11,
+        "squat": 83,
+        "bench": 62,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 31,
+        "fatigue": 29,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 32,
+        "fatigue": 15,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 33,
+        "fatigue": 7,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 34,
+        "fatigue": 4,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.09,
+        "runDist": 0
+      },
+      {
+        "day": 35,
+        "fatigue": 2,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.1,
+        "runDist": 8.5
+      },
+      {
+        "day": 36,
+        "fatigue": 22,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 37,
+        "fatigue": 11,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 38,
+        "fatigue": 29,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 39,
+        "fatigue": 15,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 40,
+        "fatigue": 7,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 41,
+        "fatigue": 4,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 42,
+        "fatigue": 2,
+        "squat": 83,
+        "bench": 63,
+        "cs": 2.1,
+        "runDist": 8.5
+      },
+      {
+        "day": 43,
+        "fatigue": 22,
+        "squat": 84,
+        "bench": 63,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 44,
+        "fatigue": 11,
+        "squat": 84,
+        "bench": 63,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 45,
+        "fatigue": 29,
+        "squat": 84,
+        "bench": 64,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 46,
+        "fatigue": 15,
+        "squat": 84,
+        "bench": 64,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 47,
+        "fatigue": 7,
+        "squat": 84,
+        "bench": 64,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 48,
+        "fatigue": 4,
+        "squat": 84,
+        "bench": 64,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 49,
+        "fatigue": 2,
+        "squat": 84,
+        "bench": 64,
+        "cs": 2.1,
+        "runDist": 8.5
+      },
+      {
+        "day": 50,
+        "fatigue": 22,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 51,
+        "fatigue": 11,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 52,
+        "fatigue": 29,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 53,
+        "fatigue": 15,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 54,
+        "fatigue": 7,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 55,
+        "fatigue": 4,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.1,
+        "runDist": 0
+      },
+      {
+        "day": 56,
+        "fatigue": 2,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.11,
+        "runDist": 8.5
+      },
+      {
+        "day": 57,
+        "fatigue": 22,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 58,
+        "fatigue": 11,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 59,
+        "fatigue": 29,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 60,
+        "fatigue": 15,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 61,
+        "fatigue": 7,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 62,
+        "fatigue": 4,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 63,
+        "fatigue": 2,
+        "squat": 85,
+        "bench": 64,
+        "cs": 2.11,
+        "runDist": 8.5
+      },
+      {
+        "day": 64,
+        "fatigue": 22,
+        "squat": 86,
+        "bench": 64,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 65,
+        "fatigue": 11,
+        "squat": 86,
+        "bench": 64,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 66,
+        "fatigue": 29,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 67,
+        "fatigue": 15,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 68,
+        "fatigue": 7,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 69,
+        "fatigue": 4,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 70,
+        "fatigue": 2,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 8.5
+      },
+      {
+        "day": 71,
+        "fatigue": 22,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 72,
+        "fatigue": 11,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 73,
+        "fatigue": 29,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 74,
+        "fatigue": 15,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 75,
+        "fatigue": 7,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 76,
+        "fatigue": 4,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 77,
+        "fatigue": 2,
+        "squat": 86,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 8.6
+      },
+      {
+        "day": 78,
+        "fatigue": 22,
+        "squat": 87,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 79,
+        "fatigue": 11,
+        "squat": 87,
+        "bench": 65,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 80,
+        "fatigue": 29,
+        "squat": 87,
+        "bench": 66,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 81,
+        "fatigue": 15,
+        "squat": 87,
+        "bench": 66,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 82,
+        "fatigue": 7,
+        "squat": 87,
+        "bench": 66,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 83,
+        "fatigue": 4,
+        "squat": 87,
+        "bench": 66,
+        "cs": 2.11,
+        "runDist": 0
+      },
+      {
+        "day": 84,
+        "fatigue": 2,
+        "squat": 87,
+        "bench": 66,
+        "cs": 2.12,
+        "runDist": 8.6
+      }
+    ]
+  },
+  {
+    "profile": "Injury Prone",
+    "data": [
+      {
+        "day": 1,
+        "fatigue": 22,
+        "squat": 41,
+        "bench": 30,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 2,
+        "fatigue": 11,
+        "squat": 41,
+        "bench": 30,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 3,
+        "fatigue": 29,
+        "squat": 41,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 4,
+        "fatigue": 15,
+        "squat": 41,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 5,
+        "fatigue": 7,
+        "squat": 41,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 6,
+        "fatigue": 4,
+        "squat": 41,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 7,
+        "fatigue": 2,
+        "squat": 41,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 9.6
+      },
+      {
+        "day": 8,
+        "fatigue": 22,
+        "squat": 42,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 9,
+        "fatigue": 11,
+        "squat": 42,
+        "bench": 31,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 10,
+        "fatigue": 29,
+        "squat": 42,
+        "bench": 32,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 11,
+        "fatigue": 15,
+        "squat": 42,
+        "bench": 32,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 12,
+        "fatigue": 7,
+        "squat": 42,
+        "bench": 32,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 13,
+        "fatigue": 4,
+        "squat": 42,
+        "bench": 32,
+        "cs": 2.38,
+        "runDist": 0
+      },
+      {
+        "day": 14,
+        "fatigue": 2,
+        "squat": 42,
+        "bench": 32,
+        "cs": 2.39,
+        "runDist": 9.7
+      },
+      {
+        "day": 15,
+        "fatigue": 22,
+        "squat": 43,
+        "bench": 32,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 16,
+        "fatigue": 11,
+        "squat": 43,
+        "bench": 32,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 17,
+        "fatigue": 29,
+        "squat": 43,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 18,
+        "fatigue": 15,
+        "squat": 43,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 19,
+        "fatigue": 7,
+        "squat": 43,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 20,
+        "fatigue": 4,
+        "squat": 43,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 21,
+        "fatigue": 2,
+        "squat": 43,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 9.7
+      },
+      {
+        "day": 22,
+        "fatigue": 22,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 23,
+        "fatigue": 11,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 24,
+        "fatigue": 29,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 25,
+        "fatigue": 15,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 26,
+        "fatigue": 7,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 27,
+        "fatigue": 4,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 28,
+        "fatigue": 2,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 9.7
+      },
+      {
+        "day": 29,
+        "fatigue": 22,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 30,
+        "fatigue": 11,
+        "squat": 44,
+        "bench": 33,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 31,
+        "fatigue": 29,
+        "squat": 44,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 32,
+        "fatigue": 15,
+        "squat": 44,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 33,
+        "fatigue": 7,
+        "squat": 44,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 34,
+        "fatigue": 4,
+        "squat": 44,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 35,
+        "fatigue": 2,
+        "squat": 44,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 9.7
+      },
+      {
+        "day": 36,
+        "fatigue": 22,
+        "squat": 45,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 37,
+        "fatigue": 11,
+        "squat": 45,
+        "bench": 34,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 38,
+        "fatigue": 29,
+        "squat": 45,
+        "bench": 35,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 39,
+        "fatigue": 15,
+        "squat": 45,
+        "bench": 35,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 40,
+        "fatigue": 7,
+        "squat": 45,
+        "bench": 35,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 41,
+        "fatigue": 4,
+        "squat": 45,
+        "bench": 35,
+        "cs": 2.39,
+        "runDist": 0
+      },
+      {
+        "day": 42,
+        "fatigue": 2,
+        "squat": 45,
+        "bench": 35,
+        "cs": 2.4,
+        "runDist": 9.7
+      },
+      {
+        "day": 43,
+        "fatigue": 22,
+        "squat": 46,
+        "bench": 35,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 44,
+        "fatigue": 11,
+        "squat": 46,
+        "bench": 35,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 45,
+        "fatigue": 29,
+        "squat": 46,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 46,
+        "fatigue": 15,
+        "squat": 46,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 47,
+        "fatigue": 7,
+        "squat": 46,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 48,
+        "fatigue": 4,
+        "squat": 46,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 49,
+        "fatigue": 2,
+        "squat": 46,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 9.7
+      },
+      {
+        "day": 50,
+        "fatigue": 22,
+        "squat": 47,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 51,
+        "fatigue": 11,
+        "squat": 47,
+        "bench": 36,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 52,
+        "fatigue": 29,
+        "squat": 47,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 53,
+        "fatigue": 15,
+        "squat": 47,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 54,
+        "fatigue": 7,
+        "squat": 47,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 55,
+        "fatigue": 4,
+        "squat": 47,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 56,
+        "fatigue": 2,
+        "squat": 47,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 9.7
+      },
+      {
+        "day": 57,
+        "fatigue": 22,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 58,
+        "fatigue": 11,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 59,
+        "fatigue": 29,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 60,
+        "fatigue": 15,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 61,
+        "fatigue": 7,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 62,
+        "fatigue": 4,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.4,
+        "runDist": 0
+      },
+      {
+        "day": 63,
+        "fatigue": 2,
+        "squat": 48,
+        "bench": 37,
+        "cs": 2.41,
+        "runDist": 9.7
+      },
+      {
+        "day": 64,
+        "fatigue": 22,
+        "squat": 49,
+        "bench": 37,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 65,
+        "fatigue": 11,
+        "squat": 49,
+        "bench": 37,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 66,
+        "fatigue": 29,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 67,
+        "fatigue": 15,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 68,
+        "fatigue": 7,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 69,
+        "fatigue": 4,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 70,
+        "fatigue": 2,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 9.7
+      },
+      {
+        "day": 71,
+        "fatigue": 22,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 72,
+        "fatigue": 11,
+        "squat": 49,
+        "bench": 38,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 73,
+        "fatigue": 29,
+        "squat": 49,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 74,
+        "fatigue": 15,
+        "squat": 49,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 75,
+        "fatigue": 7,
+        "squat": 49,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 76,
+        "fatigue": 4,
+        "squat": 49,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 77,
+        "fatigue": 2,
+        "squat": 49,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 9.8
+      },
+      {
+        "day": 78,
+        "fatigue": 22,
+        "squat": 50,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 79,
+        "fatigue": 11,
+        "squat": 50,
+        "bench": 39,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 80,
+        "fatigue": 29,
+        "squat": 50,
+        "bench": 40,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 81,
+        "fatigue": 15,
+        "squat": 50,
+        "bench": 40,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 82,
+        "fatigue": 7,
+        "squat": 50,
+        "bench": 40,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 83,
+        "fatigue": 4,
+        "squat": 50,
+        "bench": 40,
+        "cs": 2.41,
+        "runDist": 0
+      },
+      {
+        "day": 84,
+        "fatigue": 2,
+        "squat": 50,
+        "bench": 40,
+        "cs": 2.42,
+        "runDist": 9.8
+      }
+    ]
+  },
+  {
+    "profile": "Tactical Athlete",
+    "data": [
+      {
+        "day": 1,
+        "fatigue": 32,
+        "squat": 140,
+        "bench": 100,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 2,
+        "fatigue": 16,
+        "squat": 140,
+        "bench": 100,
+        "cs": 4.16,
+        "runDist": 7.5
+      },
+      {
+        "day": 3,
+        "fatigue": 30,
+        "squat": 140,
+        "bench": 100,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 4,
+        "fatigue": 15,
+        "squat": 140,
+        "bench": 100,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 5,
+        "fatigue": 31,
+        "squat": 140,
+        "bench": 100,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 6,
+        "fatigue": 16,
+        "squat": 140,
+        "bench": 100,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 7,
+        "fatigue": 8,
+        "squat": 140,
+        "bench": 100,
+        "cs": 4.16,
+        "runDist": 16.8
+      },
+      {
+        "day": 8,
+        "fatigue": 36,
+        "squat": 140,
+        "bench": 100,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 9,
+        "fatigue": 18,
+        "squat": 140,
+        "bench": 100,
+        "cs": 4.16,
+        "runDist": 7.5
+      },
+      {
+        "day": 10,
+        "fatigue": 30,
+        "squat": 141,
+        "bench": 100,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 11,
+        "fatigue": 15,
+        "squat": 141,
+        "bench": 100,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 12,
+        "fatigue": 31,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 13,
+        "fatigue": 16,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 14,
+        "fatigue": 8,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 16.9
+      },
+      {
+        "day": 15,
+        "fatigue": 36,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 16,
+        "fatigue": 18,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 7.5
+      },
+      {
+        "day": 17,
+        "fatigue": 30,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 18,
+        "fatigue": 15,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 19,
+        "fatigue": 31,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 20,
+        "fatigue": 16,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 21,
+        "fatigue": 8,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 16.9
+      },
+      {
+        "day": 22,
+        "fatigue": 36,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 23,
+        "fatigue": 18,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 7.5
+      },
+      {
+        "day": 24,
+        "fatigue": 30,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 25,
+        "fatigue": 15,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 26,
+        "fatigue": 31,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 27,
+        "fatigue": 16,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.16,
+        "runDist": 0
+      },
+      {
+        "day": 28,
+        "fatigue": 8,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.17,
+        "runDist": 16.9
+      },
+      {
+        "day": 29,
+        "fatigue": 36,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 30,
+        "fatigue": 18,
+        "squat": 141,
+        "bench": 101,
+        "cs": 4.17,
+        "runDist": 7.5
+      },
+      {
+        "day": 31,
+        "fatigue": 30,
+        "squat": 142,
+        "bench": 101,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 32,
+        "fatigue": 15,
+        "squat": 142,
+        "bench": 101,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 33,
+        "fatigue": 31,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 34,
+        "fatigue": 16,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 35,
+        "fatigue": 8,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 16.9
+      },
+      {
+        "day": 36,
+        "fatigue": 36,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 37,
+        "fatigue": 18,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 7.5
+      },
+      {
+        "day": 38,
+        "fatigue": 30,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 39,
+        "fatigue": 15,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 40,
+        "fatigue": 31,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 41,
+        "fatigue": 16,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 42,
+        "fatigue": 8,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 16.9
+      },
+      {
+        "day": 43,
+        "fatigue": 36,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 44,
+        "fatigue": 18,
+        "squat": 142,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 7.5
+      },
+      {
+        "day": 45,
+        "fatigue": 30,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 46,
+        "fatigue": 15,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 47,
+        "fatigue": 31,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 48,
+        "fatigue": 16,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 49,
+        "fatigue": 8,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 16.9
+      },
+      {
+        "day": 50,
+        "fatigue": 36,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 51,
+        "fatigue": 18,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 7.5
+      },
+      {
+        "day": 52,
+        "fatigue": 30,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 53,
+        "fatigue": 15,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 54,
+        "fatigue": 31,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 55,
+        "fatigue": 16,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 56,
+        "fatigue": 8,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 16.9
+      },
+      {
+        "day": 57,
+        "fatigue": 36,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 58,
+        "fatigue": 18,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 7.5
+      },
+      {
+        "day": 59,
+        "fatigue": 30,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 60,
+        "fatigue": 15,
+        "squat": 143,
+        "bench": 102,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 61,
+        "fatigue": 31,
+        "squat": 143,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 62,
+        "fatigue": 16,
+        "squat": 143,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 63,
+        "fatigue": 8,
+        "squat": 143,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 16.9
+      },
+      {
+        "day": 64,
+        "fatigue": 36,
+        "squat": 143,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 65,
+        "fatigue": 18,
+        "squat": 143,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 7.5
+      },
+      {
+        "day": 66,
+        "fatigue": 30,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 67,
+        "fatigue": 15,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 68,
+        "fatigue": 31,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 69,
+        "fatigue": 16,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 70,
+        "fatigue": 8,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 16.9
+      },
+      {
+        "day": 71,
+        "fatigue": 36,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 72,
+        "fatigue": 18,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 7.5
+      },
+      {
+        "day": 73,
+        "fatigue": 30,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 74,
+        "fatigue": 15,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 75,
+        "fatigue": 31,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 76,
+        "fatigue": 16,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 77,
+        "fatigue": 8,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 16.9
+      },
+      {
+        "day": 78,
+        "fatigue": 36,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 79,
+        "fatigue": 18,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 7.5
+      },
+      {
+        "day": 80,
+        "fatigue": 30,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 81,
+        "fatigue": 15,
+        "squat": 144,
+        "bench": 103,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 82,
+        "fatigue": 31,
+        "squat": 144,
+        "bench": 104,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 83,
+        "fatigue": 16,
+        "squat": 144,
+        "bench": 104,
+        "cs": 4.17,
+        "runDist": 0
+      },
+      {
+        "day": 84,
+        "fatigue": 8,
+        "squat": 144,
+        "bench": 104,
+        "cs": 4.18,
+        "runDist": 16.9
+      }
+    ]
+  },
+  {
+    "profile": "Ultra Dreamer",
+    "data": [
+      {
+        "day": 1,
+        "fatigue": 22,
+        "squat": 51,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 2,
+        "fatigue": 11,
+        "squat": 51,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 5
+      },
+      {
+        "day": 3,
+        "fatigue": 27,
+        "squat": 52,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 4,
+        "fatigue": 13,
+        "squat": 52,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 5,
+        "fatigue": 7,
+        "squat": 52,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 6,
+        "fatigue": 3,
+        "squat": 52,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 7,
+        "fatigue": 2,
+        "squat": 52,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 11.2
+      },
+      {
+        "day": 8,
+        "fatigue": 22,
+        "squat": 52,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 9,
+        "fatigue": 11,
+        "squat": 52,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 5
+      },
+      {
+        "day": 10,
+        "fatigue": 27,
+        "squat": 53,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 11,
+        "fatigue": 14,
+        "squat": 53,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 12,
+        "fatigue": 7,
+        "squat": 53,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 13,
+        "fatigue": 3,
+        "squat": 53,
+        "bench": 40,
+        "cs": 2.77,
+        "runDist": 0
+      },
+      {
+        "day": 14,
+        "fatigue": 2,
+        "squat": 53,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 11.2
+      },
+      {
+        "day": 15,
+        "fatigue": 22,
+        "squat": 54,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 16,
+        "fatigue": 11,
+        "squat": 54,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 5
+      },
+      {
+        "day": 17,
+        "fatigue": 27,
+        "squat": 55,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 18,
+        "fatigue": 14,
+        "squat": 55,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 19,
+        "fatigue": 7,
+        "squat": 55,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 20,
+        "fatigue": 3,
+        "squat": 55,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 21,
+        "fatigue": 2,
+        "squat": 55,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 11.3
+      },
+      {
+        "day": 22,
+        "fatigue": 22,
+        "squat": 55,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 23,
+        "fatigue": 11,
+        "squat": 55,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 5
+      },
+      {
+        "day": 24,
+        "fatigue": 27,
+        "squat": 56,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 25,
+        "fatigue": 14,
+        "squat": 56,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 26,
+        "fatigue": 7,
+        "squat": 56,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 27,
+        "fatigue": 3,
+        "squat": 56,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 28,
+        "fatigue": 2,
+        "squat": 56,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 11.3
+      },
+      {
+        "day": 29,
+        "fatigue": 22,
+        "squat": 57,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 30,
+        "fatigue": 11,
+        "squat": 57,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 5
+      },
+      {
+        "day": 31,
+        "fatigue": 27,
+        "squat": 57,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 32,
+        "fatigue": 14,
+        "squat": 57,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 33,
+        "fatigue": 7,
+        "squat": 57,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 34,
+        "fatigue": 3,
+        "squat": 57,
+        "bench": 40,
+        "cs": 2.78,
+        "runDist": 0
+      },
+      {
+        "day": 35,
+        "fatigue": 2,
+        "squat": 57,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 11.3
+      },
+      {
+        "day": 36,
+        "fatigue": 22,
+        "squat": 58,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 37,
+        "fatigue": 11,
+        "squat": 58,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 5
+      },
+      {
+        "day": 38,
+        "fatigue": 27,
+        "squat": 59,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 39,
+        "fatigue": 14,
+        "squat": 59,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 40,
+        "fatigue": 7,
+        "squat": 59,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 41,
+        "fatigue": 3,
+        "squat": 59,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 42,
+        "fatigue": 2,
+        "squat": 59,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 11.3
+      },
+      {
+        "day": 43,
+        "fatigue": 22,
+        "squat": 60,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 44,
+        "fatigue": 11,
+        "squat": 60,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 5
+      },
+      {
+        "day": 45,
+        "fatigue": 27,
+        "squat": 60,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 46,
+        "fatigue": 14,
+        "squat": 60,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 47,
+        "fatigue": 7,
+        "squat": 60,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 48,
+        "fatigue": 3,
+        "squat": 60,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 49,
+        "fatigue": 2,
+        "squat": 60,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 11.3
+      },
+      {
+        "day": 50,
+        "fatigue": 22,
+        "squat": 61,
+        "bench": 40,
+        "cs": 2.79,
+        "runDist": 0
+      },
+      {
+        "day": 51,
+        "fatigue": 11,
+        "squat": 61,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 5
+      },
+      {
+        "day": 52,
+        "fatigue": 27,
+        "squat": 62,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 53,
+        "fatigue": 14,
+        "squat": 62,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 54,
+        "fatigue": 7,
+        "squat": 62,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 55,
+        "fatigue": 3,
+        "squat": 62,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 56,
+        "fatigue": 2,
+        "squat": 62,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 11.3
+      },
+      {
+        "day": 57,
+        "fatigue": 22,
+        "squat": 62,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 58,
+        "fatigue": 11,
+        "squat": 62,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 5
+      },
+      {
+        "day": 59,
+        "fatigue": 27,
+        "squat": 63,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 60,
+        "fatigue": 14,
+        "squat": 63,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 61,
+        "fatigue": 7,
+        "squat": 63,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 62,
+        "fatigue": 3,
+        "squat": 63,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 63,
+        "fatigue": 2,
+        "squat": 63,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 11.3
+      },
+      {
+        "day": 64,
+        "fatigue": 22,
+        "squat": 64,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 65,
+        "fatigue": 11,
+        "squat": 64,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 5
+      },
+      {
+        "day": 66,
+        "fatigue": 27,
+        "squat": 64,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 67,
+        "fatigue": 14,
+        "squat": 64,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 68,
+        "fatigue": 7,
+        "squat": 64,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 69,
+        "fatigue": 3,
+        "squat": 64,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 70,
+        "fatigue": 2,
+        "squat": 64,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 11.3
+      },
+      {
+        "day": 71,
+        "fatigue": 22,
+        "squat": 65,
+        "bench": 40,
+        "cs": 2.8,
+        "runDist": 0
+      },
+      {
+        "day": 72,
+        "fatigue": 11,
+        "squat": 65,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 5
+      },
+      {
+        "day": 73,
+        "fatigue": 27,
+        "squat": 66,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 0
+      },
+      {
+        "day": 74,
+        "fatigue": 14,
+        "squat": 66,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 0
+      },
+      {
+        "day": 75,
+        "fatigue": 7,
+        "squat": 66,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 0
+      },
+      {
+        "day": 76,
+        "fatigue": 3,
+        "squat": 66,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 0
+      },
+      {
+        "day": 77,
+        "fatigue": 2,
+        "squat": 66,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 11.4
+      },
+      {
+        "day": 78,
+        "fatigue": 22,
+        "squat": 66,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 0
+      },
+      {
+        "day": 79,
+        "fatigue": 11,
+        "squat": 66,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 5.1
+      },
+      {
+        "day": 80,
+        "fatigue": 27,
+        "squat": 67,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 0
+      },
+      {
+        "day": 81,
+        "fatigue": 14,
+        "squat": 67,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 0
+      },
+      {
+        "day": 82,
+        "fatigue": 7,
+        "squat": 67,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 0
+      },
+      {
+        "day": 83,
+        "fatigue": 3,
+        "squat": 67,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 0
+      },
+      {
+        "day": 84,
+        "fatigue": 2,
+        "squat": 67,
+        "bench": 40,
+        "cs": 2.81,
+        "runDist": 11.4
+      }
+    ]
+  }
+];
+        const colors = ['#e6194b', '#3cb44b', '#ffe119', '#4363d8', '#f58231', '#911eb4', '#46f0f0', '#f032e6', '#bcf60c', '#fabebe'];
+
+        function createChart(id, label, key) {
+            new Chart(document.getElementById(id), {
+                type: 'line',
+                data: {
+                    labels: Array.from({length: 84}, (_, i) => i + 1),
+                    datasets: data.map((d, i) => ({
+                        label: d.profile,
+                        data: d.data.map(day => day[key]),
+                        borderColor: colors[i],
+                        tension: 0.4,
+                        radius: 0
+                    }))
+                },
+                options: { 
+                    responsive: true, 
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: { title: { display: true, text: label } },
+                    scales: { y: { grid: { color: '#333' } }, x: { grid: { color: '#333' } } }
+                }
+            });
+        }
+        createChart('squatChart', 'Squat 1RM (kg)', 'squat');
+        createChart('fatigueChart', 'Systemic Fatigue', 'fatigue');
+        createChart('runChart', 'Critical Speed (m/s)', 'cs');
+    </script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+[
+  {
+    "name": "Squat",
+    "group": "legs_quad",
+    "systemic": 1
+  },
+  {
+    "name": "Squat (High Bar)",
+    "group": "legs_quad",
+    "systemic": 1
+  },
+  {
+    "name": "Squat (Low Bar)",
+    "group": "legs_quad",
+    "systemic": 1.1
+  },
+  {
+    "name": "Front Squat",
+    "group": "legs_quad",
+    "systemic": 0.9
+  },
+  {
+    "name": "Safety Bar Squat",
+    "group": "legs_quad",
+    "systemic": 1
+  },
+  {
+    "name": "Goblet Squat",
+    "group": "legs_quad",
+    "systemic": 0.6
+  },
+  {
+    "name": "Leg Press",
+    "group": "legs_quad",
+    "systemic": 0.6
+  },
+  {
+    "name": "Hack Squat",
+    "group": "legs_quad",
+    "systemic": 0.7
+  },
+  {
+    "name": "Bulgarian Split Squat",
+    "group": "legs_quad",
+    "systemic": 0.8
+  },
+  {
+    "name": "Lunge",
+    "group": "legs_quad",
+    "systemic": 0.6
+  },
+  {
+    "name": "Leg Extension",
+    "group": "legs_quad",
+    "systemic": 0.3
+  },
+  {
+    "name": "Step Up",
+    "group": "legs_quad",
+    "systemic": 0.5
+  },
+  {
+    "name": "Deadlift",
+    "group": "legs_hinge",
+    "systemic": 1.3
+  },
+  {
+    "name": "Deadlift (Sumo)",
+    "group": "legs_hinge",
+    "systemic": 1.2
+  },
+  {
+    "name": "RDL",
+    "group": "legs_hinge",
+    "systemic": 0.9
+  },
+  {
+    "name": "Stiff Leg Deadlift",
+    "group": "legs_hinge",
+    "systemic": 1
+  },
+  {
+    "name": "Trap Bar Deadlift",
+    "group": "legs_hinge",
+    "systemic": 1.1
+  },
+  {
+    "name": "Hip Thrust",
+    "group": "legs_hinge",
+    "systemic": 0.8
+  },
+  {
+    "name": "Leg Curl",
+    "group": "legs_hinge",
+    "systemic": 0.3
+  },
+  {
+    "name": "Back Extension",
+    "group": "legs_hinge",
+    "systemic": 0.4
+  },
+  {
+    "name": "Good Morning",
+    "group": "legs_hinge",
+    "systemic": 0.7
+  },
+  {
+    "name": "Bench Press",
+    "group": "push_horizontal",
+    "systemic": 0.8
+  },
+  {
+    "name": "Bench Press (Close Grip)",
+    "group": "push_horizontal",
+    "systemic": 0.7
+  },
+  {
+    "name": "Incline Bench",
+    "group": "push_horizontal",
+    "systemic": 0.7
+  },
+  {
+    "name": "Decline Bench",
+    "group": "push_horizontal",
+    "systemic": 0.7
+  },
+  {
+    "name": "Dumbbell Press",
+    "group": "push_horizontal",
+    "systemic": 0.6
+  },
+  {
+    "name": "Incline Dumbbell Press",
+    "group": "push_horizontal",
+    "systemic": 0.6
+  },
+  {
+    "name": "Floor Press",
+    "group": "push_horizontal",
+    "systemic": 0.7
+  },
+  {
+    "name": "Push Up",
+    "group": "push_horizontal",
+    "systemic": 0.4
+  },
+  {
+    "name": "Dips",
+    "group": "push_vertical",
+    "systemic": 0.6
+  },
+  {
+    "name": "Cable Crossover",
+    "group": "push_iso",
+    "systemic": 0.2
+  },
+  {
+    "name": "Pec Deck",
+    "group": "push_iso",
+    "systemic": 0.2
+  },
+  {
+    "name": "Overhead Press",
+    "group": "push_vertical",
+    "systemic": 0.75
+  },
+  {
+    "name": "Seated Press",
+    "group": "push_vertical",
+    "systemic": 0.6
+  },
+  {
+    "name": "Dumbbell Shoulder Press",
+    "group": "push_vertical",
+    "systemic": 0.5
+  },
+  {
+    "name": "Arnold Press",
+    "group": "push_vertical",
+    "systemic": 0.5
+  },
+  {
+    "name": "Push Press",
+    "group": "push_vertical",
+    "systemic": 0.9
+  },
+  {
+    "name": "Lateral Raise",
+    "group": "push_iso",
+    "systemic": 0.2
+  },
+  {
+    "name": "Front Raise",
+    "group": "push_iso",
+    "systemic": 0.2
+  },
+  {
+    "name": "Rear Delt Fly",
+    "group": "pull_iso",
+    "systemic": 0.2
+  },
+  {
+    "name": "Pull Up",
+    "group": "pull_vertical",
+    "systemic": 0.7
+  },
+  {
+    "name": "Chin Up",
+    "group": "pull_vertical",
+    "systemic": 0.7
+  },
+  {
+    "name": "Lat Pulldown",
+    "group": "pull_vertical",
+    "systemic": 0.5
+  },
+  {
+    "name": "Close Grip Pulldown",
+    "group": "pull_vertical",
+    "systemic": 0.5
+  },
+  {
+    "name": "Straight Arm Pulldown",
+    "group": "pull_iso",
+    "systemic": 0.3
+  },
+  {
+    "name": "Barbell Row",
+    "group": "pull_horizontal",
+    "systemic": 0.8
+  },
+  {
+    "name": "Row",
+    "group": "pull_horizontal",
+    "systemic": 0.8
+  },
+  {
+    "name": "Pendlay Row",
+    "group": "pull_horizontal",
+    "systemic": 0.9
+  },
+  {
+    "name": "Dumbbell Row",
+    "group": "pull_horizontal",
+    "systemic": 0.6
+  },
+  {
+    "name": "Cable Row",
+    "group": "pull_horizontal",
+    "systemic": 0.5
+  },
+  {
+    "name": "T-Bar Row",
+    "group": "pull_horizontal",
+    "systemic": 0.7
+  },
+  {
+    "name": "Chest Supported Row",
+    "group": "pull_horizontal",
+    "systemic": 0.6
+  },
+  {
+    "name": "Face Pull",
+    "group": "pull_iso",
+    "systemic": 0.3
+  },
+  {
+    "name": "Shrugs",
+    "group": "pull_iso",
+    "systemic": 0.4
+  },
+  {
+    "name": "Bicep Curl",
+    "group": "pull_iso",
+    "systemic": 0.2
+  },
+  {
+    "name": "Hammer Curl",
+    "group": "pull_iso",
+    "systemic": 0.2
+  },
+  {
+    "name": "Preacher Curl",
+    "group": "pull_iso",
+    "systemic": 0.2
+  },
+  {
+    "name": "Tricep Extension",
+    "group": "push_iso",
+    "systemic": 0.2
+  },
+  {
+    "name": "Skullcrusher",
+    "group": "push_iso",
+    "systemic": 0.3
+  },
+  {
+    "name": "Overhead Extension",
+    "group": "push_iso",
+    "systemic": 0.2
+  },
+  {
+    "name": "Plank",
+    "group": "core",
+    "systemic": 0.3
+  },
+  {
+    "name": "Hanging Leg Raise",
+    "group": "core",
+    "systemic": 0.4
+  },
+  {
+    "name": "Cable Crunch",
+    "group": "core",
+    "systemic": 0.3
+  },
+  {
+    "name": "Ab Wheel",
+    "group": "core",
+    "systemic": 0.4
+  },
+  {
+    "name": "Russian Twist",
+    "group": "core",
+    "systemic": 0.2
+  },
+  {
+    "name": "Calf Raise",
+    "group": "legs_calf",
+    "systemic": 0.1
+  },
+  {
+    "name": "Seated Calf Raise",
+    "group": "legs_calf",
+    "systemic": 0.1
+  },
+  {
+    "name": "Outdoor Run",
+    "group": "legs_quad",
+    "systemic": 1
+  },
+  {
+    "name": "Base Run",
+    "group": "legs_quad",
+    "systemic": 1
+  },
+  {
+    "name": "Long Run",
+    "group": "legs_quad",
+    "systemic": 1.5
+  },
+  {
+    "name": "Threshold Run",
+    "group": "cardio_lower",
+    "systemic": 1.2
+  },
+  {
+    "name": "Tempo Run",
+    "group": "cardio_lower",
+    "systemic": 1
+  },
+  {
+    "name": "Recovery Run",
+    "group": "cardio_lower",
+    "systemic": 0.4
+  },
+  {
+    "name": "Swimming (Freestyle)",
+    "group": "cardio_upper",
+    "systemic": 1.1
+  },
+  {
+    "name": "Rowing",
+    "group": "cardio_full",
+    "systemic": 1.3
+  },
+  {
+    "name": "Ski Erg",
+    "group": "cardio_full",
+    "systemic": 1
+  },
+  {
+    "name": "Rucking",
+    "group": "legs_hinge",
+    "systemic": 1.2
+  },
+  {
+    "name": "Assault Bike",
+    "group": "legs_quad",
+    "systemic": 1.5
+  },
+  {
+    "name": "Skipping Rope",
+    "group": "cardio_full",
+    "systemic": 1.2
+  },
+  {
+    "name": "Stair Climber",
+    "group": "cardio_full",
+    "systemic": 1.1
+  },
+  {
+    "name": "Stepper",
+    "group": "cardio_full",
+    "systemic": 1
+  },
+  {
+    "name": "Cycle",
+    "group": "legs_quad",
+    "systemic": 0.5
+  },
+  {
+    "name": "Running",
+    "group": "cardio_lower",
+    "systemic": 1.2
+  },
+  {
+    "name": "Walking",
+    "group": "cardio_lower",
+    "systemic": 0.3
+  }
+]

@@ -1,0 +1,222 @@
+{
+    "id": "hyp_int_gbr",
+    "metadata": {
+        "title": "Lyle McDonald's GBR",
+        "author": "Lyle McDonald",
+        "description": "The gold standard Upper/Lower split. Combines tension work (6-8 reps) with metabolic work (10-12 reps).",
+        "goal": "Hypertrophy",
+        "level": "Intermediate",
+        "source_url": "https://jcdfitness.com/2009/01/lyle-mcdonalds-bulking-routine/",
+        "tags": [
+            "hypertrophy",
+            "upper-lower",
+            "intermediate",
+            "bodybuilding"
+        ]
+    },
+    "configuration": {
+        "days_per_week": 4,
+        "duration_weeks": 1,
+        "frequency": 4
+    },
+    "weeks": [
+        {
+            "name": "Standard Week",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Lower A",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 4,
+                            "reps": "6,6,6,6",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Romanian Deadlift",
+                            "sets": 4,
+                            "reps": "6,6,6,6",
+                            "rpe": "8",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Leg Press",
+                            "sets": 3,
+                            "reps": "10,10,10",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Leg Curl",
+                            "sets": 3,
+                            "reps": "10,10,10",
+                            "rpe": "8",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Calf Raise",
+                            "sets": 4,
+                            "reps": "8,8,8,8",
+                            "rpe": "9",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 2,
+                    "name": "Upper A",
+                    "exercises": [
+                        {
+                            "name": "Bench Press",
+                            "sets": 4,
+                            "reps": "6,6,6,6",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Barbell Row",
+                            "sets": 4,
+                            "reps": "6,6,6,6",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Incline Bench Press",
+                            "sets": 3,
+                            "reps": "10,10,10",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 3,
+                            "reps": "10,10,10",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Tricep Extension",
+                            "sets": 2,
+                            "reps": "12,12",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Bicep Curl",
+                            "sets": 2,
+                            "reps": "12,12",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Rest Day",
+                    "exercises": []
+                },
+                {
+                    "day_number": 4,
+                    "name": "Lower B",
+                    "exercises": [
+                        {
+                            "name": "Deadlift",
+                            "sets": 4,
+                            "reps": "6,6,6,6",
+                            "rpe": "8",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Leg Press",
+                            "sets": 4,
+                            "reps": "6,6,6,6",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Leg Extension",
+                            "sets": 3,
+                            "reps": "10,10,10",
+                            "rpe": "8",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Leg Curl",
+                            "sets": 3,
+                            "reps": "10,10,10",
+                            "rpe": "8",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Calf Raise",
+                            "sets": 4,
+                            "reps": "8,8,8,8",
+                            "rpe": "9",
+                            "group": "lower_accessory"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Upper B",
+                    "exercises": [
+                        {
+                            "name": "Overhead Press",
+                            "sets": 4,
+                            "reps": "6,6,6,6",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Pull Up",
+                            "sets": 4,
+                            "reps": "6,6,6,6",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 3,
+                            "reps": "10,10,10",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Cable Row",
+                            "sets": 3,
+                            "reps": "10,10,10",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Tricep Extension",
+                            "sets": 2,
+                            "reps": "12,12",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Bicep Curl",
+                            "sets": 2,
+                            "reps": "12,12",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "name": "Rest Day",
+                    "exercises": []
+                },
+                {
+                    "day_number": 7,
+                    "name": "Rest Day",
+                    "exercises": []
+                }
+            ]
+        }
+    ]
+}

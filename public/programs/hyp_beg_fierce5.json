@@ -1,0 +1,321 @@
+{
+    "id": "hyp_beg_fierce5",
+    "metadata": {
+        "title": "Fierce 5 Novice",
+        "author": "Fierce 5",
+        "description": "A balanced A/B split focusing on aesthetics, preventing the 'T-Rex' look with direct arm and rear delt work.",
+        "goal": "Hypertrophy",
+        "level": "Beginner",
+        "tags": [
+            "hypertrophy",
+            "bodybuilding",
+            "beginner",
+            "full-body"
+        ]
+    },
+    "configuration": {
+        "days_per_week": 3,
+        "duration_weeks": 2,
+        "frequency": 3
+    },
+    "weeks": [
+        {
+            "name": "Week A-B-A",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Workout A",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Pendlay Row",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Face Pull",
+                            "sets": 3,
+                            "reps": "15",
+                            "rpe": "7",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Calf Raise",
+                            "sets": 2,
+                            "reps": "15",
+                            "rpe": "8",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Tricep Pushdown",
+                            "sets": 2,
+                            "reps": "10",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Workout B",
+                    "exercises": [
+                        {
+                            "name": "Front Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Overhead Press",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Romanian Deadlift",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Ab Crunch",
+                            "sets": 2,
+                            "reps": "15",
+                            "rpe": "8",
+                            "group": "core"
+                        },
+                        {
+                            "name": "Bicep Curl",
+                            "sets": 2,
+                            "reps": "10",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Workout A",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Pendlay Row",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Face Pull",
+                            "sets": 3,
+                            "reps": "15",
+                            "rpe": "7",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Calf Raise",
+                            "sets": 2,
+                            "reps": "15",
+                            "rpe": "8",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Tricep Pushdown",
+                            "sets": 2,
+                            "reps": "10",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Week B-A-B",
+            "days": [
+                {
+                    "day_number": 1,
+                    "name": "Workout B",
+                    "exercises": [
+                        {
+                            "name": "Front Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Overhead Press",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Romanian Deadlift",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Ab Crunch",
+                            "sets": 2,
+                            "reps": "15",
+                            "rpe": "8",
+                            "group": "core"
+                        },
+                        {
+                            "name": "Bicep Curl",
+                            "sets": 2,
+                            "reps": "10",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "name": "Workout A",
+                    "exercises": [
+                        {
+                            "name": "Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Bench Press",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Pendlay Row",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Face Pull",
+                            "sets": 3,
+                            "reps": "15",
+                            "rpe": "7",
+                            "group": "upper_isolation"
+                        },
+                        {
+                            "name": "Calf Raise",
+                            "sets": 2,
+                            "reps": "15",
+                            "rpe": "8",
+                            "group": "lower_accessory"
+                        },
+                        {
+                            "name": "Tricep Pushdown",
+                            "sets": 2,
+                            "reps": "10",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "name": "Workout B",
+                    "exercises": [
+                        {
+                            "name": "Front Squat",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "lower_squat"
+                        },
+                        {
+                            "name": "Overhead Press",
+                            "sets": 3,
+                            "reps": "5",
+                            "rpe": "8",
+                            "group": "upper_push"
+                        },
+                        {
+                            "name": "Romanian Deadlift",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "lower_hinge"
+                        },
+                        {
+                            "name": "Lat Pulldown",
+                            "sets": 3,
+                            "reps": "8",
+                            "rpe": "8",
+                            "group": "upper_pull"
+                        },
+                        {
+                            "name": "Ab Crunch",
+                            "sets": 2,
+                            "reps": "15",
+                            "rpe": "8",
+                            "group": "core"
+                        },
+                        {
+                            "name": "Bicep Curl",
+                            "sets": 2,
+                            "reps": "10",
+                            "rpe": "9",
+                            "group": "upper_isolation"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
