@@ -9,10 +9,10 @@ import { K_MODEL_VERSION } from './helpers.js';
 export function createDemoSeed() {
     const now = Date.now();
     const dayMs = 24 * 60 * 60 * 1000;
-    const isoDaysAgo = (d, hour = 17) => {
+    const timestampDaysAgo = (d, hour = 17) => {
         const dt = new Date(now - d * dayMs);
         dt.setHours(hour, 30, 0, 0);
-        return dt.toISOString();
+        return dt.getTime();
     };
 
     const program = {
@@ -20,21 +20,21 @@ export function createDemoSeed() {
             name: 'Upper Power & Hypertrophy',
             type: 'strength',
             exercises: [
-                { name: 'Bench Press', sets: 4, reps: '5', rpe: 8, targetRPE: 8, rest: 180, type: 'strength' },
-                { name: 'Barbell Row', sets: 4, reps: '6', rpe: 8, targetRPE: 8, rest: 150, type: 'strength' },
-                { name: 'Incline Dumbbell Press', sets: 3, reps: '10', rpe: 8.5, targetRPE: 8.5, rest: 120, type: 'strength' },
-                { name: 'Lateral Raise', sets: 3, reps: '15', rpe: 9, targetRPE: 9, rest: 75, type: 'strength' },
-                { name: 'Tricep Pushdown', sets: 3, reps: '12', rpe: 8.5, targetRPE: 8.5, rest: 75, type: 'strength' }
+                { name: 'Bench Press', sets: 4, reps: '5', defaultReps: 5, rpe: 8, targetRpe: 8, restSec: 180, type: 'strength' },
+                { name: 'Barbell Row', sets: 4, reps: '6', defaultReps: 6, rpe: 8, targetRpe: 8, restSec: 150, type: 'strength' },
+                { name: 'Incline Dumbbell Press', sets: 3, reps: '10', defaultReps: 10, rpe: 8.5, targetRpe: 8.5, restSec: 120, type: 'strength' },
+                { name: 'Lateral Raise', sets: 3, reps: '15', defaultReps: 15, rpe: 9, targetRpe: 9, restSec: 75, type: 'strength' },
+                { name: 'Tricep Pushdown', sets: 3, reps: '12', defaultReps: 12, rpe: 8.5, targetRpe: 8.5, restSec: 75, type: 'strength' }
             ]
         },
         '2': {
             name: 'Lower Strength & Posterior',
             type: 'strength',
             exercises: [
-                { name: 'Squat', sets: 4, reps: '5', rpe: 8, targetRPE: 8, rest: 210, type: 'strength' },
-                { name: 'Romanian Deadlift', sets: 3, reps: '8', rpe: 8, targetRPE: 8, rest: 150, type: 'strength' },
-                { name: 'Leg Press', sets: 3, reps: '12', rpe: 8.5, targetRPE: 8.5, rest: 120, type: 'strength' },
-                { name: 'Standing Calf Raise', sets: 4, reps: '15', rpe: 9, targetRPE: 9, rest: 75, type: 'strength' }
+                { name: 'Squat', sets: 4, reps: '5', defaultReps: 5, rpe: 8, targetRpe: 8, restSec: 210, type: 'strength' },
+                { name: 'Romanian Deadlift', sets: 3, reps: '8', defaultReps: 8, rpe: 8, targetRpe: 8, restSec: 150, type: 'strength' },
+                { name: 'Leg Press', sets: 3, reps: '12', defaultReps: 12, rpe: 8.5, targetRpe: 8.5, restSec: 120, type: 'strength' },
+                { name: 'Standing Calf Raise', sets: 4, reps: '15', defaultReps: 15, rpe: 9, targetRpe: 9, restSec: 75, type: 'strength' }
             ]
         },
         '3': {
@@ -48,10 +48,10 @@ export function createDemoSeed() {
             name: 'Pull & Deadlift Peak',
             type: 'strength',
             exercises: [
-                { name: 'Deadlift', sets: 3, reps: '4', rpe: 8.5, targetRPE: 8.5, rest: 240, type: 'strength' },
-                { name: 'Pull Up', sets: 4, reps: '8', rpe: 8.5, targetRPE: 8.5, rest: 150, type: 'strength' },
-                { name: 'Overhead Press', sets: 3, reps: '6', rpe: 8, targetRPE: 8, rest: 150, type: 'strength' },
-                { name: 'Bicep Curl', sets: 3, reps: '12', rpe: 9, targetRPE: 9, rest: 75, type: 'strength' }
+                { name: 'Deadlift', sets: 3, reps: '4', defaultReps: 4, rpe: 8.5, targetRpe: 8.5, restSec: 240, type: 'strength' },
+                { name: 'Pull Up', sets: 4, reps: '8', defaultReps: 8, rpe: 8.5, targetRpe: 8.5, restSec: 150, type: 'strength' },
+                { name: 'Overhead Press', sets: 3, reps: '6', defaultReps: 6, rpe: 8, targetRpe: 8, restSec: 150, type: 'strength' },
+                { name: 'Bicep Curl', sets: 3, reps: '12', defaultReps: 12, rpe: 9, targetRpe: 9, restSec: 75, type: 'strength' }
             ]
         }
     };
@@ -59,10 +59,10 @@ export function createDemoSeed() {
     const logs = [
         {
             id: 'demo-log-1',
-            timestamp: isoDaysAgo(11),
+            timestamp: timestampDaysAgo(11),
             exercise: 'Bench Press',
             type: 'strength',
-            day: 1,
+            programDay: 1,
             sets: [
                 { weight: 112.5, reps: 5, rpe: 8, completed: true },
                 { weight: 112.5, reps: 5, rpe: 8.5, completed: true },
@@ -72,10 +72,10 @@ export function createDemoSeed() {
         },
         {
             id: 'demo-log-2',
-            timestamp: isoDaysAgo(10),
+            timestamp: timestampDaysAgo(10),
             exercise: 'Squat',
             type: 'strength',
-            day: 2,
+            programDay: 2,
             sets: [
                 { weight: 145, reps: 5, rpe: 8, completed: true },
                 { weight: 145, reps: 5, rpe: 8.5, completed: true },
@@ -85,10 +85,10 @@ export function createDemoSeed() {
         },
         {
             id: 'demo-log-3',
-            timestamp: isoDaysAgo(8),
+            timestamp: timestampDaysAgo(8),
             exercise: 'Deadlift',
             type: 'strength',
-            day: 4,
+            programDay: 4,
             sets: [
                 { weight: 185, reps: 4, rpe: 8, completed: true },
                 { weight: 185, reps: 4, rpe: 8.5, completed: true },
@@ -97,10 +97,10 @@ export function createDemoSeed() {
         },
         {
             id: 'demo-log-4',
-            timestamp: isoDaysAgo(6),
+            timestamp: timestampDaysAgo(6),
             exercise: 'Bench Press',
             type: 'strength',
-            day: 5,
+            programDay: 5,
             sets: [
                 { weight: 115, reps: 5, rpe: 8, completed: true },
                 { weight: 115, reps: 5, rpe: 8.5, completed: true },
@@ -110,10 +110,10 @@ export function createDemoSeed() {
         },
         {
             id: 'demo-log-5',
-            timestamp: isoDaysAgo(6),
+            timestamp: timestampDaysAgo(6),
             exercise: 'Barbell Row',
             type: 'strength',
-            day: 5,
+            programDay: 5,
             sets: [
                 { weight: 90, reps: 6, rpe: 8, completed: true },
                 { weight: 90, reps: 6, rpe: 8.5, completed: true },
@@ -122,10 +122,10 @@ export function createDemoSeed() {
         },
         {
             id: 'demo-log-6',
-            timestamp: isoDaysAgo(4),
+            timestamp: timestampDaysAgo(4),
             exercise: 'Squat',
             type: 'strength',
-            day: 6,
+            programDay: 6,
             sets: [
                 { weight: 150, reps: 5, rpe: 8, completed: true },
                 { weight: 150, reps: 5, rpe: 8.5, completed: true },
@@ -135,21 +135,23 @@ export function createDemoSeed() {
         },
         {
             id: 'demo-log-7',
-            timestamp: isoDaysAgo(3),
+            timestamp: timestampDaysAgo(3),
             exercise: 'Tempo Run',
             type: 'run',
-            day: 7,
+            programDay: 7,
             distance: 6.2,
-            duration: 1750,
+            isRun: true,
+            duration: 1750 / 60,
+            durationSeconds: 1750,
             elevationGain: 42,
-            avgPace: '4:42'
+            avgPace: 1750 / 60 / 6.2
         },
         {
             id: 'demo-log-8',
-            timestamp: isoDaysAgo(2),
+            timestamp: timestampDaysAgo(2),
             exercise: 'Deadlift',
             type: 'strength',
-            day: 8,
+            programDay: 8,
             sets: [
                 { weight: 190, reps: 4, rpe: 8.5, completed: true },
                 { weight: 190, reps: 4, rpe: 9, completed: true },
@@ -158,10 +160,10 @@ export function createDemoSeed() {
         },
         {
             id: 'demo-log-9',
-            timestamp: isoDaysAgo(2),
+            timestamp: timestampDaysAgo(2),
             exercise: 'Overhead Press',
             type: 'strength',
-            day: 8,
+            programDay: 8,
             sets: [
                 { weight: 67.5, reps: 6, rpe: 8, completed: true },
                 { weight: 67.5, reps: 6, rpe: 8.5, completed: true },
@@ -171,17 +173,17 @@ export function createDemoSeed() {
     ];
 
     const user1RM = {
-        bench_press: 139.8,
+        bench: 139.8,
         squat: 175,
         deadlift: 215,
-        overhead_press: 82.5,
+        ohp: 82.5,
         barbell_row: 112.5,
-        incline_dumbbell_press: 95,
-        romanian_deadlift: 160
+        incline_db_bench: 95,
+        rdl: 160
     };
 
     const mheStates = {
-        bench_press: { k_pers: 34, k_count: 8, k_model_v: K_MODEL_VERSION, eta: 0.020, eta_count: 14 },
+        bench: { k_pers: 34, k_count: 8, k_model_v: K_MODEL_VERSION, eta: 0.020, eta_count: 14 },
         squat: { k_pers: 35, k_count: 8, k_model_v: K_MODEL_VERSION, eta: 0.022, eta_count: 12 },
         deadlift: { k_pers: 33, k_count: 6, k_model_v: K_MODEL_VERSION, eta: 0.024, eta_count: 9 }
     };
@@ -190,9 +192,9 @@ export function createDemoSeed() {
     const biologicalParams = createBiologicalParams();
     let pools = createPoolState();
     for (const s of logs[7].sets) {
-        pools = depletePoolsFromSet(pools, s, 'Deadlift', user1RM.deadlift, biologicalParams, 'adv');
+        pools = depletePoolsFromSet(pools, s, user1RM.deadlift, 'Deadlift', biologicalParams, { experienceLevel: 'adv', bodyweight: 82 });
     }
-    pools = advancePools(pools, 42 * 3600, biologicalParams);
+    pools = advancePools(pools, (now - logs[7].timestamp) / 1000, biologicalParams);
 
     return {
         userName: 'Alex (Demo)',

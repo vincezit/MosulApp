@@ -1,3 +1,4 @@
+import { IS_DEMO_MODE } from '../demoSandbox.js';
 import { getSavedGymAvatarState, normalizeGender } from './avatarStore.js';
 import { getCachedWorkoutMetrics } from './gymStatsEngine.js';
 
@@ -51,6 +52,7 @@ export function requestGymMetrics(workoutHistory, exercisesMap, now, weight, sex
         } catch { fallback(); }
     }
     function start() {
+        if (IS_DEMO_MODE) return fallback();
         if (job !== latest || window.isResetting) return settle(null);
         try {
             worker = new Worker(new URL('./gymMetrics.worker.js', import.meta.url), {type:'module'});

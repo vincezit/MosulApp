@@ -33,6 +33,7 @@ import { hasSocialConsent as sharingAllowed, isCloudDeletionPending, hasPendingG
 import { GOALS, STRENGTH_TEMPLATES, CORE_EXERCISES } from './utils/constants';
 import { isSimulatedPubkey } from './utils/simulatedLifters';
 import { publicUrl } from './utils/publicUrl';
+import { IS_DEMO_MODE as isDemoMode } from './utils/demoSandbox.js';
 import { createDemoSeed } from './utils/demoSeed';
 
 import { dbService } from './services/db';
@@ -209,7 +210,7 @@ function App() {
     const expLevelRef = useRef(expLevel);
     const trueDayRef = useRef(trueDay);
     const currentDayRef = useRef(currentDay);
-    
+
     // Sync Refs immediately on every render to ensure callbacks have access to latest data
     useLayoutEffect(() => {
         user1RMRef.current = user1RM;
@@ -318,11 +319,11 @@ function App() {
         // Clean up legacy vault authentication
         try {
             localStorage.removeItem('pwa_vault_auth');
-        } catch (e) {}
+        } catch (e) { }
 
         // PWA: Listen for controllerchange to reload the page when a new Service Worker is activated.
         // This ensures the user is always on the latest version after a background or forced update.
-        if ('serviceWorker' in navigator) {
+        if (!isDemoMode && 'serviceWorker' in navigator) {
             const handleControllerChange = () => {
                 console.log("PWA: Service Worker Controller changed. Reloading...");
                 window.location.reload();
@@ -333,6 +334,17 @@ function App() {
     }, []);
 
     const handleReset = () => {
+        if (isDemoMode) {
+            setModalConfig({
+                title: "DEMO MODE",
+                description: "Account deletion and data wipe are disabled in the interactive walkthrough preview.",
+                type: "info",
+                confirmText: "OK",
+                cancelText: null,
+                onConfirm: () => setModalConfig(null)
+            });
+            return;
+        }
         setModalConfig({
             title: "DELETE ACCOUNT & WIPE ALL DATA",
             description: "Are you SURE? This will permanently delete your workout logs, personal PRs, and completely erase your cloud profile and account from the community network! Export a backup first if you wish to keep your data.",
@@ -397,11 +409,11 @@ function App() {
 
                     setMheStates(newMheStates);
                     await dbService.saveSetting('mheStates', newMheStates);
-                    
+
                     const rebuilt1RM = calculateCurrent1RM(logs, {});
                     setUser1RM(rebuilt1RM);
                     await dbService.saveSetting('user1RM', rebuilt1RM);
-                    
+
                     setModalConfig({
                         title: "RECALIBRATION COMPLETE",
                         description: "Engine recalibrated successfully! Your accessory PRs have been rebuilt from your clean history.",
@@ -566,7 +578,7 @@ function App() {
         const init = async () => {
             try {
                 // If already ready, skip
-                if (isDbReady) return;
+                if (isDemoMode || isDbReady) return;
 
                 // Timeout promise (extended to 15s to prevent premature failure on slow mobile devices)
                 const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error("Init Timeout")), 15000));
@@ -587,20 +599,12 @@ function App() {
         init();
     }, []);
 
-    const isDemoMode = useMemo(() => {
-        try {
-            return typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === '1';
-        } catch {
-            return false;
-        }
-    }, []);
-
     // Listen for same-origin walkthrough navigation commands when embedded in walkthrough.html
     useEffect(() => {
         if (!isDemoMode || typeof window === 'undefined') return;
         const allowedViews = new Set(['dashboard', 'program', 'analytics', 'gym', 'community', 'settings', 'history']);
         const onMessage = (event) => {
-            if (event.origin !== window.location.origin) return;
+            if (event.source !== window.parent || event.origin !== window.location.origin) return;
             const msg = event.data;
             if (msg?.type === 'WALKTHROUGH_NAV' && allowedViews.has(msg.view)) {
                 setViewingFriendGym(null);
@@ -614,7 +618,9 @@ function App() {
     // Load Data Effect (only runs when Db is ready)
     useEffect(() => {
         if (isDemoMode) {
+            if (isDbReady) return;
             const seed = createDemoSeed();
+            dbService.seed(seed.logs);
             setUserName(seed.userName);
             setUserBodyweight(seed.userBodyweight);
             setUserAge(seed.userAge);
@@ -698,7 +704,7 @@ function App() {
 
                 // Seed prevSavedJsonRef so initial saveData does not re-save clean data
                 Object.entries(data).forEach(([k, v]) => {
-                    try { prevSavedJsonRef.current[k] = JSON.stringify(v); } catch {}
+                    try { prevSavedJsonRef.current[k] = JSON.stringify(v); } catch { }
                 });
 
                 // [PERSISTENCE FIX] Priority 1: localStorage Mirror (Synchronous/Fast)
@@ -788,7 +794,7 @@ function App() {
                         console.warn(`App: Detected and purged ${duplicateIdsToDelete.length} duplicate logs from database`);
                         duplicateIdsToDelete.forEach(id => {
                             if (dbService.deleteLogById) {
-                                dbService.deleteLogById(id).catch(() => {});
+                                dbService.deleteLogById(id).catch(() => { });
                             }
                         });
                     }
@@ -835,7 +841,7 @@ function App() {
                                 hardSets: 0,
                                 endurancePts: 0
                             };
-                            try { await dbService.updateStats(savedStats); } catch (e) {}
+                            try { await dbService.updateStats(savedStats); } catch (e) { }
                         }
                         setUserStats(savedStats);
                     }
@@ -946,7 +952,7 @@ function App() {
                 setLifetimeStats(lifetimeStatsData || {});
                 lifetimeStatsRef.current = lifetimeStatsData || {};
                 setProgram(normalizeProgram(programData || {}));
-                
+
                 let recoveredDay = data.currentDay;
                 if (recoveredDay === undefined || recoveredDay === null) {
                     try {
@@ -960,7 +966,7 @@ function App() {
                     let lsPeakXP = 0;
                     try {
                         lsPeakXP = Number(localStorage.getItem('pwa_peak_xp') || 0);
-                    } catch (e) {}
+                    } catch (e) { }
                     const rawPeakXP = Math.max(
                         Number(data.peakXP) || 0,
                         Number(savedStats?.peakXP) || 0,
@@ -981,12 +987,12 @@ function App() {
                         try {
                             localStorage.setItem('pwa_peak_xp', String(groundTruthXP));
                             localStorage.setItem('pwa_total_xp', String(groundTruthXP));
-                        } catch (e) {}
-                        dbService.saveSetting('peakXP', groundTruthXP).catch(() => {});
+                        } catch (e) { }
+                        dbService.saveSetting('peakXP', groundTruthXP).catch(() => { });
                         if (savedStats) {
                             savedStats.xp = groundTruthXP;
                             savedStats.peakXP = groundTruthXP;
-                            dbService.updateStats(savedStats).catch(() => {});
+                            dbService.updateStats(savedStats).catch(() => { });
                         }
                     }
                 } else {
@@ -996,12 +1002,12 @@ function App() {
                         localStorage.removeItem('pwa_peak_xp');
                         localStorage.removeItem('pwa_total_xp');
                         localStorage.removeItem('pwa_lifetime_stats_backup');
-                    } catch (e) {}
-                    dbService.saveSetting('peakXP', 0).catch(() => {});
+                    } catch (e) { }
+                    dbService.saveSetting('peakXP', 0).catch(() => { });
                     if (savedStats) {
                         savedStats.xp = 0;
                         savedStats.peakXP = 0;
-                        dbService.updateStats(savedStats).catch(() => {});
+                        dbService.updateStats(savedStats).catch(() => { });
                     }
                 }
                 setPeakXP(resolvedPeakXP);
@@ -1020,8 +1026,8 @@ function App() {
                     step = 0;
                     try {
                         localStorage.setItem('pwa_onboarding_step', '0');
-                        dbService.saveSetting('onboardingStep', 0).catch(() => {});
-                    } catch (e) {}
+                        dbService.saveSetting('onboardingStep', 0).catch(() => { });
+                    } catch (e) { }
                 } else if (step === undefined || step === null) {
                     console.log("App: No onboardingStep found, checking profile...");
                     // If we have a program, we are definitely done -> Dashboard (0)
@@ -1071,7 +1077,7 @@ function App() {
                     try {
                         const lsName = localStorage.getItem('pwa_user_name_backup');
                         if (lsName && lsName.trim() && lsName.trim() !== 'Lifter') recoveredUserName = lsName.trim();
-                    } catch (e) {}
+                    } catch (e) { }
                 }
                 if (!recoveredUserName && savedStats?.name && savedStats.name !== 'Lifter' && savedStats.name !== 'Anonymous Lifter') {
                     recoveredUserName = savedStats.name;
@@ -1087,7 +1093,7 @@ function App() {
                 setProgramPhase(data.programPhase || "Build");
                 setProgramFocus(data.programFocus || "Volume");
                 setExpLevel(data.expLevel || "int");
-                
+
                 let recoveredTrueDay = data.trueDay || data.currentDay;
                 if (recoveredTrueDay === undefined || recoveredTrueDay === null) {
                     try {
@@ -1096,7 +1102,7 @@ function App() {
                     } catch (e) { console.error("LS trueDay Recovery Error", e); }
                 }
                 setTrueDay(recoveredTrueDay || 1);
-                
+
                 setUserBodyweight(data.userBodyweight || 75);
                 setFriends(friendsData || []);
                 setEndurancePhase(data.endurancePhase || "base");
@@ -1105,7 +1111,7 @@ function App() {
                 if (data.fatigueEnabled !== undefined) setFatigueEnabled(data.fatigueEnabled);
                 if (data.weightSuggestionsEnabled !== undefined) setWeightSuggestionsEnabled(data.weightSuggestionsEnabled);
                 if (data.preferredRestSec !== undefined) setPreferredRestSec(normalizePreferredRestSec(data.preferredRestSec));
-                
+
                 // MIGRATION BACKFILL for lifetimeStats (handles in-place upgrades)
                 // Version 4: Full-history audit to prune purged/orphaned PR phantoms (e.g. 162.3kg)
                 // and strictly exclude logs marked with isExcluded.
@@ -1120,10 +1126,10 @@ function App() {
                     loadedLifetimeStats = cleanLifetime;
                     setLifetimeStats(cleanLifetime);
                     lifetimeStatsRef.current = cleanLifetime;
-                    dbService.saveSetting('lifetimeStats', cleanLifetime).catch(() => {});
+                    dbService.saveSetting('lifetimeStats', cleanLifetime).catch(() => { });
                 }
                 const lifetimeStatsVersion = data.lifetimeStatsVersion || 0;
-                const needsBackfill = Object.keys(loadedLifetimeStats).length === 0 
+                const needsBackfill = Object.keys(loadedLifetimeStats).length === 0
                     || lifetimeStatsVersion < 4;
 
                 if (needsBackfill) {
@@ -1133,7 +1139,7 @@ function App() {
                         const activeLogs = (fullLogs && fullLogs.length > 0)
                             ? fullLogs.filter(l => !l.isExcluded)
                             : [];
-                        
+
                         // Reconstruct PRs strictly from actual active non-excluded logs and baseline user1RM
                         const auditedBests = calculateCompetitiveBestSets(activeLogs, data.user1RM || {});
 
@@ -1146,7 +1152,7 @@ function App() {
                         console.error("App: Failed to backfill lifetimeStats", e);
                     }
                 }
-                
+
                 const today = getLocalToday();
                 let effectiveLastDate = data.lastAdvanceDate;
 
@@ -1210,7 +1216,7 @@ function App() {
                                 try {
                                     localStorage.setItem('pwa_peak_xp', String(autoAdvRes.nextPeakXP));
                                     localStorage.setItem('pwa_total_xp', String(autoAdvRes.nextPeakXP));
-                                } catch (e) {}
+                                } catch (e) { }
                             }
 
                             if (!bioPoolsCoveredByTimestamp) {
@@ -1352,14 +1358,14 @@ function App() {
         saveQueueRef.current = saveQueueRef.current.then(async () => {
             try {
                 const settings = {
-                    user1RM: user1RMRef.current, 
-                    mheStates: mheStatesRef.current, 
+                    user1RM: user1RMRef.current,
+                    mheStates: mheStatesRef.current,
                     program, currentDay, trueDay, drafts: draftsRef.current, onboardingStep,
                     kBase, systemicFatigue, userName, userRunProfile: userRunProfileRef.current || userRunProfile, goalDist,
                     allowUltra, peakDate, peakType, priorities, programPhase,
                     programFocus, expLevel, userBodyweight, dailyReadiness: dailyReadinessRef.current,
-                    fatigueParams, biologicalParams: biologicalParamsRef.current, fatiguePools: fatiguePoolsRef.current, lastFatigueTimestamp: lastFatigueTimestampRef.current, friends, 
-                    lifetimeStats: lifetimeStatsRef.current, 
+                    fatigueParams, biologicalParams: biologicalParamsRef.current, fatiguePools: fatiguePoolsRef.current, lastFatigueTimestamp: lastFatigueTimestampRef.current, friends,
+                    lifetimeStats: lifetimeStatsRef.current,
                     dbConsent, dbConsentVersion,
                     hasSeenLibrary, lastAdvanceDate, lastRestDayXPDate, endurancePhase,
                     userAge, userSex, fatigueEnabled, weightSuggestionsEnabled, preferredRestSec,
@@ -1469,7 +1475,7 @@ function App() {
         try {
             localStorage.setItem('pwa_peak_xp', String(replayed.peakXP));
             localStorage.setItem('pwa_total_xp', String(replayed.peakXP));
-        } catch (e) {}
+        } catch (e) { }
 
         saveData({
             user1RM: replayed.user1RM,
@@ -1586,7 +1592,7 @@ function App() {
                 try {
                     localStorage.setItem('pwa_peak_xp', String(autoAdvRes.nextPeakXP));
                     localStorage.setItem('pwa_total_xp', String(autoAdvRes.nextPeakXP));
-                } catch (e) {}
+                } catch (e) { }
             }
 
             decayFatigue(autoAdvRes.fatigueDecayDays);
@@ -1622,7 +1628,7 @@ function App() {
                     );
                     if (flushedStats) {
                         setUserStats(flushedStats);
-                        publishStats(flushedStats).catch(() => {});
+                        publishStats(flushedStats).catch(() => { });
                     }
                 } catch (err) {
                     console.warn("[AUTO-ADVANCE-RESUME] Cloud publish warning:", err);
@@ -1647,7 +1653,7 @@ function App() {
                     if (fp && lastPublishedRef.current !== fp) {
                         publishStats(userStatsRef.current).then(ok => {
                             if (ok) lastPublishedRef.current = fp;
-                        }).catch(() => {});
+                        }).catch(() => { });
                     }
                 }
             } else if (document.visibilityState === 'visible' && !window.isResetting) {
@@ -1837,14 +1843,14 @@ function App() {
                 const stats = compileStats(committedLogs, user1RM, userBodyweight, userName || 'Lifter', lifetimeStats, program, currentDay, peakXP);
                 setUserStats(stats);
                 dbService.updateStats(stats);
-                
+
                 // FIX Issue 1: Update peakXP if it has increased
                 if (stats.peakXP && stats.peakXP > peakXP) {
                     setPeakXP(stats.peakXP);
                     saveData({ peakXP: stats.peakXP });
                     try {
                         localStorage.setItem('pwa_peak_xp', String(stats.peakXP));
-                    } catch (e) {}
+                    } catch (e) { }
                 }
             } catch (e) { console.error("Failed to update community stats", e); }
         }, 60);
@@ -1936,7 +1942,7 @@ function App() {
                 const myPk = (await getLocalPubkey()) || (await getIdentity());
                 getPendingCommunityExercises(20).then(pendingEx => {
                     if (active && Array.isArray(pendingEx)) setPendingJuryCount(pendingEx.length);
-                }).catch(() => {});
+                }).catch(() => { });
                 if (myPk && myPk !== 'ERROR_LOADING_IDENTITY' && active) {
                     const cleanMyPk = myPk.trim().toLowerCase();
 
@@ -1962,7 +1968,7 @@ function App() {
                             latestUserStats = freshStats;
                             userStatsRef.current = freshStats;
                             setUserStats(freshStats);
-                            dbService.updateStats(freshStats).catch(() => {});
+                            dbService.updateStats(freshStats).catch(() => { });
                         } catch (recompErr) {
                             console.warn('[APP-BACKGROUND-SYNC] Stats compile warning:', recompErr);
                         }
@@ -1977,11 +1983,11 @@ function App() {
                                     lastPublishedRef.current = latestFp;
                                     lastLeagueSyncedFpRef.current = latestFp;
                                 }
-                            }).catch(() => {});
+                            }).catch(() => { });
                         } else if (latestFp && lastLeagueSyncedFpRef.current !== latestFp) {
                             syncMyLeagueStanding(latestUserStats, cleanMyPk).then(ok => {
                                 if (ok) lastLeagueSyncedFpRef.current = latestFp;
-                            }).catch(() => {});
+                            }).catch(() => { });
                         }
                     }
 
@@ -1991,8 +1997,8 @@ function App() {
 
                     // 2. Sync friendships (accepted & outbound pending)
                     const currentFriends = friendsRef.current || [];
-                    const { 
-                        acceptedPubkeys: newAccepted = [], 
+                    const {
+                        acceptedPubkeys: newAccepted = [],
                         pendingOutbound: newOutbound = [],
                         authoritativeFriends = [],
                         newlyAcceptedProfiles = []
@@ -2061,8 +2067,9 @@ TIMESTAMP:      ${new Date().toISOString()}
         performBackgroundSync();
 
         // Realtime instant push notifications on friend requests / acceptances (<150ms latency)
-        let unsubscribeRealtime = () => {};
-        Promise.resolve(getLocalPubkey()).then(async (localPk) => { const myPk = localPk || (await getIdentity());
+        let unsubscribeRealtime = () => { };
+        Promise.resolve(getLocalPubkey()).then(async (localPk) => {
+            const myPk = localPk || (await getIdentity());
             if (!active) return;
             const cleanSelf = (myPk && myPk !== 'ERROR_LOADING_IDENTITY') ? myPk : null;
             if (cleanSelf) {
@@ -2131,7 +2138,7 @@ TIMESTAMP:     ${new Date().toISOString()}
                     if (newStats?.[targetPubkey]) {
                         setFriendsStats(prev => ({ ...prev, [targetPubkey]: newStats[targetPubkey] }));
                     }
-                }).catch(() => {});
+                }).catch(() => { });
             }
         } catch (e) {
             console.error('[FRIENDS] Modal Accept error:', e);
@@ -2172,7 +2179,7 @@ TIMESTAMP:     ${new Date().toISOString()}
             try {
                 localStorage.setItem('pwa_peak_xp', String(newXP));
                 localStorage.setItem('pwa_total_xp', String(newXP));
-            } catch (e) {}
+            } catch (e) { }
         }
     }, [userStats, peakXP, saveData]);
 
@@ -2397,7 +2404,7 @@ TIMESTAMP:     ${new Date().toISOString()}
                 const liftKey = getLiftKey(logData.exercise);
                 const currentMheState = mheStatesRef.current[liftKey] || {};
                 const base1RM = Number(user1RMRef.current[liftKey]) || currentMheState.startingStrength || 100;
-                const firstHardSet = (logData.sets || []).find(s => 
+                const firstHardSet = (logData.sets || []).find(s =>
                     s.type !== 'warmup' && s.type !== 'drop' && s.type !== 'myo' && s.type !== 'partial' && !s.isAutoSuggested &&
                     Number(s.weight) > 0 && Number(s.reps) > 0 && Number(s.rpe) >= 7.0
                 );
@@ -2513,24 +2520,24 @@ TIMESTAMP:     ${new Date().toISOString()}
                                 bestE1RM,
                                 sessionIndex,
                                 currentMheState,
-                                { 
-                                    sex: userSex, 
-                                    age: userAge, 
+                                {
+                                    sex: userSex,
+                                    age: userAge,
                                     bodyweight: userBodyweight,
                                     startingStrength: currentMheState.startingStrength || current1RMValue || bestE1RM
                                 },
                                 { isCommit: true, lastTimestamp, isAutoSuggested: !!bestSetParams.isAutoSuggested }
                             );
                             const { fatigue_eta: _dropEta, ...cleanUpdatedState } = updatedState || {};
-                            nextMheStates = { 
-                                ...mheStatesRef.current, 
-                                [liftKey]: { 
-                                    ...cleanUpdatedState, 
-                                    k_pers: updatedKState.k_pers, 
+                            nextMheStates = {
+                                ...mheStatesRef.current,
+                                [liftKey]: {
+                                    ...cleanUpdatedState,
+                                    k_pers: updatedKState.k_pers,
                                     k_confidence: updatedKState.k_confidence,
                                     k_samples: updatedKState.k_samples,
                                     k_model_v: K_MODEL_VERSION
-                                } 
+                                }
                             };
                             mheStatesRef.current = nextMheStates;
                             setMheStates(nextMheStates);
@@ -2565,13 +2572,13 @@ TIMESTAMP:     ${new Date().toISOString()}
                 // Endurance progression & run profile autoregulation
                 const now = Date.now();
                 const sevenDaysAgo = now - 7 * 86400 * 1000;
-                
+
                 // Trailing 7-day endurance volume including newLog
                 const allEnduranceLogs = [
                     ...logsRef.current.filter(l => (ENDURANCE_MODALITIES.includes(l.type) || l.isRun) && l.timestamp > sevenDaysAgo && l.id !== newLog.id),
                     newLog
                 ];
-                
+
                 const trailing7dVol = allEnduranceLogs.reduce((sum, l) => {
                     const d = Number(l.distance || l.sets?.[0]?.distance || l.sets?.[0]?.weight || 0);
                     return sum + (d > 0 ? d : 0);
@@ -2597,7 +2604,7 @@ TIMESTAMP:     ${new Date().toISOString()}
                     if (est5KTime > 0 && (est5KTime < curProfile.fiveKTime || sessionRpe >= 7.5)) {
                         // Smooth adjustment with EMA (alpha: 0.25 if high effort, 0.15 if moderate)
                         const alpha = sessionRpe >= 8.5 ? 0.25 : 0.15;
-                        const new5K = curProfile.fiveKTime > 0 
+                        const new5K = curProfile.fiveKTime > 0
                             ? (alpha * est5KTime + (1 - alpha) * curProfile.fiveKTime)
                             : est5KTime;
                         const bounded5K = Math.max(12, Math.min(60, new5K)); // Keep within sane bounds [12m, 60m]
@@ -3172,8 +3179,8 @@ TIMESTAMP:     ${new Date().toISOString()}
         const scheduleDay = getScheduleDay(currentDay, cycleLength);
         const dayData = program["s" + currentDay] || program[String(scheduleDay)];
         const isRestDay = !dayData || !dayData.exercises || dayData.exercises.length === 0 || dayData.name?.toLowerCase().includes('rest');
-        const hasLogsToday = (logs || []).some(l => 
-            (String(l.programDay) === String(currentDay) || (sessionId && String(l.sessionId) === String(sessionId))) && 
+        const hasLogsToday = (logs || []).some(l =>
+            (String(l.programDay) === String(currentDay) || (sessionId && String(l.sessionId) === String(sessionId))) &&
             toLocalDateStr(l.timestamp) === todayStr &&
             l.type !== 'skip' && l.type !== 'rest' && l.type !== 'raid_boss_victory'
         );
@@ -3194,8 +3201,8 @@ TIMESTAMP:     ${new Date().toISOString()}
                 saveData({ lastRestDayXPDate: todayStr });
                 try {
                     localStorage.setItem('pwa_last_rest_xp_date', todayStr);
-                } catch (e) {}
-                dbService.saveSetting('lastRestDayXPDate', todayStr).catch(() => {});
+                } catch (e) { }
+                dbService.saveSetting('lastRestDayXPDate', todayStr).catch(() => { });
             }
         }
 
@@ -3211,7 +3218,7 @@ TIMESTAMP:     ${new Date().toISOString()}
             try {
                 localStorage.setItem('pwa_peak_xp', String(newXP));
                 localStorage.setItem('pwa_total_xp', String(newXP));
-            } catch (e) {}
+            } catch (e) { }
         }
 
         // COMMIT PENDING LOGS
@@ -3395,7 +3402,7 @@ TIMESTAMP:     ${new Date().toISOString()}
         try {
             await dbService.saveSetting('user1RM', lifts || user1RM);
             await dbService.saveSetting('userRunProfile', newRunProfile);
-            
+
             // Seed lifetimeStats with onboarding lifts (reps=1, weight=1RM, e1rm=1RM)
             const sourceLifts = lifts || user1RM || {};
             Object.entries(sourceLifts).forEach(([key, val]) => {
@@ -3428,7 +3435,7 @@ TIMESTAMP:     ${new Date().toISOString()}
                 }
                 localStorage.removeItem('pwa_peak_xp');
                 localStorage.removeItem('pwa_total_xp');
-            } catch (e) {}
+            } catch (e) { }
             console.log("App: Step 1 Data Saved Securely");
         } catch (e) {
             console.error("App: Critical Save Failed Step 1", e);
@@ -3731,7 +3738,7 @@ TIMESTAMP:     ${new Date().toISOString()}
                 setHistoricalLogs(nextHist);
 
                 if (nextLogs.length === 0) {
-                    try { localStorage.removeItem('pwa_logs_backup'); } catch (e) {}
+                    try { localStorage.removeItem('pwa_logs_backup'); } catch (e) { }
                 }
 
                 const remainingCombined = getCombinedDeduplicatedLogs(nextLogs, nextHist);
@@ -4781,6 +4788,14 @@ TIMESTAMP:     ${new Date().toISOString()}
 
     // --- RENDER HELPERS ---
     const handleGrantSocialConsent = async () => {
+        if (isDemoMode) {
+            setModalConfig({
+                title: 'Demo Mode', type: 'info', confirmText: 'OK',
+                description: 'Cloud community sync is disabled in the interactive walkthrough preview.',
+                onConfirm: () => setModalConfig(null)
+            });
+            return;
+        }
         if (window.isResetting || deleting) return;
         if (await isCloudDeletionPending()) {
             setDeletionPending(true);
@@ -4810,7 +4825,7 @@ TIMESTAMP:     ${new Date().toISOString()}
                 if (statsToPublish) {
                     userStatsRef.current = statsToPublish;
                     setUserStats(statsToPublish);
-                    dbService.updateStats(statsToPublish).catch(() => {});
+                    dbService.updateStats(statsToPublish).catch(() => { });
                 }
             }
             if (statsToPublish && Object.keys(statsToPublish).length > 0) {
@@ -5334,86 +5349,86 @@ TIMESTAMP:     ${new Date().toISOString()}
                                     }}
                                     onClose={() => setInfoExercise(null)}
                                     onSaveCustomMeta={(newText, newIncrement) => {
-                                         const cleanTarget = (infoExercise.name || '').trim().toLowerCase();
-                                         const exists = exerciseLibrary.some(ex => (ex.name || '').trim().toLowerCase() === cleanTarget);
-                                         const numInc = Number(newIncrement) || 2.5;
-                                         let newLib;
-                                         let updatedItem;
-                                         if (exists) {
-                                             newLib = exerciseLibrary.map(ex => {
-                                                 if ((ex.name || '').trim().toLowerCase() === cleanTarget) {
-                                                     updatedItem = { ...ex, instructions: newText, increment: numInc };
-                                                     return updatedItem;
-                                                 }
-                                                 return ex;
-                                             });
-                                         } else {
-                                             updatedItem = {
-                                                 name: infoExercise.name,
-                                                 instructions: newText,
-                                                 increment: numInc,
-                                                 source: infoExercise.source || 'core'
-                                             };
-                                             newLib = [...exerciseLibrary, updatedItem];
-                                         }
-                                         exerciseLibraryDirtyRef.current = true;
-                                         setExerciseLibrary(newLib);
-                                         if (updatedItem) {
-                                             dbService.saveExercise(updatedItem).catch(e => console.error("Failed to save exercise", e));
-                                         }
-                                         setInfoExercise({ ...infoExercise, instructions: newText, increment: numInc });
+                                        const cleanTarget = (infoExercise.name || '').trim().toLowerCase();
+                                        const exists = exerciseLibrary.some(ex => (ex.name || '').trim().toLowerCase() === cleanTarget);
+                                        const numInc = Number(newIncrement) || 2.5;
+                                        let newLib;
+                                        let updatedItem;
+                                        if (exists) {
+                                            newLib = exerciseLibrary.map(ex => {
+                                                if ((ex.name || '').trim().toLowerCase() === cleanTarget) {
+                                                    updatedItem = { ...ex, instructions: newText, increment: numInc };
+                                                    return updatedItem;
+                                                }
+                                                return ex;
+                                            });
+                                        } else {
+                                            updatedItem = {
+                                                name: infoExercise.name,
+                                                instructions: newText,
+                                                increment: numInc,
+                                                source: infoExercise.source || 'core'
+                                            };
+                                            newLib = [...exerciseLibrary, updatedItem];
+                                        }
+                                        exerciseLibraryDirtyRef.current = true;
+                                        setExerciseLibrary(newLib);
+                                        if (updatedItem) {
+                                            dbService.saveExercise(updatedItem).catch(e => console.error("Failed to save exercise", e));
+                                        }
+                                        setInfoExercise({ ...infoExercise, instructions: newText, increment: numInc });
 
-                                         // Propagate increment update to active program
-                                         setProgram(prevProg => {
-                                             let changed = false;
-                                             const newProg = { ...prevProg };
-                                             Object.keys(newProg).forEach(k => {
-                                                 if (newProg[k] && Array.isArray(newProg[k].exercises)) {
-                                                     const updatedExs = newProg[k].exercises.map(ex => {
-                                                         const exName = normalizeExerciseName(ex.name || ex).trim().toLowerCase();
-                                                         if (exName === cleanTarget && ex.increment !== numInc) {
-                                                             changed = true;
-                                                             return { ...(typeof ex === 'string' ? { name: ex } : ex), increment: numInc };
-                                                         }
-                                                         return ex;
-                                                     });
-                                                     if (changed) {
-                                                         newProg[k] = { ...newProg[k], exercises: updatedExs };
-                                                     }
-                                                 }
-                                             });
-                                             if (changed) {
-                                                 saveData({ program: newProg });
-                                                 return newProg;
-                                             }
-                                             return prevProg;
-                                         });
-                                     }}
+                                        // Propagate increment update to active program
+                                        setProgram(prevProg => {
+                                            let changed = false;
+                                            const newProg = { ...prevProg };
+                                            Object.keys(newProg).forEach(k => {
+                                                if (newProg[k] && Array.isArray(newProg[k].exercises)) {
+                                                    const updatedExs = newProg[k].exercises.map(ex => {
+                                                        const exName = normalizeExerciseName(ex.name || ex).trim().toLowerCase();
+                                                        if (exName === cleanTarget && ex.increment !== numInc) {
+                                                            changed = true;
+                                                            return { ...(typeof ex === 'string' ? { name: ex } : ex), increment: numInc };
+                                                        }
+                                                        return ex;
+                                                    });
+                                                    if (changed) {
+                                                        newProg[k] = { ...newProg[k], exercises: updatedExs };
+                                                    }
+                                                }
+                                            });
+                                            if (changed) {
+                                                saveData({ program: newProg });
+                                                return newProg;
+                                            }
+                                            return prevProg;
+                                        });
+                                    }}
                                 />
                             )}
                         </main>
 
                         {/* Bottom Utility / Brand Bar (flipped horizontally so app name sits bottom-right) */}
                         {view !== 'gym' && (
-                        <header className="flex-none w-full bg-black/80 backdrop-blur-md border-t border-white/10 p-4 py-5 safe-area-bottom flex justify-between items-center z-40">
-                            <div className="flex gap-4">
-                                <button
-                                    onClick={() => {
-                                        setView('library');
-                                        setHasSeenLibrary(true);
-                                    }}
-                                    className={`p-2 rounded-full transition-colors relative ${view === 'library' ? 'bg-slate-800 text-blue-400' : 'text-slate-400 hover:text-white'}`}
-                                >
-                                    <Icons.Library />
-                                    {!hasSeenLibrary && (
-                                        <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-blue-500 rounded-full border border-black animate-pulse" />
-                                    )}
-                                </button>
-                                <button onClick={() => setView('history')} className={`p-2 rounded-full transition-colors ${view === 'history' ? 'bg-slate-800 text-blue-400' : 'text-slate-400 hover:text-white'}`}><Icons.Table /></button>
-                                <button aria-label="Settings" onClick={() => setView('settings')} className={`p-2 rounded-full transition-colors ${view === 'settings' ? 'bg-slate-800 text-blue-400' : 'text-slate-400 hover:text-white'}`}><Icons.Settings /></button>
-                            </div>
-                            <div className="font-bold text-xl tracking-tight bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">StrengthOpti</div>
-                        </header>
+                            <header className="flex-none w-full bg-black/80 backdrop-blur-md border-t border-white/10 p-4 py-5 safe-area-bottom flex justify-between items-center z-40">
+                                <div className="flex gap-4">
+                                    <button
+                                        onClick={() => {
+                                            setView('library');
+                                            setHasSeenLibrary(true);
+                                        }}
+                                        className={`p-2 rounded-full transition-colors relative ${view === 'library' ? 'bg-slate-800 text-blue-400' : 'text-slate-400 hover:text-white'}`}
+                                    >
+                                        <Icons.Library />
+                                        {!hasSeenLibrary && (
+                                            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-blue-500 rounded-full border border-black animate-pulse" />
+                                        )}
+                                    </button>
+                                    <button onClick={() => setView('history')} className={`p-2 rounded-full transition-colors ${view === 'history' ? 'bg-slate-800 text-blue-400' : 'text-slate-400 hover:text-white'}`}><Icons.Table /></button>
+                                    <button aria-label="Settings" onClick={() => setView('settings')} className={`p-2 rounded-full transition-colors ${view === 'settings' ? 'bg-slate-800 text-blue-400' : 'text-slate-400 hover:text-white'}`}><Icons.Settings /></button>
+                                </div>
+                                <div className="font-bold text-xl tracking-tight bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">StrengthOpti</div>
+                            </header>
                         )}
                     </div>
                 </div>
@@ -5467,7 +5482,7 @@ TIMESTAMP:     ${new Date().toISOString()}
                                     const url = new URL(window.location.href);
                                     url.searchParams.delete('lab');
                                     window.history.replaceState({}, '', url.toString());
-                                } catch (e) {}
+                                } catch (e) { }
                                 setIsScoreLabOpen(false);
                             }}
                         />
@@ -5507,7 +5522,7 @@ TIMESTAMP:     ${new Date().toISOString()}
                                     const url = new URL(window.location.href);
                                     url.searchParams.delete('lab');
                                     window.history.replaceState({}, '', url.toString());
-                                } catch (e) {}
+                                } catch (e) { }
                                 setIsGym3DLabOpen(false);
                             }}
                         />
@@ -5545,7 +5560,7 @@ TIMESTAMP:     ${new Date().toISOString()}
                                             url.searchParams.delete('lab');
                                             window.history.replaceState({}, '', url.toString());
                                         }
-                                    } catch (e) {}
+                                    } catch (e) { }
                                     setIsBioLabOpen(false);
                                 }}
                             />
@@ -5564,7 +5579,7 @@ TIMESTAMP:     ${new Date().toISOString()}
                                     const url = new URL(window.location.href);
                                     url.searchParams.delete('lab');
                                     window.history.replaceState({}, '', url.toString());
-                                } catch (e) {}
+                                } catch (e) { }
                                 setIsAvatarLabOpen(false);
                             }}
                         />

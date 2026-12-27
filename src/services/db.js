@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite';
+import { IS_DEMO_MODE } from '../utils/demoSandbox.js';
 import Dexie from 'dexie';
 import { normalizeExerciseName, getExerciseFingerprint } from '../utils/helpers.js';
 
@@ -594,7 +595,38 @@ export { NativeSqliteService, WebDexieService };
 // ============================================================================
 // DYNAMIC PLATFORM EXPORT
 // ============================================================================
-export const dbService = Capacitor.getPlatform() === 'web'
+// The tour can log and edit sets without opening the installed app's database.
+function createDemoDatabase() {
+    const settings = new Map();
+    const exercises = new Map();
+    let logs = [];
+    let stats = null;
+    let nextId = 1;
+    return {
+        seed(rows) { logs = structuredClone(rows); },
+        async getSetting(key) { return settings.get(key) ?? null; },
+        async saveSetting(key, value) { settings.set(key, structuredClone(value)); },
+        async getAllSettings() { return Object.fromEntries(settings); },
+        async getExercises() { return [...exercises.values()]; },
+        async saveExercise(ex) { exercises.set(ex.name, serializeExercise(ex)); },
+        async getStats() { return stats; },
+        async updateStats(value) { stats = structuredClone(value); },
+        async getAllLogs() { return structuredClone(logs).sort((a, b) => b.timestamp - a.timestamp); },
+        async getLogsByDateRange(start, end) {
+            return (await this.getAllLogs()).filter(row => row.timestamp >= start && row.timestamp <= end);
+        },
+        async saveLog(log) {
+            logs = logs.filter(row => !(log.id && row.id === log.id) &&
+                !(log.sessionId && log.sessionId === row.sessionId && log.programDay === row.programDay &&
+                  log.exercise === row.exercise));
+            logs.push(structuredClone({ ...log, id: log.id ?? nextId++ }));
+        },
+        async deleteLogById(id) { logs = logs.filter(row => row.id !== id); },
+        async deleteLog(timestamp) { logs = logs.filter(row => row.timestamp !== timestamp); }
+    };
+}
+
+export const dbService = IS_DEMO_MODE ? createDemoDatabase() : Capacitor.getPlatform() === 'web'
     ? new WebDexieService()
     : new NativeSqliteService();
 

@@ -1,4 +1,5 @@
 import { decodeGymAvatarToken, deserializeGymAvatarState, encodeGymAvatarToken } from './avatar/avatarStore.js';
+import { IS_DEMO_MODE } from './demoSandbox.js';
 import { createClient } from '@supabase/supabase-js';
 import { authStorage, storage } from './storage.js';
 import { getSimulatedTierProfiles, saveSimulatedRequest, isSimulatedPubkey, getSimulatedRequests } from './simulatedLifters.js';
@@ -13,7 +14,10 @@ import { prepareCommunityRoute } from './routeCompression.js';
 const SUPABASE_URL = 'https://uwfiyzkqoevhtrvmuxcf.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_W34yrHmdoKTQhmGqPfSJpA_zJFkhz-O';
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, authStorage ? { auth: { storage: authStorage } } : {});
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, IS_DEMO_MODE ? {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global: { fetch: async () => { throw new Error('Cloud sync is disabled in the demo'); } }
+} : authStorage ? { auth: { storage: authStorage } } : {});
 
 let cachedPubkey = null;
 let currentGymId = null;

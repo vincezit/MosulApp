@@ -39,7 +39,7 @@ export default defineConfig(({ command }) => ({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: 'script',
+      injectRegister: false,
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
       manifest: {
         name: 'StrengthOpti',
@@ -72,8 +72,8 @@ export default defineConfig(({ command }) => ({
         maximumFileSizeToCacheInBytes: 3200000,
         // Capacitor embeds the hashed GLBs. On the web cache only visited packs.
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}', 'draco/**/*.wasm'],
-        globIgnores: ['walkthrough.*'],
-        navigateFallbackDenylist: [/\/walkthrough\.html$/],
+        globIgnores: ['walkthrough.*', 'fatigue_sandbox.html'],
+        navigateFallbackDenylist: [/\/(?:walkthrough|fatigue_sandbox)\.html(?:\?|$)/],
         runtimeCaching: [{
           urlPattern: /[.]glb$|\/assets\/(?:fe)?male-[\w-]+[.]bin$/i,
           handler: 'CacheFirst',

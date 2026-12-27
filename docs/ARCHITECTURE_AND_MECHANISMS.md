@@ -82,17 +82,28 @@ For e > 12:        I_12    = max(0.15, 1 - 11 / K)
                    I(e, K) = max(0.05, I_12 * exp(-(e - 12) / tau))
 ```
 
-$$I(e, K) = \begin{cases} 1.0 & e \le 1 \\[6pt] \max\!\left(0.05,\; 1 - \min\!\left(0.95,\; \dfrac{e - 1}{K}\right)\right) & 1 < e \le 12 \\[10pt] \max\!\left(0.05,\; I_{12} \cdot \exp\!\left(-\dfrac{e - 12}{\tau}\right)\right) & e > 12 \end{cases}, \qquad I_{12} = \max\!\left(0.15,\; 1 - \frac{11}{K}\right), \quad \tau = \max(6, K \cdot I_{12})$$
+$$
+I(e, K) = \begin{cases}
+1.0 & e \le 1 \\[6pt]
+\max\!\left(0.05,\; 1 - \min\!\left(0.95,\; \dfrac{e - 1}{K}\right)\right) & 1 < e \le 12 \\[10pt]
+\max\!\left(0.05,\; I_{12} \cdot \exp\!\left(-\dfrac{e - 12}{\tau}\right)\right) & e > 12
+\end{cases}, \qquad I_{12} = \max\!\left(0.15,\; 1 - \frac{11}{K}\right), \quad \tau = \max(6, K \cdot I_{12})
+$$
 
 Its exact algebraic inverse [`getEffectiveRepsFromRatio`](../src/utils/helpers.js#L1241-L1251) maps any load ratio $\rho = w / E_{\text{eff}} \in (0.05, 1.0)$ back to $e$:
 
-$$I^{-1}(\rho, K) = \begin{cases} 1 + K(1 - \rho) & \rho \ge I_{12} \\[6pt] 12 + \tau \ln\!\left(\dfrac{I_{12}}{\rho}\right) & \rho < I_{12} \end{cases}$$
+$$
+I^{-1}(\rho, K) = \begin{cases}
+1 + K(1 - \rho) & \rho \ge I_{12} \\[6pt]
+12 + \tau \ln\!\left(\dfrac{I_{12}}{\rho}\right) & \rho < I_{12}
+\end{cases}
+$$
 
 Together with `calculateE1RM`, `calculateLoadFrom1RM`, `calculateRepsFrom1RM`, and `calculateRPEFrom1RM` over effective set capacity $E_{\text{eff},i} = E_{\text{run}} \cdot D_i$ ($D_i \in [0.55, 1.0]$), any locked pair among `(weight, reps, RPE)` solves the third variable bijectively (rounding weight to `2.5 kg` and RPE to `0.5`). When editing only `weight` with both `reps` and `rpe` blank, [`ExerciseCard.jsx`](../src/components/ExerciseCard.jsx) solves `sugReps` around `programTargetRPE` and re-solves `sugRPE` at that integer rep count. Competitive leaderboards strictly use RPE-agnostic Brzycki (`calculateCompetitive1RM`: $w \cdot \frac{36}{37 - r}$) to prevent RIR sandbagging.
 
 ### 2.2 Sports-Science RPE Confidence Model ($C_{\text{RPE}}$)
 
-Grounded in RIR accuracy studies (Zourdos et al. 2016; Helms et al. 2016; Hackett et al.), [`calculateRPEConfidence`](../src/utils/helpers.js#L1625-L1660) penalizes distance from failure ($\text{RIR} = \max(0, 10 - \text{clamp}_{[5,10]}(\text{RPE}))$) and downweights submaximal singles and noisy high-rep endurance sets:
+Grounded in RIR accuracy studies (Zourdos et al. 2016; Helms et al. 2016; Hackett et al.), [`calculateRPEConfidence`](../src/utils/helpers.js#L1625-L1660) penalizes distance from failure ($\text{RIR} = \max(0, 10 - \operatorname{clamp}_{[5,10]}(\text{RPE}))$) and downweights submaximal singles and noisy high-rep endurance sets:
 
 ```
 C_RPE = max(0.25, 1.0 - (0.10 * RIR) - (0.015 * RIR^2))
@@ -100,7 +111,9 @@ W_rep = 0.80 if (reps == 1 and RPE < 9.5) else max(0.40, 1.0 - 0.05 * max(0, rep
 W_obs = round4(C_RPE * W_rep)
 ```
 
-$$C_{\text{RPE}}(\text{RIR}) = \max\!\big(0.25,\; 1.0 - 0.10 \cdot \text{RIR} - 0.015 \cdot \text{RIR}^2\big), \qquad W_{\text{obs}} = C_{\text{RPE}} \cdot W_{\text{rep}}$$
+$$
+C_{\text{RPE}}(\text{RIR}) = \max\!\big(0.25,\; 1.0 - 0.10 \cdot \text{RIR} - 0.015 \cdot \text{RIR}^2\big), \qquad W_{\text{obs}} = C_{\text{RPE}} \cdot W_{\text{rep}}
+$$
 
 | Logged RPE | RIR | $C_{\text{RPE}}$ | Signal Fidelity & Role |
 | :---: | :---: | :---: | :--- |
@@ -137,7 +150,14 @@ To eliminate parameter collinearity and avoid scanning 60-day history arrays per
 ```
 
 - **Exact Implied-$K$ Inversion (`solveImpliedKFromObservation`):** Samples Set 1 only ($r \ge 3$, $\text{RPE} \ge 7.0$, $e \in [4.5, 16.0]$, $\rho \in (0.50, 0.93)$) after dividing out pre-set discount $D_1$. For $e \le 12$, $K_{\text{implied}} = (e - 1)/(1 - \rho)$; for $e > 12$, 14-step bisection solves $I(e, K) = \rho$ over $K \in [20, 60]$. After 6 calibrated sessions (`updateRollingK`), $K_{\text{pers}}$ shrinks with $0.80 K_{\text{implied}} + 0.20 K_{\text{default}}$, enters a **$\pm 2.0$ plate-quantization deadband**, and updates with annealed gain:
-  $$\gamma = \begin{cases} \text{clamp}_{[0.06, 0.32]}\!\left(\dfrac{W_{\text{obs}}}{N_{\text{prev}} + 2.5}\right) & N_{\text{prev}} < 6 \\[8pt] \text{clamp}_{[0.008, 0.03]}\!\left(\dfrac{0.25\,W_{\text{obs}}}{N_{\text{prev}} + 12.0}\right) & N_{\text{prev}} \ge 6 \end{cases}$$
+
+$$
+\gamma = \begin{cases}
+\operatorname{clamp}_{[0.06,\, 0.32]}\!\left(\dfrac{W_{\text{obs}}}{N_{\text{prev}} + 2.5}\right) & N_{\text{prev}} < 6 \\[8pt]
+\operatorname{clamp}_{[0.008,\, 0.03]}\!\left(\dfrac{0.25\,W_{\text{obs}}}{N_{\text{prev}} + 12.0}\right) & N_{\text{prev}} \ge 6
+\end{cases}
+$$
+
 - **Asymmetric Intra-Session `runningSession1RM` & Monotonic Guardrails:**
   - **Cold Start:** Uncalibrated exercises snap directly to $\hat{E}_{\text{obs}} \in [2.5, 800]\text{ kg}$.
   - **Exact Match (`isPerfectMatch`):** Holds `runningSession1RM` steady when $|w - L_{\text{sugg}}| < 0.1$, $|r - r_{\text{prog}}| < 0.1$, and $|\text{RPE} - \text{RPE}_{\text{prog}}| \le 0.5$.
@@ -149,22 +169,43 @@ To eliminate parameter collinearity and avoid scanning 60-day history arrays per
 
 **Initial State:** Prior baseline $E_{\text{prior}} = \mathbf{139.8\text{ kg}}$, personalized slope $K = \mathbf{34}$.
 
-1. **Set 1 — Lifter performs $120\text{ kg} \times 1 \text{ @ RPE } 8$:**
-   - Effective reps: $e_1 = 1 + (10 - 8) = \mathbf{3}$
-   - Intensity ($e_1 \le 12$):
-     $$I(3, 34) = 1 - \frac{3 - 1}{34} = \frac{32}{34} \approx \mathbf{0.9412}$$
-   - Implied 1eRM & deviation:
-     $$\hat{E}_{\text{obs}} = \frac{120}{0.9412} = \mathbf{127.5\text{ kg}}, \qquad \Delta = 127.5 - 139.8 = \mathbf{-12.3\text{ kg}}$$
-   - Signal fidelity ($\text{RIR} = 2$, $1\text{ rep}$):
-     $$C_{\text{RPE}}(8.0) = 1 - 0.10(2) - 0.015(4) = \mathbf{0.74}, \qquad W_{\text{obs}} = 0.74 \times 0.80 = \mathbf{0.592}$$
-   - Because Set 1 underperforms the stale prior ($127.5 < 139.8$), `runningSession1RM` grounds directly to $\mathbf{127.5\text{ kg}}$ rather than dragging the lifter toward an unattainable $139.8\text{ kg}$ target.
+**1. Set 1 — Lifter performs $120\text{ kg} \times 1 \text{ @ RPE } 8$:**
 
-2. **Set 2 — Engine prescribes $5\text{ reps @ RPE } 9$ (with acute pre-set fatigue discount $D_2 = 0.96$):**
-   - Effective reps: $e_2 = 5 + (10 - 9) = \mathbf{6}$
-   - Intensity ($e_2 \le 12$):
-     $$I(6, 34) = 1 - \frac{6 - 1}{34} = \frac{29}{34} \approx \mathbf{0.8529}$$
-   - Fresh load & discounted target:
-     $$L_{\text{fresh}} = 127.5 \times \frac{29}{34} = \mathbf{108.75\text{ kg}}, \qquad L_{\text{disc}} = 108.75 \times 0.96 = 104.4\text{ kg} \xrightarrow{\text{2.5 kg plate}} \mathbf{105.0\text{ kg}}$$
+- Effective reps: $e_1 = 1 + (10 - 8) = \mathbf{3}$
+- Intensity ($e_1 \le 12$):
+
+$$
+I(3, 34) = 1 - \frac{3 - 1}{34} = \frac{32}{34} \approx \mathbf{0.9412}
+$$
+
+- Implied 1eRM & deviation:
+
+$$
+\hat{E}_{\text{obs}} = \frac{120}{0.9412} = \mathbf{127.5\text{ kg}}, \qquad \Delta = 127.5 - 139.8 = \mathbf{-12.3\text{ kg}}
+$$
+
+- Signal fidelity ($\text{RIR} = 2$, $1\text{ rep}$):
+
+$$
+C_{\text{RPE}}(8.0) = 1 - 0.10(2) - 0.015(4) = \mathbf{0.74}, \qquad W_{\text{obs}} = 0.74 \times 0.80 = \mathbf{0.592}
+$$
+
+- Because Set 1 underperforms the stale prior ($127.5 < 139.8$), `runningSession1RM` grounds directly to $\mathbf{127.5\text{ kg}}$ rather than dragging the lifter toward an unattainable $139.8\text{ kg}$ target.
+
+**2. Set 2 — Engine prescribes $5\text{ reps @ RPE } 9$ (with acute pre-set fatigue discount $D_2 = 0.96$):**
+
+- Effective reps: $e_2 = 5 + (10 - 9) = \mathbf{6}$
+- Intensity ($e_2 \le 12$):
+
+$$
+I(6, 34) = 1 - \frac{6 - 1}{34} = \frac{29}{34} \approx \mathbf{0.8529}
+$$
+
+- Fresh load & discounted target:
+
+$$
+L_{\text{fresh}} = 127.5 \times \frac{29}{34} = \mathbf{108.75\text{ kg}}, \qquad L_{\text{disc}} = 108.75 \times 0.96 = 104.4\text{ kg} \xrightarrow{\text{2.5 kg plate}} \mathbf{105.0\text{ kg}}
+$$
 
 ### 2.5 PCSA Biomechanical Matrix & Moving-Horizon Progression (MHE)
 
@@ -177,7 +218,7 @@ To cold-start accessory lifts, [`scalars.js`](../src/utils/mhe/scalars.js) uses 
   └──────────┘  Regressed < 93% Peak OR (Detrained >= 14d & v <= 0)   └──────────────┘
 ```
 
-- **Transition & Overload Gate:** Transitions when slope falls below `VELOCITY_THRESHOLDS` (`squat: 0.40`, `deadlift: 0.35`, `bench: 0.25`, `ohp: 0.15`, `other: 0.20` kg/session) and certainty $R_{\text{cert}} = \text{clamp}_{[0.05, 1.0]}\big(1 / (1 + (\text{RSE}/\sigma_{\text{target}})^2)\big) \ge 0.40$. Pipeline 2 anchors global $S_{\max}$ to IPF priors ($\lambda_{\text{reg}} = 0.2$), Pipeline 1 fits local $S(t) = S_{\max} - (S_{\max} - S_0)e^{-kt}$ ($\lambda_{\text{loc}} = 0.01$), and `calculateOverloadIncrement` bounds recommendations to $[-5\%, +5\%]$.
+- **Transition & Overload Gate:** Transitions when slope falls below `VELOCITY_THRESHOLDS` (`squat: 0.40`, `deadlift: 0.35`, `bench: 0.25`, `ohp: 0.15`, `other: 0.20` kg/session) and certainty $R_{\text{cert}} = \operatorname{clamp}_{[0.05, 1.0]}\big(1 / (1 + (\text{RSE}/\sigma_{\text{target}})^2)\big) \ge 0.40$. Pipeline 2 anchors global $S_{\max}$ to IPF priors ($\lambda_{\text{reg}} = 0.2$), Pipeline 1 fits local $S(t) = S_{\max} - (S_{\max} - S_0)e^{-kt}$ ($\lambda_{\text{loc}} = 0.01$), and `calculateOverloadIncrement` bounds recommendations to $[-5\%, +5\%]$.
 
 ---
 
@@ -186,6 +227,10 @@ To cold-start accessory lifts, [`scalars.js`](../src/utils/mhe/scalars.js) uses 
 **Sources:** [`src/utils/fatigue/biologicalBudgets.js`](../src/utils/fatigue/biologicalBudgets.js), [`src/utils/mhe/lmSolver.js`](../src/utils/mhe/lmSolver.js)
 
 ### 3.1 Seven-Compartment Reserve Architecture (`BIOLOGICAL_CONSTANTS`, `MODEL_VERSION = 2`)
+
+![Pure-Physiology Fatigue Causal Graph](./fatigue_causal_graph.svg)
+
+**[Open Interactive Fatigue Causal Graph & Metric Sandbox →](https://vincezit.github.io/MosulApp/fatigue_sandbox.html)**
 
 Neuromuscular readiness is represented by 7 normalized reserves $R_c \in [0.01, 1.0]$ (4 per-muscle pools across 21 muscles + 3 systemic scalars) driven through a single non-Euler semigroup pipeline:
 
@@ -268,9 +313,11 @@ dt_eff    = dt + tauMeta * ln((1 + k * decayMeta) / (1 + k))
 R(dt)     = clamp(1 - D0 * exp(-dt_eff / tau0), 0.01, 1.0)
 ```
 
-$$\Delta t_{\text{eff}}(\Delta t) = \Delta t + \tau_{\text{meta}} \ln\!\left(\frac{1 + k\,e^{-\Delta t / \tau_{\text{meta}}}}{1 + k}\right), \qquad R(\Delta t) = \text{clamp}_{[0.01, 1.0]}\!\Big(1 - D_0 \exp\!\big(-\Delta t_{\text{eff}}(\Delta t)/\tau_0\big)\Big)$$
+$$
+\Delta t_{\text{eff}}(\Delta t) = \Delta t + \tau_{\text{meta}} \ln\!\left(\frac{1 + k\,e^{-\Delta t / \tau_{\text{meta}}}}{1 + k}\right), \qquad R(\Delta t) = \operatorname{clamp}_{[0.01,\, 1.0]}\!\Big(1 - D_0 \exp\!\big(-\Delta t_{\text{eff}}(\Delta t)/\tau_0\big)\Big)
+$$
 
-On depletion ([`depletePoolsFromSet`](../src/utils/fatigue/biologicalBudgets.js#L480-L680)), normalized failure proximity $u_{\text{rpe}} = \text{clamp}_{[0.04, 1.05]}((\text{RPE} - 3.5)/6.5)$ drives dual-pathway structural drain (metabolic volume + $I_{\text{strain}}^{6.5} u_{\text{rpe}}^{3.5}$ IIx sarcomeric strain), a zero-anchored Henneman high-threshold sigmoid surge on `cnsAcute`, and mass-anchored spinal drain $(W_{\text{kg}} / 100)^{0.62}$ (`AXIAL_KG_EXPONENT = 0.62`). Before the next set, [`computePoolDiscount`](../src/utils/fatigue/biologicalBudgets.js#L686-L756) blends mean local deficit and peak prime-mover bottleneck ($0.62\,\bar{\delta} + 0.38\,\max_m \delta_m$), including buffered PCr + Hill $\text{H}^+$ saturation ($\frac{d_{\text{meta}}^{2.5}}{d_{\text{meta}}^{2.5} + 0.10^{2.5}}$) + $0.56\,d_{\text{meta}} d_{\text{pcr}}$ synergism, saturated through $\tanh$ onto `DISCOUNT_FLOOR = 0.55`.
+On depletion ([`depletePoolsFromSet`](../src/utils/fatigue/biologicalBudgets.js#L480-L680)), normalized failure proximity $u_{\text{rpe}} = \operatorname{clamp}_{[0.04, 1.05]}((\text{RPE} - 3.5)/6.5)$ drives dual-pathway structural drain (metabolic volume + $I_{\text{strain}}^{6.5} u_{\text{rpe}}^{3.5}$ IIx sarcomeric strain), a zero-anchored Henneman high-threshold sigmoid surge on `cnsAcute`, and mass-anchored spinal drain $(W_{\text{kg}} / 100)^{0.62}$ (`AXIAL_KG_EXPONENT = 0.62`). Before the next set, [`computePoolDiscount`](../src/utils/fatigue/biologicalBudgets.js#L686-L756) blends mean local deficit and peak prime-mover bottleneck ($0.62\,\bar{\delta} + 0.38\,\max_m \delta_m$), including buffered PCr + Hill $\text{H}^+$ saturation ($\frac{d_{\text{meta}}^{2.5}}{d_{\text{meta}}^{2.5} + 0.10^{2.5}}$) + $0.56\,d_{\text{meta}} d_{\text{pcr}}$ synergism, saturated through $\tanh$ onto `DISCOUNT_FLOOR = 0.55`.
 
 ### 3.3 Worked Numerical Trace: 7-Pool Fatigue Decay (`180s` Rest vs `24h` Recovery)
 
@@ -320,15 +367,23 @@ On depletion ([`depletePoolsFromSet`](../src/utils/fatigue/biologicalBudgets.js#
 
 - **Proven-Max Rule (`computeProvenMaxes`):** 3D gym plates and dumbbells depict strictly verified logged sets (`completed !== false`, `weight > 0`, `reps >= 1`), never projected 1eRMs.
 - **21-Muscle Volume Landmarks (`MUSCLES`):** Valid working sets ($1 \le r \le 45$, $\text{RPE} \ge 5$) accumulate saturating weekly dose across $d$ distinct days:
-  $$W(s, d) = \frac{1 - e^{-s/6}}{1 - e^{-8/6}} \cdot \Big(1 + 0.14\,\min\!\big(2,\, \max(0, d - 1)\big)\Big)$$
-  A 7-day detraining grace buffer protects size; longer layoffs decay readiness via $(2/7)^{(\Delta t - 7)/23}$ while lifetime units $U$ build permanent myonuclear memory $M = 1 - e^{-U/58}$ that accelerates rebound without inflating $U$. Regional floors (`25%`) and stabilizer links (`forearms >= 0.60 * mean(biceps, lats)`) execute in a single non-recursive pass.
+
+$$
+W(s, d) = \frac{1 - e^{-s/6}}{1 - e^{-8/6}} \cdot \Big(1 + 0.14\,\min\!\big(2,\, \max(0, d - 1)\big)\Big)
+$$
+
+A 7-day detraining grace buffer protects size; longer layoffs decay readiness via $(2/7)^{(\Delta t - 7)/23}$ while lifetime units $U$ build permanent myonuclear memory $M = 1 - e^{-U/58}$ that accelerates rebound without inflating $U$. Regional floors (`25%`) and stabilizer links (`forearms >= 0.60 * mean(biceps, lats)`) execute in a single non-recursive pass.
 
 ### 4.2 Sparse CSR Morphs, Peak Displacement, Draco Pooling & `g2:` Wire Tokens
 
 1. **Sparse CSR Compaction (`championBody.js`):** On first load (`prepareChampion`), non-zero glTF `morphAttributes.position` deltas are extracted into `{ offsets: Uint32Array, vectors: Float32Array }` in a `WeakMap` and `g.morphAttributes = {}` frees dense 33-layer GPU float textures. Overlapping displacement norms drive `_cavity` sulcus occlusion, head rest slices are cached (`state.rest`), and `_sourceid` UV-seam normals are welded post-deformation.
 2. **Peak Edition Surface Displacement (`peakSurface.js`):** Reads `male.bin`/`female.bin` (`stride = 31`, 21 regional muscle weights per vertex) plus dual $1024 \times 1536$ vein/fibre maps:
-   $$\text{def}_v = \mathcal{S}(d_v, 0.36)\cdot(0.45 + 0.55\,c_v), \qquad \text{vasc}_v = S_{\text{vasc}} \cdot \mathcal{S}(d_v, 0.56) \cdot c_v^2$$
-   displacing vertices along anatomical crest normals and perturbing lighting via view-space screen derivatives (`dFdx`/`dFdy`) in `champion-peak-v1`.
+
+$$
+\text{def}_v = \mathcal{S}(d_v, 0.36)\cdot(0.45 + 0.55\,c_v), \qquad \text{vasc}_v = S_{\text{vasc}} \cdot \mathcal{S}(d_v, 0.56) \cdot c_v^2
+$$
+
+displacing vertices along anatomical crest normals and perturbing lighting via view-space screen derivatives (`dFdx`/`dFdy`) in `champion-peak-v1`.
 3. **Singleton Draco WASM & `g2:` Token:** [`sharedDracoLoader.js`](../src/avatar/sharedDracoLoader.js#L16) enforces a single `DRACOLoader('/draco/gltf/')` with `setWorkerLimit(2)`. [`encodeGymAvatarToken`](../src/utils/avatar/avatarStore.js#L257-L335) packs avatar state into a **$\le 110$-byte `g2:` Base64URL wire payload**:
    ```
    [ Bytes 0..35: Core Header ] ──► [ Optional 0x4D ('M') ] ──► [ Optional 0x46 ('F') ]
@@ -379,10 +434,17 @@ On depletion ([`depletePoolsFromSet`](../src/utils/fatigue/biologicalBudgets.js#
 ### 5.2 Offline City DEMs, Zero-Leakage Open-Meteo Fallback & Minetti GAP
 
 1. **Bundled Offline City DEMs (`CityDemGrid` in [`elevationService.js`](../src/utils/elevationService.js#L52-L115)):** Evaluates regional `/dem/{city}.json` grids (**Tokyo** `40 m`, **Hamburg** `12 m`, **Munich** `520 m`, **Varna** `35 m`) offline via 2D bilinear interpolation:
-   $$z(\phi, \lambda) = (1 - f_r)\big((1 - f_c)v_{00} + f_c v_{01}\big) + f_r\big((1 - f_c)v_{10} + f_c v_{11}\big)$$
+
+$$
+z(\phi, \lambda) = (1 - f_r)\big((1 - f_c)v_{00} + f_c v_{01}\big) + f_r\big((1 - f_c)v_{10} + f_c v_{11}\big)
+$$
+
 2. **Zero-Leakage Online Fallback:** Only when `onlineElevation === true`, samples at $\ge 80\text{ m}$ spacing ($\le 100$ pts), quantizes to `0.001°` (~$111\text{ m}$), and strips any sample within `400 m` of raw start/end before querying `elevation_cache_db` (IndexedDB, 50k cap, 30d TTL) or Open-Meteo.
 3. **Schmitt Trigger & Minetti GAP:** `PeakTroughElevationFilter` clamps trail slopes to `28%` and enforces a `2.5 m` prominence reversal barrier. `calculateMinettiGAP` normalizes pace over $20\text{–}40\text{ m}$ chords ($i \in [-0.30, 0.30]$):
-   $$C_r(i) = 155.4\,i^5 - 30.4\,i^4 - 43.3\,i^3 + 46.3\,i^2 + 19.5\,i + 3.6, \qquad \text{GAP} = \frac{P_{\text{actual}}}{\text{clamp}_{[0.5, 2.5]}\!\big(C_r(i) / 3.6\big)}$$
+
+$$
+C_r(i) = 155.4\,i^5 - 30.4\,i^4 - 43.3\,i^3 + 46.3\,i^2 + 19.5\,i + 3.6, \qquad \text{GAP} = \frac{P_{\text{actual}}}{\operatorname{clamp}_{[0.5,\, 2.5]}\!\big(C_r(i) / 3.6\big)}
+$$
 
 ---
 

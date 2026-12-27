@@ -237,7 +237,7 @@
       intro:
         'Stay motivated with RPG-style rank progression, monthly Raid Bosses, private friend battles, and opt-in local Gym Clans—all designed with strict stranger privacy by default.',
       tryLive:
-        'Browse the Social tab on the left to inspect Leagues, Raid Bosses, Friends, Gym Clans, and the Exercise Jury. (Demo mode keeps cloud sync off unless you opt in.)',
+        'Open Social to see the consent screen. Cloud sync and joining a clan are disabled in the demo.',
       whereTitle: 'Where Everything Lives in Social',
       whereItems: [
         {
@@ -377,7 +377,7 @@
       ],
       tipTitle: 'Ready to Train?',
       tipBody:
-        'Tap "Open Fullscreen →" in the top bar anytime to leave demo mode and start logging your own real workouts, runs, and 3D progression.'
+        'Use Reset Demo to restore the sample workouts. Changes disappear when you leave the tour.'
     }
   ];
 

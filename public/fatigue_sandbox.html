@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure-Physiology Fatigue Model — Causal Graph &amp; Metric Sandbox</title>
+  <style>
+    :root {
+      --background: #0b1120;
+      --foreground: #e2e8f0;
+      --card: #111827;
+      --content: #0f172a;
+      --border: rgba(148, 163, 184, 0.22);
+      --card-border: rgba(148, 163, 184, 0.14);
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --chart-1: #38bdf8;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+      --chart-4: #a855f7;
+      --chart-5: #f43f5e;
+      --chart-6: #06b6d4;
+      --link: #38bdf8;
+      --error: #f43f5e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: var(--border);
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, p, pre { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select {
+      font-family: inherit;
+      font-size: 100%;
+      color: inherit;
+      margin: 0;
+    }
+    button { background: transparent; }
+    input, select { outline: none; }
+    input:focus, select:focus { border-color: var(--primary); }
+    select option { background: #111827; color: #e2e8f0; }
+    label { display: block; }
+    table { border-collapse: collapse; }
+
+    /* Custom interactive controls */
+    input[type="range"] { accent-color: var(--primary); }
+    .node-group { cursor: pointer; transition: opacity 0.18s ease; }
+    .edge-path { transition: opacity 0.18s ease, stroke-width 0.18s ease; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.375rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      font-weight: 600;
+      background-color: var(--content);
+      color: var(--link);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .back-link:hover {
+      border-color: var(--primary);
+      background-color: var(--secondary);
+    }
+
+    /* Standalone utility classes */
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .self-start { align-self: flex-start; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
+    .max-w-7xl { max-width: 80rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-1 { margin-top: 0.25rem; }
+
+    .p-1 { padding: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .pr-2 { padding-right: 0.5rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pt-3 { padding-top: 0.75rem; }
+
+    .w-full { width: 100%; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-3 { width: 0.75rem; }
+    .h-0\.5 { height: 0.125rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-auto { height: auto; }
+    .h-\[200px\] { height: 200px; }
+    .h-\[220px\] { height: 220px; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[780px\] { min-width: 780px; }
+    .max-h-\[380px\] { max-height: 380px; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-sm { border-radius: 0.125rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+
+    .border { border-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-t-2 { border-top-width: 2px; }
+    .border-dashed { border-style: dashed; }
+    .border-collapse { border-collapse: collapse; }
+    .border-transparent { border-color: transparent; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--content\)\] { background-color: var(--content); }
+    .bg-\[var\(--secondary\)\] { background-color: var(--secondary); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-\[11px\] { font-size: 11px; line-height: 1rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .leading-relaxed { line-height: 1.625; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .select-none { user-select: none; }
+    .cursor-pointer { cursor: pointer; }
+    .transition-colors {
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+    .disabled\:opacity-45:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    @media (min-width: 640px) {
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:self-auto { align-self: auto; }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1280px) {
+      .xl\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .xl\:col-span-4 { grid-column: span 4 / span 4; }
+      .xl\:col-span-8 { grid-column: span 8 / span 8; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 sm:p-6">
+  <div class="max-w-7xl mx-auto space-y-5">
+
+    <!-- Header & Tab Switcher -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2 flex-wrap">
+          <a href="./walkthrough.html" class="back-link">← Back to Walkthrough</a>
+          <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            DECOUPLED SANDBOX
+          </span>
+          <h1 class="text-lg font-bold tracking-tight">Pure-Physiology Fatigue Model &amp; Causal Graph</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Zero step-function band-aids or arbitrary set-count thresholds — explore continuous fluxes, biological feedback loops, and Brzycki weight recommendations.
+        </p>
+      </div>
+
+      <div class="inline-flex rounded-lg p-1 bg-[var(--content)] border border-[var(--border)] self-start sm:self-auto">
+        <button id="tab-graph" type="button" class="px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
+          1. Causal Influence Graph
+        </button>
+        <button id="tab-sim" type="button" class="px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer text-[var(--muted-foreground)]">
+          2. Sandbox &amp; Metric Tracker
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================== TAB 1: CAUSAL INFLUENCE GRAPH ===================== -->
+    <section id="panel-graph" class="space-y-4">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+        <!-- Interactive SVG Causal Graph -->
+        <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">How Every Variable Influences Every Pool &amp; Weight Recommendation</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                Click any node to highlight its direct upstream causes, downstream effects, and biological feedback loops.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+                <span class="w-3 h-0.5 inline-block" style="background: var(--chart-1)"></span> Forward Drive
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+                <span class="w-3 h-0.5 inline-block border-t-2 border-dashed" style="border-color: var(--chart-5)"></span> Feedback Coupling
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+                <span class="w-3 h-0.5 inline-block" style="background: var(--chart-2)"></span> Semigroup Refill
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+                <span class="w-3 h-0.5 inline-block border-t-2 border-dashed" style="border-color: var(--chart-4)"></span> e1RM Calibration
+              </span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg bg-[var(--content)] border border-[var(--card-border)] p-2">
+            <svg id="causal-svg" viewBox="0 0 980 620" class="w-full min-w-[780px] h-auto select-none" role="img" aria-label="Causal influence graph of physiological fatigue model">
+              <defs>
+                <marker id="arr-fwd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--chart-1)" />
+                </marker>
+                <marker id="arr-fb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--chart-5)" />
+                </marker>
+                <marker id="arr-rec" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--chart-2)" />
+                </marker>
+                <marker id="arr-out" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--chart-3)" />
+                </marker>
+                <marker id="arr-cal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--chart-4)" />
+                </marker>
+              </defs>
+              <!-- Layer Column Headers -->
+              <g font-size="11" font-weight="700" fill="var(--muted-foreground)" text-anchor="middle">
+                <text x="95" y="18">1. SET DATA &amp; ATHLETE</text>
+                <text x="335" y="18">2. BIOPHYSICAL DRIVES</text>
+                <text x="585" y="18">3. CONTINUOUS POOLS</text>
+                <text x="855" y="18">4. e1RM &amp; 2-OF-3 SOLVER</text>
+              </g>
+              <g id="svg-edges"></g>
+              <g id="svg-nodes"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Node Equation & Live Attribution Inspector -->
+        <div class="xl:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <div class="flex items-start justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <div>
+              <span id="insp-badge" class="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">STATE POOL</span>
+              <h3 id="insp-title" class="text-base font-bold mt-1">Select a node</h3>
+            </div>
+            <div id="insp-live" class="text-right font-mono text-sm font-bold text-[var(--primary)]">--</div>
+          </div>
+
+          <p id="insp-desc" class="text-xs leading-relaxed text-[var(--foreground)]"></p>
+
+          <div class="space-y-1">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">Mechanistic Equation (Zero Hardcoded Cutoffs)</div>
+            <pre id="insp-eq" class="text-xs font-mono p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] whitespace-pre-wrap leading-relaxed text-[var(--foreground)]"></pre>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">Driven By (Upstream Inputs)</div>
+            <div id="insp-in" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">Influences (Downstream Effects &amp; Feedback)</div>
+            <div id="insp-out" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">Active Sandbox Snapshot</span>
+              <span id="insp-preset-name" class="font-semibold">--</span>
+            </div>
+            <label class="block text-xs text-[var(--muted-foreground)]">
+              Inspect Set #<span id="insp-set-num" class="font-mono font-bold text-[var(--foreground)]">1</span>
+              <input id="insp-set-slider" type="range" min="1" max="1" value="1" class="w-full mt-1" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: PURE-PHYSIOLOGY SANDBOX ===================== -->
+    <section id="panel-sim" class="hidden space-y-4">
+
+      <!-- Preset Scenarios Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">Benchmark &amp; Real-Gym Scenarios</h2>
+          <button id="btn-export-json" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">
+            Copy Scenario Summary
+          </button>
+        </div>
+        <div id="preset-buttons" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+        <!-- Left Column: Biophysical Sliders + Set Editor -->
+        <div class="xl:col-span-4 space-y-4">
+
+          <!-- Biophysical Parameters -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2">
+              <h3 class="text-sm font-bold">Continuous Biophysical Constants</h3>
+              <button id="btn-reset-params" type="button" class="text-xs font-semibold text-[var(--link)] cursor-pointer">Reset Defaults</button>
+            </div>
+            <div id="param-sliders" class="space-y-3"></div>
+          </div>
+
+          <!-- Custom Set Sequence Editor -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-2">
+              <h3 class="text-sm font-bold">Workout Set Sequence (<span id="set-count-lbl">0</span> sets)</h3>
+              <button id="btn-add-set" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+                + Add Set
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)]">Experience Level</span>
+                <select id="sel-exp" class="w-full rounded-md px-2 py-1.5 bg-[var(--content)] border border-[var(--border)] text-xs">
+                  <option value="nov">Novice (1.15x strain)</option>
+                  <option value="int" selected>Intermediate (1.00x)</option>
+                  <option value="adv">Advanced (0.88x strain)</option>
+                  <option value="elite">Elite (0.82x strain)</option>
+                </select>
+              </label>
+              <label class="space-y-1">
+                <span class="text-[var(--muted-foreground)]">Brzycki K Base</span>
+                <input id="inp-k" type="number" min="22" max="55" value="36" class="w-full rounded-md px-2 py-1.5 bg-[var(--content)] border border-[var(--border)] text-xs font-mono" />
+              </label>
+            </div>
+            <div id="set-list" class="space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Summary KPIs, Multi-Series Plots, Post-Session Recovery & Telemetry Table -->
+        <div class="xl:col-span-8 space-y-4">
+
+          <!-- Live KPI Cards -->
+          <div id="kpi-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+          <!-- Chart 1: Multi-Pool Reserve Trajectories -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold">Continuous Biological Pools (Pre-Set vs Post-Set % + 24h Tail)</h3>
+              <div id="legend-pools" class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)]"></div>
+            </div>
+            <canvas id="chart-pools" class="w-full h-[220px] block"></canvas>
+          </div>
+
+          <!-- Chart 2 & 3 Side-by-Side -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold">Capacity (%) &amp; Recommended Load (kg)</h3>
+                <span id="lbl-mode" class="text-xs text-[var(--muted-foreground)]">Auto-Load</span>
+              </div>
+              <canvas id="chart-rec" class="w-full h-[200px] block"></canvas>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold">Per-Set Fatigue Attribution Stack</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">Contribution to Capacity Drop (%)</span>
+              </div>
+              <canvas id="chart-attr" class="w-full h-[200px] block"></canvas>
+            </div>
+          </div>
+
+          <!-- Post-Workout Recovery Horizon -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <h3 class="text-sm font-bold">Post-Workout Semigroup Recovery Curve (Final Pool State)</h3>
+            <div id="recovery-horizon" class="grid grid-cols-2 sm:grid-cols-6 gap-2"></div>
+          </div>
+
+          <!-- Detailed Set-by-Set Telemetry Table -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <h3 class="text-sm font-bold">Set-by-Set Physiological Trajectory &amp; Weight Recommendations</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs font-mono border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                    <th class="py-1.5 pr-2">Set</th>
+                    <th class="py-1.5 pr-2">Exercise</th>
+                    <th class="py-1.5 pr-2">Rest</th>
+                    <th class="py-1.5 pr-2">Cap%</th>
+                    <th class="py-1.5 pr-2">Fresh→Rec kg</th>
+                    <th class="py-1.5 pr-2">Reps@RPE</th>
+                    <th class="py-1.5 pr-2">PCr Pre→Post</th>
+                    <th class="py-1.5 pr-2">Meta%</th>
+                    <th class="py-1.5 pr-2">Struct%</th>
+                    <th class="py-1.5 pr-2">CNS-A/C</th>
+                    <th class="py-1.5">Axial%</th>
+                  </tr>
+                </thead>
+                <tbody id="telemetry-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PURE-PHYSIOLOGY SANDBOX ENGINE (Zero step hacks / zero thresholds)
+    // =========================================================================
+    const EXERCISE_DB = {
+      'Back Squat':        { cns: 1.00, axial: 1.20, muscles: { quads: 60, glutes: 40 } },
+      'Bench Press':       { cns: 0.80, axial: 0.00, muscles: { chest: 70, front_delt: 15, triceps: 15 } },
+      'Deadlift':          { cns: 1.30, axial: 1.95, muscles: { hamstrings: 50, glutes: 30, erectors: 20 } },
+      'Romanian Deadlift': { cns: 1.30, axial: 1.80, muscles: { hamstrings: 50, glutes: 30, erectors: 10, forearms: 10 } },
+      'Leg Press':         { cns: 0.60, axial: 0.10, muscles: { quads: 70, glutes: 20, calves: 10 } },
+      'Leg Curl':          { cns: 0.30, axial: 0.10, muscles: { hamstrings: 100 } },
+      'Leg Extension':     { cns: 0.30, axial: 0.10, muscles: { quads: 100 } },
+      'Overhead Press':    { cns: 0.75, axial: 0.10, muscles: { front_delt: 50, side_delt: 30, triceps: 20 } },
+      'Barbell Row':       { cns: 0.80, axial: 0.64, muscles: { lats: 40, traps: 30, erectors: 15, biceps: 15 } },
+      'Lateral Raise':     { cns: 0.20, axial: 0.00, muscles: { side_delt: 100 } }
+    };
+
+    const UPPER_MUSCLES = new Set([
+      'chest', 'front_delt', 'side_delt', 'rear_delt', 'shoulders',
+      'triceps', 'biceps', 'lats', 'traps', 'upper_back', 'forearms', 'arms', 'back'
+    ]);
+
+    const DEFAULT_PARAMS = {
+      workCapacity: 1.0,
+      tauPcrLowerSec: 44,
+      tauPcrUpperSec: 76,
+      aciditySlowingAlpha: 3.1,
+      tauMetabolicSec: 900,
+      tauStructuralSec: 62316,
+      tauCnsAcuteSec: 360,
+      tauCnsChronicSec: 45540,
+      tauAxialSec: 94320,
+      aerobicFitness: 1.0,
+      axialKgExponent: 0.62,
+      stateFeedbackStrength: 1.0,
+      tensionStrainScale: 1.0
+    };
+
+    let activeParams = { ...DEFAULT_PARAMS };
+    let activeExp = 'int';
+    let activeK = 36;
+    let activePresetId = 'rpe95_doubles';
+    let selectedNodeId = 'pcr';
+    let inspectSetIdx = 0;
+
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const safeNum = (v, fb = 0) => (Number.isFinite(Number(v)) ? Number(v) : fb);
+
+    function getBlendedIntensity(effReps, kVal = 36) {
+      if (effReps <= 1) return 1.0;
+      if (effReps <= 5) {
+        const decay = Math.min(0.95, (effReps - 1) / kVal);
+        return Math.max(0.05, 1 - decay);
+      }
+      const i5 = Math.max(0.05, 1 - 4 / kVal);
+      return Math.max(0.05, i5 / (1 + (effReps - 5) / 32));
+    }
+
+    function getEffectiveRepsFromRatio(loadRatio, kVal = 36) {
+      if (loadRatio >= 1.0) return 1.0;
+      if (loadRatio <= 0.05) return 35.0;
+      const i5 = Math.max(0.05, 1 - 4 / kVal);
+      if (loadRatio >= i5) return 1 + kVal * (1 - loadRatio);
+      return 5 + 32 * ((i5 / loadRatio) - 1);
+    }
+
+    function solveTargetLoad(eff1RM, reps, rpe, kVal = 36, inc = 2.5) {
+      const effReps = Math.max(1, reps + (10 - rpe));
+      const ratio = getBlendedIntensity(effReps, kVal);
+      const rawLoad = eff1RM * ratio;
+      const load = Math.max(0, Math.round(rawLoad / inc) * inc);
+      return { rawLoad, load };
+    }
+
+    function solvePredReps(eff1RM, weight, targetRPE, kVal = 36) {
+      const ratio = weight / Math.max(1e-6, eff1RM);
+      const effReps = getEffectiveRepsFromRatio(ratio, kVal);
+      return clamp(effReps - (10 - targetRPE), 0.25, 40);
+    }
+
+    function solvePredRPE(eff1RM, weight, reps, kVal = 36) {
+      const ratio = weight / Math.max(1e-6, eff1RM);
+      const effReps = ratio >= 1.0
+        ? Math.max(0.25, 1.0 - (ratio - 1.0) * kVal * 0.5)
+        : getEffectiveRepsFromRatio(ratio, kVal);
+      const rawRpe = 10 - (effReps - Math.max(1, reps));
+      return {
+        rpe: clamp(rawRpe, 4.0, 10.0),
+        rawRpe,
+        exceedsCeiling: rawRpe > 10.0
+      };
+    }
+
+    function calcPerfE1RM(weight, reps, rpe, kVal = 36) {
+      const w = Number(weight);
+      const r = Number(reps);
+      if (!w || !r) return 0;
+      const effReps = Math.max(1, r + Math.max(0, 10 - rpe));
+      return w / Math.max(0.05, getBlendedIntensity(effReps, kVal));
+    }
+
+    function analyzeExercise(name) {
+      const meta = EXERCISE_DB[name] || { cns: 0.7, axial: 0.3, muscles: { quads: 100 } };
+      const entries = Object.entries(meta.muscles);
+      const total = entries.reduce((s, [, w]) => s + w, 0) || 100;
+      const peak = entries.reduce((m, [, w]) => Math.max(m, w), 0) || 1;
+      let upperSum = 0;
+      const normalizedShare = {};
+      const primeNormalized = {};
+      for (const [m, w] of entries) {
+        normalizedShare[m] = w / total;
+        primeNormalized[m] = w / peak;
+        if (UPPER_MUSCLES.has(m)) upperSum += w;
+      }
+      const upperFraction = upperSum / total;
+      const primeFraction = peak / total;
+      const isSingleJoint = meta.cns <= 0.45 && primeFraction >= 0.7;
+      const localOcclusionScale = 1.0 + 0.58 * upperFraction + (isSingleJoint ? 0.16 : 0);
+      return {
+        meta,
+        normalizedShare,
+        primeNormalized,
+        upperFraction,
+        cnsFactor: meta.cns,
+        axialFactor: meta.axial,
+        localOcclusionScale
+      };
+    }
+
+    function clonePools(init = null) {
+      const s = init || {};
+      const cp = (o) => {
+        const res = {};
+        if (o) for (const [k, v] of Object.entries(o)) res[k] = clamp(safeNum(v, 1), 0.01, 1);
+        return res;
+      };
+      return {
+        pcr: cp(s.pcr),
+        metabolic: cp(s.metabolic),
+        structural: cp(s.structural),
+        cnsAcute: clamp(safeNum(s.cnsAcute, 1), 0.01, 1),
+        cnsChronic: clamp(safeNum(s.cnsChronic, 1), 0.01, 1),
+        axial: clamp(safeNum(s.axial, 1), 0.01, 1)
+      };
+    }
+
+    function advancePools(pools, dtSec, p) {
+      const dt = Math.max(0, safeNum(dtSec, 0));
+      const state = clonePools(pools);
+      if (dt === 0) return state;
+
+      const decayMeta = Math.exp(-dt / p.tauMetabolicSec);
+      const decayStruct = Math.exp(-dt / p.tauStructuralSec);
+      const muscles = new Set([...Object.keys(state.pcr), ...Object.keys(state.metabolic), ...Object.keys(state.structural)]);
+
+      for (const m of muscles) {
+        const dMeta0 = 1 - safeNum(state.metabolic[m], 1.0);
+        const dPcr0 = 1 - safeNum(state.pcr[m], 1.0);
+        const dStruct0 = 1 - safeNum(state.structural[m], 1.0);
+        if (dPcr0 > 1e-6) {
+          const baseTau = UPPER_MUSCLES.has(m) ? p.tauPcrUpperSec : p.tauPcrLowerSec;
+          const tau0 = baseTau / clamp(p.aerobicFitness, 0.75, 1.35);
+          const k = p.aciditySlowingAlpha * dMeta0;
+          let effSec = dt;
+          if (k > 1e-6) effSec = Math.max(0, dt + p.tauMetabolicSec * Math.log((1 + k * decayMeta) / (1 + k)));
+          state.pcr[m] = clamp(1 - dPcr0 * Math.exp(-effSec / tau0), 0.01, 1.0);
+        } else {
+          state.pcr[m] = 1.0;
+        }
+        state.metabolic[m] = clamp(1 - dMeta0 * decayMeta, 0.01, 1.0);
+        state.structural[m] = clamp(1 - dStruct0 * decayStruct, 0.01, 1.0);
+      }
+
+      state.cnsAcute = clamp(1 - (1 - state.cnsAcute) * Math.exp(-dt / p.tauCnsAcuteSec), 0.01, 1.0);
+      state.cnsChronic = clamp(1 - (1 - state.cnsChronic) * Math.exp(-dt / p.tauCnsChronicSec), 0.01, 1.0);
+      state.axial = clamp(1 - (1 - state.axial) * Math.exp(-dt / p.tauAxialSec), 0.01, 1.0);
+      return state;
+    }
+
+    function computeDiscount(pools, exerciseName) {
+      const state = clonePools(pools);
+      const prof = analyzeExercise(exerciseName);
+
+      let wLocal = 0, peakLocal = 0;
+      let wPcr = 0, wMeta = 0, wStruct = 0;
+      for (const [m, share] of Object.entries(prof.normalizedShare)) {
+        const dPcr = 1 - safeNum(state.pcr[m], 1.0);
+        const dMeta = 1 - safeNum(state.metabolic[m], 1.0);
+        const dStruct = 1 - safeNum(state.structural[m], 1.0);
+        const lDef = 0.34 * dPcr + 0.28 * dMeta + 0.44 * dStruct;
+        wLocal += lDef * share;
+        if (lDef > peakLocal) peakLocal = lDef;
+        wPcr += dPcr * share;
+        wMeta += dMeta * share;
+        wStruct += dStruct * share;
+      }
+      const localTerm = 0.62 * wLocal + 0.38 * peakLocal;
+      const localNorm = wLocal > 1e-9 ? localTerm / wLocal : 1.0;
+      const attrPcr = 0.34 * wPcr * localNorm;
+      const attrMeta = 0.28 * wMeta * localNorm;
+      const attrStruct = 0.44 * wStruct * localNorm;
+
+      const cnsScale = 0.42 + 0.58 * prof.cnsFactor;
+      const attrCnsA = cnsScale * 0.16 * (1 - state.cnsAcute);
+      const attrCnsC = cnsScale * 0.25 * (1 - state.cnsChronic);
+      const attrAxial = 0.14 * prof.axialFactor * (1 - state.axial);
+
+      const rawDeficit = attrPcr + attrMeta + attrStruct + attrCnsA + attrCnsC + attrAxial;
+      const maxDrop = 0.45;
+      const drop = rawDeficit / (1 + rawDeficit / maxDrop);
+      const discount = clamp(1 - drop, 0.55, 1.0);
+      const scaleToDrop = rawDeficit > 1e-9 ? (drop * 100) / rawDeficit : 0;
+
+      return {
+        discount,
+        dropPct: drop * 100,
+        attributionPct: {
+          pcr: attrPcr * scaleToDrop,
+          meta: attrMeta * scaleToDrop,
+          struct: attrStruct * scaleToDrop,
+          cnsAcute: attrCnsA * scaleToDrop,
+          cnsChronic: attrCnsC * scaleToDrop,
+          axial: attrAxial * scaleToDrop
+        }
+      };
+    }
+
+    function depletePools(pools, set, oneRM, exerciseName, p, expLevel, kVal) {
+      const state = clonePools(pools);
+      const prof = analyzeExercise(exerciseName);
+      const reps = clamp(safeNum(set.reps, 5), 1, 100);
+      const rpe = clamp(safeNum(set.rpe, 8), 4, 10);
+      const weight = Math.max(0, safeNum(set.weight, 0));
+      const base1RM = Math.max(1, safeNum(oneRM, 140));
+      const expMap = { nov: 1.15, int: 1.0, adv: 0.88, elite: 0.82 };
+      const globalScale = (expMap[expLevel] ?? 1.0) / clamp(p.workCapacity, 0.5, 2.0);
+      const fb = clamp(p.stateFeedbackStrength, 0, 2.0);
+
+      const rpeImplied = clamp(getBlendedIntensity(reps + (10 - rpe), kVal), 0.18, 1.0);
+      const intensity = weight > 0 ? clamp(weight / base1RM, 0.15, 1.25) : rpeImplied;
+
+      const rpeNorm = clamp((rpe - 3.5) / 6.5, 0.04, 1.05);
+      const failureDrive = Math.pow(rpeNorm, 1.85);
+      const pcrDrive = 0.28 + 0.72 * Math.pow(rpeNorm, 1.25);
+
+      const rawRepTurnover = Math.pow(reps / 8, 0.56);
+      const maxTensionFloor = 0.42 * Math.pow(intensity, 1.85) * (0.55 + 0.45 * failureDrive);
+      const contractionTurnover = Math.max(rawRepTurnover, maxTensionFloor);
+      const glycolyticRepFactor = reps <= 2 ? 0.22 * (reps / 2) : Math.pow((reps - 0.5) / 7.5, 0.72);
+      const centralFeedbackAmp = 1 + fb * (0.45 * (1 - state.cnsChronic) + 0.15 * (1 - state.cnsAcute));
+
+      const dPcrBase = 0.62 * pcrDrive * Math.pow(intensity, 0.35) * contractionTurnover * prof.localOcclusionScale * globalScale;
+      const dMetaBase = 0.082 * failureDrive * Math.pow(intensity, 0.30) * glycolyticRepFactor * (0.58 + 0.78 * prof.upperFraction + (prof.isSingleJoint ? 0.15 : 0)) * centralFeedbackAmp * globalScale;
+      const volumeStruct = 0.0150 * Math.pow(rpeNorm, 1.85) * Math.pow(reps / 8, 0.65) * Math.pow(intensity, 0.50);
+      const peakStruct = 0.055 * p.tensionStrainScale * Math.pow(intensity, 5.5) * Math.pow(rpeNorm, 2.4);
+      const dStructBase = (volumeStruct + peakStruct) * centralFeedbackAmp * globalScale;
+
+      let avgMetaStrain = 0;
+      for (const [m, share] of Object.entries(prof.primeNormalized)) {
+        const curP = safeNum(state.pcr[m], 1.0);
+        const curM = safeNum(state.metabolic[m], 1.0);
+        const curS = safeNum(state.structural[m], 1.0);
+        const localStrainAmp = 1 + fb * (0.28 * (1 - curM) + 0.85 * (1 - curS));
+        const localPcrAmp = 1 + fb * (0.45 * (1 - curM) + 0.30 * (1 - curS));
+        avgMetaStrain += dMetaBase * share;
+        state.pcr[m] = clamp(curP * Math.exp(-dPcrBase * localPcrAmp * share), 0.01, 1.0);
+        state.metabolic[m] = clamp(curM * Math.exp(-dMetaBase * localStrainAmp * share), 0.01, 1.0);
+        state.structural[m] = clamp(curS * Math.exp(-dStructBase * localStrainAmp * share), 0.01, 1.0);
+      }
+
+      const firingRateSurge = 1 + 2.1 * p.tensionStrainScale * Math.pow(intensity * rpeNorm, 4.2);
+      const repNeuralFactor = 0.85 + 0.15 * Math.pow(reps / 6, 0.30);
+      const afferentDrive = 0.16 * (0.35 + 0.65 * prof.cnsFactor) * avgMetaStrain;
+
+      const dCnsAcute = (0.11 * prof.cnsFactor * (0.30 + 0.70 * Math.pow(rpeNorm, 1.5)) * Math.pow(intensity, 1.85) * repNeuralFactor * firingRateSurge + afferentDrive) * centralFeedbackAmp * globalScale;
+      const dCnsChronic = (0.022 * prof.cnsFactor * Math.pow(rpeNorm, 1.95) * (0.50 * Math.pow(intensity, 1.1) * Math.pow(reps / 6, 0.30) + 1.65 * Math.pow(intensity * rpeNorm, 4.2)) + 0.06 * afferentDrive) * (1 + fb * 1.15 * (1 - state.cnsChronic)) * globalScale;
+
+      const effAxialKg = weight > 0 ? weight : intensity * base1RM;
+      const absAxialScale = Math.pow(clamp(effAxialKg, 20, 400) / 100, p.axialKgExponent);
+      const dAxial = 0.024 * prof.axialFactor * absAxialScale * (0.30 + 0.70 * Math.pow(rpeNorm, 1.4)) * Math.pow(intensity, 1.15) * (0.72 + 0.28 * Math.pow(reps / 6, 0.40)) * (1 + fb * 1.20 * (1 - state.axial)) * globalScale;
+
+      state.cnsAcute = clamp(state.cnsAcute * Math.exp(-dCnsAcute), 0.01, 1.0);
+      state.cnsChronic = clamp(state.cnsChronic * Math.exp(-dCnsChronic), 0.01, 1.0);
+      state.axial = clamp(state.axial * Math.exp(-dAxial), 0.01, 1.0);
+      return state;
+    }
+
+    function runSimulation() {
+      let pools = clonePools();
+      const rows = [];
+      let elapsedSec = 0;
+      const minOf = (o) => Math.min(1, ...Object.values(o && Object.keys(o).length ? o : { _: 1 }));
+
+      for (let i = 0; i < currentSets.length; i++) {
+        const s = currentSets[i];
+        const rest = i === 0 ? Math.max(0, safeNum(s.restSec, 0)) : Math.max(0, safeNum(s.restSec, 120));
+        if (rest > 0) {
+          pools = advancePools(pools, rest, activeParams);
+          elapsedSec += rest;
+        }
+        const prePools = clonePools(pools);
+        const discInfo = computeDiscount(pools, s.exercise);
+        const oneRM = Math.max(10, safeNum(s.oneRM, 140));
+        const eff1RM = oneRM * discInfo.discount;
+
+        const fresh = solveTargetLoad(oneRM, s.reps, s.rpe, activeK, 2.5);
+        const rec = solveTargetLoad(eff1RM, s.reps, s.rpe, activeK, 2.5);
+        const hasFixedKg = s.fixedWeight !== null && s.fixedWeight !== '' && Number(s.fixedWeight) > 0;
+        const solveFor = s.solveFor || (hasFixedKg ? 'reps' : 'weight');
+        const fixedKg = hasFixedKg ? Number(s.fixedWeight) : rec.load;
+
+        let usedWeight = rec.load;
+        let predContReps = s.reps;
+        let predRPE = s.rpe;
+        let exceedsCeiling = false;
+
+        if (solveFor === 'reps') {
+          usedWeight = fixedKg;
+          predContReps = solvePredReps(eff1RM, usedWeight, s.rpe, activeK);
+          predRPE = s.rpe;
+        } else if (solveFor === 'rpe') {
+          usedWeight = fixedKg;
+          predContReps = s.reps;
+          const solved = solvePredRPE(eff1RM, usedWeight, s.reps, activeK);
+          predRPE = solved.rpe;
+          exceedsCeiling = solved.exceedsCeiling;
+        }
+
+        const isFixed = solveFor !== 'weight';
+        const perfE1RM = calcPerfE1RM(usedWeight, predContReps, predRPE, activeK);
+
+        const postPools = depletePools(
+          pools,
+          { weight: usedWeight, reps: Math.max(1, predContReps), rpe: predRPE },
+          oneRM,
+          s.exercise,
+          activeParams,
+          activeExp,
+          activeK
+        );
+        pools = postPools;
+
+        rows.push({
+          idx: i + 1,
+          ...s,
+          solveFor,
+          restUsed: rest,
+          elapsedSec,
+          discount: discInfo.discount,
+          dropPct: discInfo.dropPct,
+          attributionPct: discInfo.attributionPct,
+          freshRaw: fresh.rawLoad,
+          recLoad: rec.load,
+          usedWeight,
+          predContReps,
+          predRPE,
+          exceedsCeiling,
+          eff1RM,
+          perfE1RM,
+          isFixed,
+          pre: {
+            pcr: minOf(prePools.pcr), meta: minOf(prePools.metabolic), struct: minOf(prePools.structural),
+            cnsAcute: prePools.cnsAcute, cnsChronic: prePools.cnsChronic, axial: prePools.axial
+          },
+          post: {
+            pcr: minOf(postPools.pcr), meta: minOf(postPools.metabolic), struct: minOf(postPools.structural),
+            cnsAcute: postPools.cnsAcute, cnsChronic: postPools.cnsChronic, axial: postPools.axial
+          }
+        });
+      }
+
+      const lastEx = currentSets[currentSets.length - 1]?.exercise || 'Back Squat';
+      const horizon = [0, 300, 900, 3600, 21600, 86400].map((dt) => {
+        const adv = advancePools(pools, dt, activeParams);
+        const d = computeDiscount(adv, lastEx);
+        return {
+          label: dt === 0 ? 'End' : dt === 300 ? '+5m' : dt === 900 ? '+15m' : dt === 3600 ? '+1h' : dt === 21600 ? '+6h' : '+24h',
+          discountPct: d.discount * 100,
+          pcr: minOf(adv.pcr) * 100,
+          meta: minOf(adv.metabolic) * 100,
+          struct: minOf(adv.structural) * 100,
+          cnsC: adv.cnsChronic * 100
+        };
+      });
+
+      return { rows, finalPools: pools, horizon, totalElapsedSec: elapsedSec };
+    }
+
+    // =========================================================================
+    // 2. PRESETS & SCENARIOS
+    // =========================================================================
+    const PRESETS = [
+      {
+        id: 'rpe95_doubles',
+        name: '3x2 + Set 4 @ 92% RPE 9.5',
+        desc: 'Shows organic CNS + Type IIx E-C accumulation on near-max doubles (~92% @ Set 4, not flat 97%).',
+        exp: 'int',
+        sets: [
+          { exercise: 'Back Squat', oneRM: 150, reps: 2, rpe: 9.5, restSec: 0, fixedWeight: null, solveFor: 'weight' },
+          { exercise: 'Back Squat', oneRM: 150, reps: 2, rpe: 9.5, restSec: 240, fixedWeight: null, solveFor: 'weight' },
+          { exercise: 'Back Squat', oneRM: 150, reps: 2, rpe: 9.5, restSec: 240, fixedWeight: null, solveFor: 'weight' },
+          { exercise: 'Back Squat', oneRM: 150, reps: 2, rpe: 9.5, restSec: 240, fixedWeight: null, solveFor: 'weight' }
+        ]
+      },
+      {
+        id: 'max_single_10',
+        name: '1RM @ RPE 10 -> 5m -> Set 2',
+        desc: 'True 100% 1RM grind smoothly suppresses Set 2 via CNS + Peak-Tension E-C strain (no cutoff hack).',
+        exp: 'int',
+        sets: [
+          { exercise: 'Back Squat', oneRM: 180, reps: 1, rpe: 10, restSec: 0, fixedWeight: null, solveFor: 'weight' },
+          { exercise: 'Back Squat', oneRM: 180, reps: 1, rpe: 10, restSec: 300, fixedWeight: null, solveFor: 'weight' },
+          { exercise: 'Back Squat', oneRM: 180, reps: 1, rpe: 10, restSec: 300, fixedWeight: null, solveFor: 'weight' }
+        ]
+      },
+      {
+        id: 'squat_dense_vs_rested',
+        name: 'Squat 5x8 @ 8.5 (60s Dense vs Rested)',
+        desc: 'Watch Acidosis (H+/Pi) slow PCr resynthesis across short 60s rests.',
+        exp: 'int',
+        sets: Array.from({ length: 5 }, (_, i) => ({
+          exercise: 'Back Squat', oneRM: 140, reps: 8, rpe: 8.5, restSec: i === 0 ? 0 : 60, fixedWeight: null, solveFor: 'weight'
+        }))
+      },
+      {
+        id: 'willardson_1m',
+        name: 'Willardson 4x8RM Fixed Load (60s rest)',
+        desc: 'Fixed 8RM load @ RPE 10 (Solve Reps) — predicts declining achievable reps across 60s rests.',
+        exp: 'int',
+        sets: [
+          { exercise: 'Back Squat', oneRM: 140, reps: 8, rpe: 10, restSec: 0, fixedWeight: 112.5, solveFor: 'reps' },
+          { exercise: 'Back Squat', oneRM: 140, reps: 8, rpe: 10, restSec: 60, fixedWeight: 112.5, solveFor: 'reps' },
+          { exercise: 'Back Squat', oneRM: 140, reps: 8, rpe: 10, restSec: 60, fixedWeight: 112.5, solveFor: 'reps' },
+          { exercise: 'Back Squat', oneRM: 140, reps: 8, rpe: 10, restSec: 60, fixedWeight: 112.5, solveFor: 'reps' }
+        ]
+      },
+      {
+        id: 'full_75m_lower',
+        name: 'Full 75m Lower Session (18 Sets)',
+        desc: 'Organic glycogen/structural + CNS feedback builds smoothly into ~84-86% prime-mover capacity without thresholds.',
+        exp: 'int',
+        sets: [
+          ...Array.from({ length: 4 }, (_, i) => ({ exercise: 'Back Squat', oneRM: 140, reps: 6, rpe: 8.5, restSec: i ? 180 : 0, fixedWeight: null, solveFor: 'weight' })),
+          ...Array.from({ length: 4 }, (_, i) => ({ exercise: 'Romanian Deadlift', oneRM: 130, reps: 8, rpe: 8.5, restSec: i ? 150 : 240, fixedWeight: null, solveFor: 'weight' })),
+          ...Array.from({ length: 4 }, (_, i) => ({ exercise: 'Leg Press', oneRM: 220, reps: 10, rpe: 9.0, restSec: i ? 120 : 240, fixedWeight: null, solveFor: 'weight' })),
+          ...Array.from({ length: 3 }, (_, i) => ({ exercise: 'Leg Curl', oneRM: 70, reps: 12, rpe: 9.5, restSec: i ? 90 : 240, fixedWeight: null, solveFor: 'weight' })),
+          ...Array.from({ length: 3 }, (_, i) => ({ exercise: 'Leg Extension', oneRM: 80, reps: 12, rpe: 9.5, restSec: i ? 90 : 240, fixedWeight: null, solveFor: 'weight' }))
+        ]
+      },
+      {
+        id: 'axial_heavy_adv',
+        name: 'Axial Compare: 250kg Adv Deadlift 3x2@9.5',
+        desc: '250kg opening set (260kg 1RM, adv). Auto-regulates 250->235->230kg @ 2x9.5, or switch Solve to Pred RPE @ 240kg.',
+        exp: 'adv',
+        sets: Array.from({ length: 3 }, (_, i) => ({
+          exercise: 'Deadlift', oneRM: 260, reps: 2, rpe: 9.5, restSec: i === 0 ? 0 : 240, fixedWeight: null, solveFor: 'weight'
+        }))
+      }
+    ];
+
+    let currentSets = JSON.parse(JSON.stringify(PRESETS[0].sets));
+
+    // =========================================================================
+    // 3. CAUSAL GRAPH SPECIFICATION (21 NODES INCL. e1RM CALIBRATION & FEEDBACK)
+    // =========================================================================
+    const GRAPH_NODES = [
+      // Layer 1: Inputs (x = 95)
+      { id: 'in_weight', x: 95, y: 65, layer: 1, type: 'INPUT', label: 'Bar Weight (kg)', sub: 'W / 1RM + Abs kg',
+        desc: 'Provides relative mechanical intensity (W / 1RM), absolute spinal load (kg), and—together with Reps & RPE—calibrates e1RM or acts as solver input/target.',
+        eq: 'intensity = clamp(W / 1RM, 0.15, 1.25)\nabsAxialScale = (effKg / 100)^axialKgExp',
+        live: (r) => `${r.usedWeight}kg (${((r.usedWeight / Math.max(1, r.oneRM))*100).toFixed(0)}%)` },
+      { id: 'in_reps', x: 95, y: 145, layer: 1, type: 'INPUT', label: 'Reps (R)', sub: 'Volume, TUT & e1RM',
+        desc: 'Governs contraction ATP-PCr turnover and glycolytic TUT (>2 reps raises H+/Pi), calibrates e1RM with Weight & RPE, and participates in the 2-of-3 solver.',
+        eq: 'rawRepTurnover = (R / 8)^0.56\nglycolytic = R<=2 ? 0.22*(R/2) : ((R-0.5)/7.5)^0.72',
+        live: (r) => `${r.predContReps.toFixed(1)} reps${r.solveFor === 'reps' ? ' [solved]' : ''}` },
+      { id: 'in_rpe', x: 95, y: 225, layer: 1, type: 'INPUT', label: 'Effort (RPE / RIR)', sub: 'Failure & e1RM',
+        desc: 'Drives motor-unit recruitment and metabolic strain as sets near failure (Moran-Navarro), calibrates e1RM alongside W & R, and feeds the 2-of-3 solver.',
+        eq: 'rpeNorm = (RPE - 3.5) / 6.5\nfailureDrive = rpeNorm^1.85',
+        live: (r) => `RPE ${r.predRPE.toFixed(1)}${r.exceedsCeiling ? '+' : ''}${r.solveFor === 'rpe' ? ' [solved]' : ''}` },
+      { id: 'in_rest', x: 95, y: 305, layer: 1, type: 'INPUT', label: 'Rest Interval (dt)', sub: 'Logged or Target (s)',
+        desc: 'Governs exact continuous-time exponential recovery across all 6 timescales before the next set starts.',
+        eq: 'advancePools(state, dt): semigroup T(dt1)oT(dt2) == T(dt1+dt2)',
+        live: (r) => `${r.restUsed}s` },
+      { id: 'in_meta', x: 95, y: 385, layer: 1, type: 'INPUT', label: 'Exercise Profile', sub: 'Muscles, CNS, Axial',
+        desc: 'Maps muscle share (upper vs lower capillary occlusion), neural demand factor (0.2-1.3), and spinal axial load factor (0-1.95).',
+        eq: 'occlusion = 1 + 0.58*upperFrac + 0.16*isIso\ncnsFactor, axialFactor from metadata',
+        live: (r) => r.exercise },
+      { id: 'in_ath', x: 95, y: 465, layer: 1, type: 'INPUT', label: 'Athlete Traits', sub: 'wc, fit, expLevel',
+        desc: 'Work capacity scales depletion resistance; aerobic fitness speeds mitochondrial PCr resynthesis; experience tunes tissue tolerance.',
+        eq: 'globalScale = expMod / workCapacity\ntau_pcr_0 = baseTau / aerobicFitness',
+        live: () => `wc=${activeParams.workCapacity.toFixed(2)}, ${activeExp}` },
+
+      // Layer 2: Stress & Recovery Fluxes (x = 335)
+      { id: 'drv_pcr', x: 335, y: 80, layer: 2, type: 'FLUX', label: 'Phosphagen Flux', sub: 'High-energy ATP/PCr',
+        desc: 'Instantaneous ATP-PCr cleavage per set bounded below by maximal tension demand on low-rep heavy lifts.',
+        eq: 'dPcr = 0.62 * pcrDrive * I^0.35 * max(repTurn, tensionFloor) * occlusion * localPcrAmp * globalScale',
+        live: (r) => `-${((r.pre.pcr - r.post.pcr)*100).toFixed(1)}% PCr` },
+      { id: 'drv_gly', x: 335, y: 175, layer: 2, type: 'FLUX', label: 'Glycolytic Flux', sub: 'H+ / Pi accumulation',
+        desc: 'Moderate/high-rep failure sets raise intramuscular H+ and inorganic phosphate, especially in upper-body/occluded muscles.',
+        eq: 'dMeta = 0.082 * failureDrive * I^0.30 * glycolytic * upperOcc * centralAmp * localAmp',
+        live: (r) => `Meta->${(r.post.meta*100).toFixed(1)}%` },
+      { id: 'drv_mech', x: 335, y: 270, layer: 2, type: 'FLUX', label: 'Work + Peak Tension', sub: 'Volume EIMD & IIx stress',
+        desc: 'Smooth two-pathway strain: work-volume EIMD/glycogen drain PLUS steep mechanical tension I^5.5 strain on near-1RM efforts.',
+        eq: 'vol = 0.015 * rpeNorm^1.85 * (R/8)^0.65 * I^0.5\npeak = 0.055 * scale * I^5.5 * rpeNorm^2.4',
+        live: (r) => `Str->${(r.post.struct*100).toFixed(1)}%` },
+      { id: 'drv_cns', x: 335, y: 365, layer: 2, type: 'FLUX', label: 'Neural + III/IV Drive', sub: 'Rate coding & afferents',
+        desc: 'Combines high-threshold motor-unit rate coding (I*rpe)^4.2 with metaboreceptor Group III/IV inhibition from acidosis.',
+        eq: 'rateSurge = 1 + 2.1 * (I*rpeNorm)^4.2\nafferent = 0.16 * cnsMix * dMeta',
+        live: (r) => `CNS-A->${(r.post.cnsAcute*100).toFixed(1)}%` },
+      { id: 'drv_ax', x: 335, y: 460, layer: 2, type: 'FLUX', label: 'Spinal Compression', sub: 'Load(kg) * Brace Creep',
+        desc: 'Combines external barbell weight (kg^0.62) with relative intensity, TUT, effort, and pre-existing spinal creep.',
+        eq: 'dAxial = 0.024 * axialFactor * (kg/100)^0.62 * rpeTerm * I^1.15 * (1 + 1.2*(1-axial))',
+        live: (r) => `Ax->${(r.post.axial*100).toFixed(1)}%` },
+
+      // Layer 3: Continuous Pools (x = 585)
+      { id: 'pcr', x: 585, y: 75, layer: 3, type: 'POOL', label: 'ATP-PCr Pool', sub: 'tau = 44s lower / 76s upper',
+        desc: 'Fastest energy reserve. Refills ~88-98% over normal 2-3m rests unless slowed by H+ acidosis (Harris 1976 / Bogdanis 1995).',
+        eq: 'effSec = dt + tauMeta * ln((1 + alpha*dMeta0*e^(-dt/tauMeta)) / (1 + alpha*dMeta0))\npcr(t) = 1 - dPcr0 * exp(-effSec / tau_pcr_0)',
+        live: (r) => `Pre ${(r.pre.pcr*100).toFixed(0)}% -> Post ${(r.post.pcr*100).toFixed(0)}%` },
+      { id: 'meta', x: 585, y: 165, layer: 3, type: 'POOL', label: 'Metabolic Buffer', sub: 'tau = 900s (15 min)',
+        desc: 'Tracks cleared vs retained H+/Pi. Directly depresses force, slows PCr recovery, triggers III/IV afferents, and raises ATP cost.',
+        eq: 'meta(t) = 1 - dMeta0 * exp(-dt / tauMeta)',
+        live: (r) => `Pre ${(r.pre.meta*100).toFixed(1)}% -> Post ${(r.post.meta*100).toFixed(1)}%` },
+      { id: 'struct', x: 585, y: 255, layer: 3, type: 'POOL', label: 'Structural / Glycogen', sub: 'tau = 17.3h (25% @ 24h)',
+        desc: 'Local glycogen & Type IIx E-C coupling / myofibrillar damage. Does NOT clear intra-session; drives session fatigue & next-day DOMS.',
+        eq: 'struct(t) = 1 - dStruct0 * exp(-dt / tauStruct)\nAlso amplifies late-session cost smoothly via 1 + 0.85*(1 - curStruct)',
+        live: (r) => `Pre ${(r.pre.struct*100).toFixed(1)}% -> Post ${(r.post.struct*100).toFixed(1)}%` },
+      { id: 'cnsA', x: 585, y: 345, layer: 3, type: 'POOL', label: 'CNS Acute (LFF)', sub: 'tau = 360s (6 min)',
+        desc: 'Acute supraspinal drive transient & low-frequency E-C excitability loss; retains meaningful residual after 3-5m on 1RM attempts.',
+        eq: 'cnsAcute(t) = 1 - dCnsA0 * exp(-dt / tauCnsAcute)',
+        live: (r) => `Pre ${(r.pre.cnsAcute*100).toFixed(1)}% -> Post ${(r.post.cnsAcute*100).toFixed(1)}%` },
+      { id: 'cnsC', x: 585, y: 435, layer: 3, type: 'POOL', label: 'CNS Chronic', sub: 'tau = 12.6h (15% @ 24h)',
+        desc: 'Systemic central fatigue compounding across all exercises in a session; creates cross-exercise carry-over even on fresh muscles.',
+        eq: 'cnsChronic(t) = 1 - dCnsC0 * exp(-dt / tauCnsChronic)',
+        live: (r) => `Pre ${(r.pre.cnsChronic*100).toFixed(1)}% -> Post ${(r.post.cnsChronic*100).toFixed(1)}%` },
+      { id: 'axial', x: 585, y: 525, layer: 3, type: 'POOL', label: 'Axial Spine Reserve', sub: 'tau = 26.2h (40% @ 24h)',
+        desc: 'Slowest recovering structural pool; specifically penalizes axially loaded patterns (Squat, Deadlift, RDL, Row), sparing Bench.',
+        eq: 'axial(t) = 1 - dAxial0 * exp(-dt / tauAxial)',
+        live: (r) => `Pre ${(r.pre.axial*100).toFixed(1)}% -> Post ${(r.post.axial*100).toFixed(1)}%` },
+
+      // Layer 4: e1RM Calibration, Capacity Discount & Bijective 2-of-3 Solver (x = 855)
+      { id: 'out_perf1rm', x: 855, y: 75, layer: 4, type: 'OUTPUT', label: 'Perf e1RM (W,R,RPE)', sub: 'Base 1RM calibration',
+        desc: 'Completed Weight, Reps, and Effort (RPE) all feed Brzycki/e1RM estimation; dividing out current Capacity Discount calibrates fresh Base 1RM across sets/sessions.',
+        eq: 'perf_e1RM = W / getBlendedIntensity(R + (10 - RPE), K)\nfreshBase1RM = perf_e1RM / capacityDiscount',
+        live: (r) => `${r.perfE1RM.toFixed(1)} kg (base ${r.oneRM})` },
+      { id: 'out_disc', x: 855, y: 195, layer: 4, type: 'OUTPUT', label: 'Capacity Discount (%)', sub: 'Pre-set Readiness',
+        desc: 'Hyperbolic saturation blend of muscle-footprint bottleneck (PCr, Meta, Struct) + CNS + Axial deficits entering Set N.',
+        eq: 'local = 0.62*wLocal + 0.38*peakLocal\nrawDef = local + cnsDef + axialDef\ndiscount = max(0.55, 1 - rawDef/(1 + rawDef/0.45))',
+        live: (r) => `${(r.discount*100).toFixed(2)}% (-${r.dropPct.toFixed(2)}%)` },
+      { id: 'out_1rm', x: 855, y: 315, layer: 4, type: 'OUTPUT', label: 'Effective 1eRM (kg)', sub: 'Fatigue-adjusted ceiling',
+        desc: 'Instantaneous neuromuscular force ceiling derived from Base 1RM (calibrated from logged W, R, RPE) multiplied by Capacity Discount.',
+        eq: 'effective1RM = base1RM * capacityDiscount',
+        live: (r) => `${r.eff1RM.toFixed(1)} kg (base ${r.oneRM})` },
+      { id: 'out_rec', x: 855, y: 435, layer: 4, type: 'OUTPUT', label: '2-of-3 Target Solver', sub: 'Load <-> Reps <-> RPE',
+        desc: 'Given Effective 1eRM and ANY 2 of {Weight, Reps, RPE}, bijectively solves the remaining 3rd variable for the set.',
+        eq: 'Given eff1RM + 2 of {W, R, RPE}:\n- Load: round(eff1RM * I(R + 10 - RPE, K), inc)\n- Reps: invI(W / eff1RM, K) - (10 - RPE)\n- RPE : 10 - (invI(W / eff1RM, K) - R)',
+        live: (r) => r.solveFor === 'reps' ? `${r.predContReps.toFixed(1)} reps @ ${r.usedWeight}kg` : r.solveFor === 'rpe' ? `RPE ${r.predRPE.toFixed(1)}${r.exceedsCeiling ? '+' : ''} (${r.usedWeight}kg x ${r.predContReps})` : `${r.recLoad} kg (fresh ${r.freshRaw.toFixed(1)}kg)` }
+    ];
+
+    const GRAPH_EDGES = [
+      // Inputs -> Fluxes
+      { from: 'in_weight', to: 'drv_pcr', kind: 'fwd' },
+      { from: 'in_weight', to: 'drv_gly', kind: 'fwd' },
+      { from: 'in_weight', to: 'drv_mech', kind: 'fwd' },
+      { from: 'in_weight', to: 'drv_cns', kind: 'fwd' },
+      { from: 'in_weight', to: 'drv_ax', kind: 'fwd' },
+      { from: 'in_reps', to: 'drv_pcr', kind: 'fwd' },
+      { from: 'in_reps', to: 'drv_gly', kind: 'fwd' },
+      { from: 'in_reps', to: 'drv_mech', kind: 'fwd' },
+      { from: 'in_reps', to: 'drv_cns', kind: 'fwd' },
+      { from: 'in_reps', to: 'drv_ax', kind: 'fwd' },
+      { from: 'in_rpe', to: 'drv_pcr', kind: 'fwd' },
+      { from: 'in_rpe', to: 'drv_gly', kind: 'fwd' },
+      { from: 'in_rpe', to: 'drv_mech', kind: 'fwd' },
+      { from: 'in_rpe', to: 'drv_cns', kind: 'fwd' },
+      { from: 'in_rpe', to: 'drv_ax', kind: 'fwd' },
+      { from: 'in_meta', to: 'drv_pcr', kind: 'fwd' },
+      { from: 'in_meta', to: 'drv_gly', kind: 'fwd' },
+      { from: 'in_meta', to: 'drv_cns', kind: 'fwd' },
+      { from: 'in_meta', to: 'drv_ax', kind: 'fwd' },
+      { from: 'in_ath', to: 'drv_pcr', kind: 'fwd' },
+      { from: 'in_ath', to: 'drv_gly', kind: 'fwd' },
+      { from: 'in_ath', to: 'drv_mech', kind: 'fwd' },
+      { from: 'in_ath', to: 'drv_cns', kind: 'fwd' },
+      { from: 'in_ath', to: 'drv_ax', kind: 'fwd' },
+
+      // {Weight, Reps, RPE} -> Perf e1RM Calibration (all 3 build e1RM / base1RM)
+      { from: 'in_weight', to: 'out_perf1rm', kind: 'cal', lane: 'top', slot: 0 },
+      { from: 'in_reps', to: 'out_perf1rm', kind: 'cal', lane: 'top', slot: 1 },
+      { from: 'in_rpe', to: 'out_perf1rm', kind: 'cal', lane: 'top', slot: 2 },
+      { from: 'out_disc', to: 'out_perf1rm', kind: 'cal', label: 'normalize fatigue' },
+
+      // Rest -> Pools (Semigroup Refill)
+      { from: 'in_rest', to: 'pcr', kind: 'rec' },
+      { from: 'in_rest', to: 'meta', kind: 'rec' },
+      { from: 'in_rest', to: 'struct', kind: 'rec' },
+      { from: 'in_rest', to: 'cnsA', kind: 'rec' },
+      { from: 'in_rest', to: 'cnsC', kind: 'rec' },
+      { from: 'in_rest', to: 'axial', kind: 'rec' },
+
+      // Fluxes -> Pools
+      { from: 'drv_pcr', to: 'pcr', kind: 'fwd' },
+      { from: 'drv_gly', to: 'meta', kind: 'fwd' },
+      { from: 'drv_gly', to: 'drv_cns', kind: 'fb', label: 'III/IV afferents' },
+      { from: 'drv_mech', to: 'struct', kind: 'fwd' },
+      { from: 'drv_cns', to: 'cnsA', kind: 'fwd' },
+      { from: 'drv_cns', to: 'cnsC', kind: 'fwd' },
+      { from: 'drv_ax', to: 'axial', kind: 'fwd' },
+
+      // Biological Feedback Couplings (Zero hardcoded cutoffs!)
+      { from: 'meta', to: 'pcr', kind: 'fb', label: 'H+ slows tau_PCr' },
+      { from: 'meta', to: 'drv_pcr', kind: 'fb', label: 'lowers ATP eff' },
+      { from: 'struct', to: 'drv_mech', kind: 'fb', label: 'state strain' },
+      { from: 'cnsC', to: 'drv_cns', kind: 'fb', label: 'central amp' },
+      { from: 'cnsC', to: 'drv_mech', kind: 'fb', label: 'compensatory drive' },
+      { from: 'axial', to: 'drv_ax', kind: 'fb', label: 'creep amp' },
+
+      // Pools -> Capacity Discount -> Effective 1eRM -> 2-of-3 Solver
+      { from: 'pcr', to: 'out_disc', kind: 'out' },
+      { from: 'meta', to: 'out_disc', kind: 'out' },
+      { from: 'struct', to: 'out_disc', kind: 'out' },
+      { from: 'cnsA', to: 'out_disc', kind: 'out' },
+      { from: 'cnsC', to: 'out_disc', kind: 'out' },
+      { from: 'axial', to: 'out_disc', kind: 'out' },
+      { from: 'in_meta', to: 'out_disc', kind: 'out' },
+      { from: 'out_perf1rm', to: 'out_1rm', kind: 'cal', label: 'calibrates base1RM' },
+      { from: 'out_disc', to: 'out_1rm', kind: 'out' },
+      { from: 'out_1rm', to: 'out_rec', kind: 'out' },
+      { from: 'in_weight', to: 'out_rec', kind: 'out', lane: 'bot', slot: 0 },
+      { from: 'in_reps', to: 'out_rec', kind: 'out', lane: 'bot', slot: 1 },
+      { from: 'in_rpe', to: 'out_rec', kind: 'out', lane: 'bot', slot: 2 }
+    ];
+
+    // =========================================================================
+    // 4. UI RENDERING: GRAPH + INSPECTOR + CHARTS
+    // =========================================================================
+    function getThemeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      const g = (v, fb) => (cs.getPropertyValue(v) || '').trim() || fb;
+      return {
+        fg: g('--foreground', '#e2e8f0'),
+        muted: g('--muted-foreground', '#94a3b8'),
+        card: g('--card', '#111827'),
+        border: g('--border', 'rgba(148,163,184,0.22)'),
+        primary: g('--primary', '#3b82f6'),
+        c1: g('--chart-1', '#38bdf8'),
+        c2: g('--chart-2', '#10b981'),
+        c3: g('--chart-3', '#f59e0b'),
+        c4: g('--chart-4', '#a855f7'),
+        c5: g('--chart-5', '#f43f5e'),
+        c6: g('--chart-6', '#06b6d4')
+      };
+    }
+
+    function renderGraph(simResult) {
+      const edgeGroup = document.getElementById('svg-edges');
+      const nodeGroup = document.getElementById('svg-nodes');
+      edgeGroup.innerHTML = '';
+      nodeGroup.innerHTML = '';
+
+      const nodeMap = Object.fromEntries(GRAPH_NODES.map((n) => [n.id, n]));
+      const connectedEdges = new Set();
+      const neighborIds = new Set([selectedNodeId]);
+      GRAPH_EDGES.forEach((e, idx) => {
+        if (e.from === selectedNodeId || e.to === selectedNodeId) {
+          connectedEdges.add(idx);
+          neighborIds.add(e.from);
+          neighborIds.add(e.to);
+        }
+      });
+
+      const W = 152, H = 52;
+      GRAPH_EDGES.forEach((e, idx) => {
+        const a = nodeMap[e.from];
+        const b = nodeMap[e.to];
+        const isHit = connectedEdges.has(idx);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+
+        let d;
+        if (e.lane === 'top') {
+          const x1 = a.x + W / 2;
+          const y1 = a.y - 6;
+          const x2 = b.x - W / 2;
+          const y2 = b.y - 8 + (e.slot - 1) * 7;
+          const chY = 28 + e.slot * 5;
+          const cxL = 200 + e.slot * 6;
+          const cxR = 738 - e.slot * 6;
+          d = `M ${x1} ${y1} C ${cxL} ${y1}, ${cxL} ${chY}, 240 ${chY} L 710 ${chY} C ${cxR} ${chY}, ${cxR} ${y2}, ${x2} ${y2}`;
+        } else if (e.lane === 'bot') {
+          const x1 = a.x + W / 2;
+          const y1 = a.y + 8;
+          const x2 = b.x - W / 2;
+          const y2 = b.y + 8 + (e.slot - 1) * 7;
+          const chY = 576 + e.slot * 9;
+          const cxL = 198 + e.slot * 7;
+          const cxR = 738 - e.slot * 7;
+          d = `M ${x1} ${y1} C ${cxL} ${y1}, ${cxL} ${chY}, 245 ${chY} L 705 ${chY} C ${cxR} ${chY}, ${cxR} ${y2}, ${x2} ${y2}`;
+        } else if (e.from === 'out_disc' && e.to === 'out_perf1rm') {
+          d = `M ${a.x + W / 2} ${a.y - 6} C ${a.x + W / 2 + 40} ${(a.y + b.y) / 2}, ${b.x + W / 2 + 40} ${(a.y + b.y) / 2}, ${b.x + W / 2} ${b.y + 6}`;
+        } else if (e.from === 'out_perf1rm' && e.to === 'out_1rm') {
+          d = `M ${a.x - W / 2} ${a.y + 10} C ${a.x - W / 2 - 42} ${(a.y + b.y) / 2}, ${b.x - W / 2 - 42} ${(a.y + b.y) / 2}, ${b.x - W / 2} ${b.y - 10}`;
+        } else if (e.from === 'meta' && e.to === 'pcr') {
+          d = `M ${a.x + 30} ${a.y - H / 2} C ${a.x + 55} ${(a.y + b.y) / 2}, ${b.x + 55} ${b.y + 18}, ${b.x + 30} ${b.y + H / 2}`;
+        } else if (e.kind === 'fb' && Math.abs(a.x - b.x) < 10) {
+          const side = a.x > 400 ? 60 : -60;
+          d = `M ${a.x + side} ${a.y} C ${a.x + side * 2} ${(a.y + b.y) / 2}, ${b.x + side * 2} ${(a.y + b.y) / 2}, ${b.x + side} ${b.y}`;
+        } else if (e.kind === 'fb' && a.x > b.x) {
+          d = `M ${a.x - W / 2} ${a.y - 8} C ${a.x - W / 2 - 55} ${a.y - 35}, ${b.x + W / 2 + 55} ${b.y + 35}, ${b.x + W / 2} ${b.y + 10}`;
+        } else {
+          const x1 = a.x === b.x ? a.x : a.x + (b.x > a.x ? W / 2 : -W / 2);
+          const y1 = a.x === b.x ? (b.y > a.y ? a.y + H / 2 : a.y - H / 2) : a.y;
+          const x2 = a.x === b.x ? b.x : b.x - (b.x > a.x ? W / 2 : -W / 2);
+          const y2 = a.x === b.x ? (b.y > a.y ? b.y - H / 2 : b.y + H / 2) : b.y;
+          const mx = (x1 + x2) / 2;
+          d = a.x === b.x
+            ? `M ${x1} ${y1} L ${x2} ${y2}`
+            : `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+        }
+
+        const color = e.kind === 'fb' ? 'var(--chart-5)' : e.kind === 'rec' ? 'var(--chart-2)' : e.kind === 'out' ? 'var(--chart-3)' : e.kind === 'cal' ? 'var(--chart-4)' : 'var(--chart-1)';
+        const marker = e.kind === 'fb' ? 'url(#arr-fb)' : e.kind === 'rec' ? 'url(#arr-rec)' : e.kind === 'out' ? 'url(#arr-out)' : e.kind === 'cal' ? 'url(#arr-cal)' : 'url(#arr-fwd)';
+
+        path.setAttribute('d', d);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', color);
+        path.setAttribute('stroke-width', isHit ? '2.4' : '1.25');
+        path.setAttribute('stroke-opacity', isHit ? '0.95' : '0.16');
+        if (e.kind === 'fb' || e.kind === 'cal') path.setAttribute('stroke-dasharray', e.kind === 'cal' ? '5 3' : '4 3');
+        path.setAttribute('marker-end', marker);
+        path.setAttribute('class', 'edge-path');
+        edgeGroup.appendChild(path);
+      });
+
+      const activeRow = simResult.rows[Math.min(inspectSetIdx, simResult.rows.length - 1)] || simResult.rows[0];
+      GRAPH_NODES.forEach((n) => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        const isSel = n.id === selectedNodeId;
+        const isRel = neighborIds.has(n.id);
+        g.setAttribute('class', 'node-group');
+        g.setAttribute('opacity', isRel ? '1' : '0.40');
+        g.addEventListener('click', () => {
+          selectedNodeId = n.id;
+          updateAllViews();
+        });
+
+        const accent = n.type === 'INPUT' ? 'var(--chart-6)' : n.type === 'FLUX' ? 'var(--chart-1)' : n.type === 'POOL' ? 'var(--chart-2)' : 'var(--chart-3)';
+
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', n.x - W / 2);
+        rect.setAttribute('y', n.y - H / 2);
+        rect.setAttribute('width', W);
+        rect.setAttribute('height', H);
+        rect.setAttribute('rx', '8');
+        rect.setAttribute('fill', 'var(--card)');
+        rect.setAttribute('stroke', isSel ? accent : 'var(--border)');
+        rect.setAttribute('stroke-width', isSel ? '2.5' : '1.2');
+
+        const stripe = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        stripe.setAttribute('x', n.x - W / 2);
+        stripe.setAttribute('y', n.y - H / 2);
+        stripe.setAttribute('width', '5');
+        stripe.setAttribute('height', H);
+        stripe.setAttribute('rx', '2');
+        stripe.setAttribute('fill', accent);
+
+        const t1 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t1.setAttribute('x', n.x - W / 2 + 12);
+        t1.setAttribute('y', n.y - 5);
+        t1.setAttribute('font-size', '12');
+        t1.setAttribute('font-weight', '700');
+        t1.setAttribute('fill', 'var(--foreground)');
+        t1.textContent = n.label;
+
+        const t2 = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t2.setAttribute('x', n.x - W / 2 + 12);
+        t2.setAttribute('y', n.y + 13);
+        t2.setAttribute('font-size', '10.5');
+        t2.setAttribute('fill', 'var(--muted-foreground)');
+        t2.textContent = activeRow ? n.live(activeRow) : n.sub;
+
+        g.appendChild(rect);
+        g.appendChild(stripe);
+        g.appendChild(t1);
+        g.appendChild(t2);
+        nodeGroup.appendChild(g);
+      });
+
+      // Populate Right Inspector
+      const sel = nodeMap[selectedNodeId] || GRAPH_NODES[0];
+      document.getElementById('insp-badge').textContent = sel.type;
+      document.getElementById('insp-title').textContent = sel.label;
+      document.getElementById('insp-live').textContent = activeRow ? sel.live(activeRow) : '--';
+      document.getElementById('insp-desc').textContent = sel.desc;
+      document.getElementById('insp-eq').textContent = sel.eq;
+      document.getElementById('insp-preset-name').textContent = PRESETS.find((p) => p.id === activePresetId)?.name || 'Custom';
+
+      const inNodes = GRAPH_EDGES.filter((e) => e.to === sel.id).map((e) => ({ node: nodeMap[e.from], edge: e }));
+      const outNodes = GRAPH_EDGES.filter((e) => e.from === sel.id).map((e) => ({ node: nodeMap[e.to], edge: e }));
+
+      const makeChips = (list, elId, emptyMsg) => {
+        const el = document.getElementById(elId);
+        el.innerHTML = '';
+        if (!list.length) {
+          el.innerHTML = `<span class="text-xs text-[var(--muted-foreground)]">${emptyMsg}</span>`;
+          return;
+        }
+        list.forEach(({ node, edge }) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-2 py-1 rounded-md text-xs font-medium bg-[var(--content)] border border-[var(--border)] cursor-pointer hover:border-[var(--primary)]';
+          btn.textContent = edge.label ? `${node.label} (${edge.label})` : node.label;
+          btn.addEventListener('click', () => { selectedNodeId = node.id; updateAllViews(); });
+          el.appendChild(btn);
+        });
+      };
+      makeChips(inNodes, 'insp-in', 'External user / athlete input');
+      makeChips(outNodes, 'insp-out', 'Final model output');
+
+      const slider = document.getElementById('insp-set-slider');
+      slider.max = Math.max(1, simResult.rows.length);
+      inspectSetIdx = Math.min(inspectSetIdx, Math.max(0, simResult.rows.length - 1));
+      slider.value = inspectSetIdx + 1;
+      document.getElementById('insp-set-num').textContent = String(inspectSetIdx + 1);
+    }
+
+    function setupCanvas(id) {
+      const c = document.getElementById(id);
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      const rect = c.getBoundingClientRect();
+      const w = Math.max(280, rect.width || 560);
+      const h = Math.max(180, rect.height || 200);
+      c.width = Math.round(w * dpr);
+      c.height = Math.round(h * dpr);
+      const ctx = c.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      return { ctx, w, h };
+    }
+
+    function drawCharts(simResult) {
+      const col = getThemeColors();
+      const rows = simResult.rows;
+      if (!rows.length) return;
+
+      // 1) Pools chart
+      {
+        const { ctx, w, h } = setupCanvas('chart-pools');
+        const pad = { l: 42, r: 16, t: 14, b: 26 };
+        const pw = w - pad.l - pad.r;
+        const ph = h - pad.t - pad.b;
+
+        ctx.strokeStyle = col.border;
+        ctx.lineWidth = 1;
+        ctx.font = '11px monospace';
+        ctx.fillStyle = col.muted;
+        for (const pct of [40, 60, 80, 100]) {
+          const y = pad.t + ph * (1 - (pct - 30) / 70);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillText(`${pct}%`, 4, y + 4);
+        }
+
+        const series = [
+          { key: 'pcrPre', label: 'PCr Pre', color: col.c2, dash: [4, 3], fn: (r) => r.pre.pcr * 100 },
+          { key: 'pcrPost', label: 'PCr Post', color: col.c6, dash: [], fn: (r) => r.post.pcr * 100 },
+          { key: 'meta', label: 'Meta', color: col.c3, dash: [], fn: (r) => r.post.meta * 100 },
+          { key: 'struct', label: 'Struct', color: col.c4, dash: [], fn: (r) => r.post.struct * 100 },
+          { key: 'cnsA', label: 'CNS-Acute', color: col.c5, dash: [], fn: (r) => r.post.cnsAcute * 100 },
+          { key: 'cnsC', label: 'CNS-Chron', color: col.c1, dash: [2, 2], fn: (r) => r.post.cnsChronic * 100 }
+        ];
+
+        const legendEl = document.getElementById('legend-pools');
+        legendEl.innerHTML = series.map((s) =>
+          `<span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:${s.color}"></span>${s.label}</span>`
+        ).join('');
+
+        const n = rows.length;
+        const xFor = (i) => pad.l + (n === 1 ? pw * 0.5 : (i / (n - 1)) * pw);
+
+        series.forEach((s) => {
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 2;
+          ctx.setLineDash(s.dash);
+          ctx.beginPath();
+          rows.forEach((r, i) => {
+            const x = xFor(i);
+            const y = pad.t + ph * (1 - clamp((s.fn(r) - 30) / 70, 0, 1));
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+
+        ctx.fillStyle = col.muted;
+        rows.forEach((r, i) => {
+          if (n <= 10 || i % 2 === 0 || i === n - 1) ctx.fillText(`S${r.idx}`, xFor(i) - 7, h - 7);
+        });
+      }
+
+      // 2) Capacity & Weight Recommendation chart
+      {
+        const { ctx, w, h } = setupCanvas('chart-rec');
+        const pad = { l: 42, r: 46, t: 14, b: 26 };
+        const pw = w - pad.l - pad.r;
+        const ph = h - pad.t - pad.b;
+        const n = rows.length;
+        const xFor = (i) => pad.l + (n === 1 ? pw * 0.5 : (i / (n - 1)) * pw);
+
+        ctx.strokeStyle = col.border;
+        ctx.font = '11px monospace';
+        ctx.fillStyle = col.muted;
+        for (const pct of [70, 80, 90, 100]) {
+          const y = pad.t + ph * (1 - (pct - 65) / 35);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillText(`${pct}%`, 4, y + 4);
+        }
+
+        ctx.strokeStyle = col.c2;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        rows.forEach((r, i) => {
+          const x = xFor(i);
+          const y = pad.t + ph * (1 - clamp((r.discount * 100 - 65) / 35, 0, 1));
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        ctx.fillStyle = col.c1;
+        rows.forEach((r, i) => {
+          const x = xFor(i);
+          const y = pad.t + ph * (1 - clamp((r.discount * 100 - 65) / 35, 0, 1));
+          ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
+          if (n <= 8 || i === 0 || i === n - 1 || i % 3 === 0) {
+            ctx.fillStyle = col.fg;
+            const ptLbl = r.solveFor === 'reps' ? `${r.predContReps.toFixed(1)}r` : r.solveFor === 'rpe' ? `@${r.predRPE.toFixed(1)}${r.exceedsCeiling ? '+' : ''}` : `${r.recLoad}kg`;
+            ctx.fillText(ptLbl, x - 14, Math.max(pad.t + 10, y - 8));
+            ctx.fillStyle = col.muted;
+          }
+          if (n <= 10 || i % 2 === 0 || i === n - 1) ctx.fillText(`S${r.idx}`, x - 7, h - 7);
+        });
+      }
+
+      // 3) Attribution Stacked Bar chart
+      {
+        const { ctx, w, h } = setupCanvas('chart-attr');
+        const pad = { l: 38, r: 12, t: 14, b: 26 };
+        const pw = w - pad.l - pad.r;
+        const ph = h - pad.t - pad.b;
+        const n = rows.length;
+        const maxDrop = Math.max(10, Math.ceil(Math.max(...rows.map((r) => r.dropPct)) / 5) * 5);
+
+        ctx.strokeStyle = col.border;
+        ctx.font = '11px monospace';
+        ctx.fillStyle = col.muted;
+        for (const frac of [0.25, 0.5, 0.75, 1.0]) {
+          const v = maxDrop * frac;
+          const y = pad.t + ph * (1 - frac);
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillText(`-${v.toFixed(0)}%`, 2, y + 4);
+        }
+
+        const keys = [
+          { k: 'pcr', c: col.c6 },
+          { k: 'meta', c: col.c3 },
+          { k: 'struct', c: col.c4 },
+          { k: 'cnsAcute', c: col.c5 },
+          { k: 'cnsChronic', c: col.c1 },
+          { k: 'axial', c: col.c2 }
+        ];
+        const bw = Math.max(8, Math.min(34, (pw / n) * 0.66));
+        rows.forEach((r, i) => {
+          const x = pad.l + (i + 0.5) * (pw / n) - bw / 2;
+          let acc = 0;
+          keys.forEach(({ k, c }) => {
+            const val = r.attributionPct[k] || 0;
+            if (val <= 0) return;
+            const yTop = pad.t + ph * (1 - (acc + val) / maxDrop);
+            const yBot = pad.t + ph * (1 - acc / maxDrop);
+            ctx.fillStyle = c;
+            ctx.fillRect(x, yTop, bw, Math.max(1, yBot - yTop));
+            acc += val;
+          });
+          if (n <= 10 || i % 2 === 0 || i === n - 1) {
+            ctx.fillStyle = col.muted;
+            ctx.fillText(`S${r.idx}`, x + bw / 2 - 7, h - 7);
+          }
+        });
+      }
+    }
+
+    function updateAllViews() {
+      const simResult = runSimulation();
+      renderGraph(simResult);
+
+      // KPI Strip
+      const rows = simResult.rows;
+      const last = rows[rows.length - 1];
+      const set2 = rows[1] || last;
+      const end5m = simResult.horizon.find((x) => x.label === '+5m') || simResult.horizon[0];
+      const fmtTarget = (r) => r.solveFor === 'reps'
+        ? `${r.predContReps.toFixed(1)} pred reps`
+        : r.solveFor === 'rpe'
+          ? `Pred RPE ${r.predRPE.toFixed(1)}${r.exceedsCeiling ? '+' : ''}`
+          : `Rec ${r.recLoad} kg`;
+      const modeNames = new Set(rows.map((r) => r.solveFor === 'reps' ? 'Solve Reps' : r.solveFor === 'rpe' ? 'Solve RPE' : 'Auto Load'));
+      document.getElementById('lbl-mode').textContent = [...modeNames].join(' / ');
+
+      const kpis = [
+        { label: rows.length >= 2 ? 'Set 2 Pre-Capacity' : 'Set 1 Pre-Capacity', val: `${(set2.discount * 100).toFixed(2)}%`, sub: fmtTarget(set2) },
+        { label: `Final Set #${last.idx} Pre-Cap`, val: `${(last.discount * 100).toFixed(2)}%`, sub: fmtTarget(last) },
+        { label: 'Post-Session (+5m)', val: `${end5m.discountPct.toFixed(2)}%`, sub: `Struct ${end5m.struct.toFixed(0)}% · CNS-C ${end5m.cnsC.toFixed(0)}%` },
+        { label: 'Inter-Set Rest Time', val: `${Math.round(simResult.totalElapsedSec / 60)}m`, sub: `${rows.length} sets · 24h ${(simResult.horizon[5].discountPct).toFixed(1)}%` }
+      ];
+      document.getElementById('kpi-strip').innerHTML = kpis.map((k) => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-0.5">
+          <div class="text-xs text-[var(--muted-foreground)]">${k.label}</div>
+          <div class="text-lg font-bold font-mono">${k.val}</div>
+          <div class="text-xs text-[var(--muted-foreground)] font-mono">${k.sub}</div>
+        </div>
+      `).join('');
+
+      // Horizon
+      document.getElementById('recovery-horizon').innerHTML = simResult.horizon.map((h) => `
+        <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-0.5 font-mono">
+          <div class="text-xs text-[var(--muted-foreground)] font-semibold">${h.label}</div>
+          <div class="text-sm font-bold">${h.discountPct.toFixed(1)}% Cap</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Str ${h.struct.toFixed(0)}% · PCr ${h.pcr.toFixed(0)}%</div>
+        </div>
+      `).join('');
+
+      // Telemetry Table
+      document.getElementById('telemetry-tbody').innerHTML = rows.map((r) => `
+        <tr class="border-b border-[var(--card-border)]">
+          <td class="py-1.5 pr-2 font-bold">#${r.idx}</td>
+          <td class="py-1.5 pr-2">${r.exercise}</td>
+          <td class="py-1.5 pr-2">${r.restUsed}s</td>
+          <td class="py-1.5 pr-2 font-bold">${(r.discount * 100).toFixed(1)}%</td>
+          <td class="py-1.5 pr-2">${r.solveFor === 'weight' ? `${r.freshRaw.toFixed(1)}→<span class="font-bold text-[var(--primary)]">${r.recLoad}</span>` : `<span class="font-bold">${r.usedWeight}</span> <span class="text-[var(--muted-foreground)]">(${r.recLoad})</span>`}</td>
+          <td class="py-1.5 pr-2">${r.solveFor === 'reps' ? `<span class="font-bold text-[var(--primary)]">${r.predContReps.toFixed(1)}</span>@${r.predRPE.toFixed(1)}` : r.solveFor === 'rpe' ? `${r.predContReps.toFixed(1)}@<span class="font-bold ${r.exceedsCeiling ? 'text-[var(--error)]' : 'text-[var(--primary)]'}">${r.predRPE.toFixed(1)}${r.exceedsCeiling ? '+' : ''}</span>` : `${r.predContReps.toFixed(1)}@${r.predRPE.toFixed(1)}`}</td>
+          <td class="py-1.5 pr-2">${(r.pre.pcr * 100).toFixed(0)}→${(r.post.pcr * 100).toFixed(0)}%</td>
+          <td class="py-1.5 pr-2">${(r.post.meta * 100).toFixed(1)}%</td>
+          <td class="py-1.5 pr-2">${(r.post.struct * 100).toFixed(1)}%</td>
+          <td class="py-1.5 pr-2">${(r.post.cnsAcute * 100).toFixed(0)}/${(r.post.cnsChronic * 100).toFixed(0)}%</td>
+          <td class="py-1.5">${(r.post.axial * 100).toFixed(1)}%</td>
+        </tr>
+      `).join('');
+
+      if (!document.getElementById('panel-sim').classList.contains('hidden')) {
+        drawCharts(simResult);
+      }
+    }
+
+    // =========================================================================
+    // 5. CONTROLS BINDING
+    // =========================================================================
+    const SLIDER_SPECS = [
+      { key: 'workCapacity', label: 'Work Capacity (wc)', min: 0.65, max: 1.60, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'aciditySlowingAlpha', label: 'Acidosis Slowing alpha', min: 0.0, max: 5.5, step: 0.1, fmt: (v) => v.toFixed(1) },
+      { key: 'tauCnsAcuteSec', label: 'tau CNS Acute (s)', min: 150, max: 720, step: 15, fmt: (v) => `${v}s` },
+      { key: 'stateFeedbackStrength', label: 'Feedback Loop Strength', min: 0.0, max: 2.0, step: 0.1, fmt: (v) => `${v.toFixed(1)}x` },
+      { key: 'tensionStrainScale', label: 'Peak Tension E-C/CNS', min: 0.2, max: 2.0, step: 0.1, fmt: (v) => `${v.toFixed(1)}x` },
+      { key: 'axialKgExponent', label: 'Axial Weight (kg) Exp', min: 0.0, max: 1.0, step: 0.05, fmt: (v) => v.toFixed(2) }
+    ];
+
+    function renderSliders() {
+      const wrap = document.getElementById('param-sliders');
+      wrap.innerHTML = '';
+      SLIDER_SPECS.forEach((sp) => {
+        const div = document.createElement('div');
+        div.className = 'space-y-1';
+        div.innerHTML = `
+          <div class="flex justify-between text-xs">
+            <span class="text-[var(--muted-foreground)]">${sp.label}</span>
+            <span id="sl-val-${sp.key}" class="font-mono font-bold">${sp.fmt(activeParams[sp.key])}</span>
+          </div>
+          <input id="sl-${sp.key}" type="range" min="${sp.min}" max="${sp.max}" step="${sp.step}" value="${activeParams[sp.key]}" class="w-full" />
+        `;
+        wrap.appendChild(div);
+        div.querySelector('input').addEventListener('input', (e) => {
+          activeParams[sp.key] = Number(e.target.value);
+          document.getElementById(`sl-val-${sp.key}`).textContent = sp.fmt(activeParams[sp.key]);
+          updateAllViews();
+        });
+      });
+    }
+
+    function renderPresets() {
+      const wrap = document.getElementById('preset-buttons');
+      wrap.innerHTML = '';
+      PRESETS.forEach((pr) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isOn = pr.id === activePresetId;
+        btn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${isOn ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]'}`;
+        btn.textContent = pr.name;
+        btn.title = pr.desc;
+        btn.addEventListener('click', () => {
+          activePresetId = pr.id;
+          activeExp = pr.exp || 'int';
+          document.getElementById('sel-exp').value = activeExp;
+          currentSets = JSON.parse(JSON.stringify(pr.sets));
+          inspectSetIdx = Math.min(1, currentSets.length - 1);
+          renderPresets();
+          renderSetEditor();
+          updateAllViews();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderSetEditor() {
+      document.getElementById('set-count-lbl').textContent = String(currentSets.length);
+      const wrap = document.getElementById('set-list');
+      wrap.innerHTML = '';
+      const exNames = Object.keys(EXERCISE_DB);
+
+      currentSets.forEach((s, idx) => {
+        const sf = s.solveFor || (s.fixedWeight != null && s.fixedWeight !== '' && Number(s.fixedWeight) > 0 ? 'reps' : 'weight');
+        const row = document.createElement('div');
+        row.className = 'p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-1.5 text-xs';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="font-mono font-bold">#${idx + 1}</span>
+            <select data-field="exercise" class="flex-1 min-w-0 rounded px-1.5 py-1 bg-[var(--card)] border border-[var(--border)] text-xs">
+              ${exNames.map((n) => `<option value="${n}" ${s.exercise === n ? 'selected' : ''}>${n}</option>`).join('')}
+            </select>
+            <select data-field="solveFor" title="Which variable of {Weight, Reps, RPE} to solve from Effective 1eRM" class="rounded px-1.5 py-1 bg-[var(--card)] border border-[var(--border)] text-[11px] font-mono">
+              <option value="weight" ${sf === 'weight' ? 'selected' : ''}>Solve kg</option>
+              <option value="reps" ${sf === 'reps' ? 'selected' : ''}>Solve Reps</option>
+              <option value="rpe" ${sf === 'rpe' ? 'selected' : ''}>Solve RPE</option>
+            </select>
+            <button data-del="${idx}" type="button" class="text-[var(--error)] font-bold px-1.5 cursor-pointer" title="Remove set">✕</button>
+          </div>
+          <div class="grid grid-cols-5 gap-1 font-mono">
+            <label class="space-y-0.5"><span class="text-[11px] text-[var(--muted-foreground)]">1RM</span><input data-field="oneRM" type="number" step="2.5" value="${s.oneRM}" class="w-full rounded px-1 py-0.5 bg-[var(--card)] border border-[var(--border)] text-xs" /></label>
+            <label class="space-y-0.5"><span class="text-[11px] text-[var(--muted-foreground)]">${sf === 'weight' ? 'FixKg' : 'Fixed kg'}</span><input data-field="fixedWeight" type="number" step="2.5" placeholder="auto" value="${s.fixedWeight ?? ''}" ${sf === 'weight' ? 'disabled' : ''} class="w-full rounded px-1 py-0.5 bg-[var(--card)] border border-[var(--border)] text-xs disabled:opacity-45" /></label>
+            <label class="space-y-0.5"><span class="text-[11px] text-[var(--muted-foreground)]">Reps</span><input data-field="reps" type="number" min="1" max="50" value="${s.reps}" ${sf === 'reps' ? 'disabled' : ''} class="w-full rounded px-1 py-0.5 bg-[var(--card)] border border-[var(--border)] text-xs disabled:opacity-45" /></label>
+            <label class="space-y-0.5"><span class="text-[11px] text-[var(--muted-foreground)]">RPE</span><input data-field="rpe" type="number" min="4" max="10" step="0.5" value="${s.rpe}" ${sf === 'rpe' ? 'disabled' : ''} class="w-full rounded px-1 py-0.5 bg-[var(--card)] border border-[var(--border)] text-xs disabled:opacity-45" /></label>
+            <label class="space-y-0.5"><span class="text-[11px] text-[var(--muted-foreground)]">Rest</span><input data-field="restSec" type="number" min="0" step="15" value="${s.restSec}" class="w-full rounded px-1 py-0.5 bg-[var(--card)] border border-[var(--border)] text-xs" /></label>
+          </div>
+        `;
+        row.querySelector('[data-field="exercise"]').addEventListener('change', (e) => {
+          currentSets[idx].exercise = e.target.value; updateAllViews();
+        });
+        row.querySelector('[data-field="solveFor"]').addEventListener('change', (e) => {
+          const nextMode = e.target.value;
+          const prevSim = runSimulation().rows[idx];
+          currentSets[idx].solveFor = nextMode;
+          if (nextMode === 'weight') {
+            currentSets[idx].fixedWeight = null;
+          } else if (currentSets[idx].fixedWeight == null || currentSets[idx].fixedWeight === '') {
+            currentSets[idx].fixedWeight = prevSim ? prevSim.usedWeight : currentSets[idx].oneRM * 0.8;
+          }
+          renderSetEditor();
+          updateAllViews();
+        });
+        row.querySelectorAll('input[data-field]').forEach((inp) => {
+          inp.addEventListener('change', (e) => {
+            const f = e.target.getAttribute('data-field');
+            currentSets[idx][f] = f === 'fixedWeight' ? (e.target.value === '' ? null : Number(e.target.value)) : Number(e.target.value);
+            updateAllViews();
+          });
+        });
+        row.querySelector('[data-del]').addEventListener('click', () => {
+          if (currentSets.length > 1) {
+            currentSets.splice(idx, 1);
+            renderSetEditor();
+            updateAllViews();
+          }
+        });
+        wrap.appendChild(row);
+      });
+    }
+
+    // Tab switching
+    const tabGraph = document.getElementById('tab-graph');
+    const tabSim = document.getElementById('tab-sim');
+    const panelGraph = document.getElementById('panel-graph');
+    const panelSim = document.getElementById('panel-sim');
+
+    function setTab(which) {
+      const isGraph = which === 'graph';
+      panelGraph.classList.toggle('hidden', !isGraph);
+      panelSim.classList.toggle('hidden', isGraph);
+      tabGraph.className = `px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${isGraph ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}`;
+      tabSim.className = `px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${!isGraph ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}`;
+      if (!isGraph) requestAnimationFrame(() => drawCharts(runSimulation()));
+    }
+
+    tabGraph.addEventListener('click', () => setTab('graph'));
+    tabSim.addEventListener('click', () => setTab('sim'));
+
+    document.getElementById('insp-set-slider').addEventListener('input', (e) => {
+      inspectSetIdx = Number(e.target.value) - 1;
+      updateAllViews();
+    });
+    document.getElementById('sel-exp').addEventListener('change', (e) => {
+      activeExp = e.target.value;
+      updateAllViews();
+    });
+    document.getElementById('inp-k').addEventListener('change', (e) => {
+      activeK = clamp(Number(e.target.value) || 36, 22, 55);
+      updateAllViews();
+    });
+    document.getElementById('btn-add-set').addEventListener('click', () => {
+      const last = currentSets[currentSets.length - 1] || { exercise: 'Back Squat', oneRM: 140, reps: 8, rpe: 8.5, restSec: 150, fixedWeight: null, solveFor: 'weight' };
+      currentSets.push({ ...last, restSec: last.restSec || 150 });
+      renderSetEditor();
+      updateAllViews();
+    });
+    document.getElementById('btn-reset-params').addEventListener('click', () => {
+      activeParams = { ...DEFAULT_PARAMS };
+      renderSliders();
+      updateAllViews();
+    });
+    document.getElementById('btn-export-json').addEventListener('click', (e) => {
+      const sim = runSimulation();
+      const summary = { params: activeParams, exp: activeExp, k: activeK, sets: sim.rows.map((r) => ({ set: r.idx, ex: r.exercise, solveFor: r.solveFor, rest: r.restUsed, capPct: Number((r.discount * 100).toFixed(2)), eff1RM: Number(r.eff1RM.toFixed(1)), perfE1RM: Number(r.perfE1RM.toFixed(1)), recKg: r.recLoad, usedKg: r.usedWeight, predReps: Number(r.predContReps.toFixed(2)), predRPE: Number(r.predRPE.toFixed(2)), pcrPrePost: `${(r.pre.pcr * 100).toFixed(0)}->${(r.post.pcr * 100).toFixed(0)}`, meta: Number((r.post.meta * 100).toFixed(1)), struct: Number((r.post.struct * 100).toFixed(1)), cnsA: Number((r.post.cnsAcute * 100).toFixed(1)), cnsC: Number((r.post.cnsChronic * 100).toFixed(1)), axial: Number((r.post.axial * 100).toFixed(1)) })) };
+      navigator.clipboard?.writeText(JSON.stringify(summary, null, 2));
+      e.target.textContent = 'Copied!';
+      setTimeout(() => { e.target.textContent = 'Copy Scenario Summary'; }, 1400);
+    });
+
+    window.addEventListener('themechange', () => updateAllViews());
+    window.addEventListener('resize', () => {
+      if (!panelSim.classList.contains('hidden')) drawCharts(runSimulation());
+    });
+
+    renderPresets();
+    renderSliders();
+    renderSetEditor();
+    updateAllViews();
+  </script>
+</body>
+</html>

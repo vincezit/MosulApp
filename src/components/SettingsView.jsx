@@ -1,3 +1,4 @@
+import { IS_DEMO_MODE } from '../utils/demoSandbox.js';
 import React, { useState } from 'react';
 import { Icons } from './Icons';
 import { OutlierScanner } from './OutlierScanner';
@@ -504,6 +505,17 @@ This application will remain free and open forever.`}
                     <div className="flex flex-col items-center gap-2">
                         <button
                             onClick={async () => {
+                                if (IS_DEMO_MODE) {
+                                    setModalConfig({
+                                        title: "DEMO MODE",
+                                        description: "Update checks are disabled in the interactive walkthrough preview.",
+                                        type: "info",
+                                        confirmText: "OK",
+                                        cancelText: null,
+                                        onConfirm: () => setModalConfig(null)
+                                    });
+                                    return;
+                                }
                                 try {
                                     if ('serviceWorker' in navigator) {
                                         const registration = await navigator.serviceWorker.getRegistration();

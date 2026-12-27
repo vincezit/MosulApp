@@ -7,7 +7,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-a855f7?style=for-the-badge)](./LICENSE)
 
 > ### 🚀 Interactive Showcase & Live App
-> - **[Interactive Architecture & UI Walkthrough (`walkthrough.html`)](https://vincezit.github.io/MosulApp/walkthrough.html)** — Explore a synchronized split-screen clone of the mobile UI alongside live mathematical formula readouts, 7-pool recovery curves, 3D morph controls, GPS privacy-zone trimming, PostgreSQL RLS tamper simulations, and live WebCrypto `AES-256-GCM` encryption.
+> - **[Interactive app walkthrough](https://vincezit.github.io/MosulApp/walkthrough.html)** — Try sample workouts in the app, explore rest-based recommendations and the 3D gym, and learn how XP, social features and route tracking work. Demo changes are temporary.
+> - **[Interactive Fatigue Causal Graph & Sandbox](https://vincezit.github.io/MosulApp/fatigue_sandbox.html)** — Explore the interactive pure-physiology 7-pool causal graph, acidosis-modulated recovery ODEs, and live metric sandbox.
 > - **[Live Web App / PWA (`index.html`)](https://vincezit.github.io/MosulApp/)** — Run the full offline-capable React 19 + Vite application directly in the browser (powered by Dexie/IndexedDB).
 > - **[Full Engineering Specification (`docs/ARCHITECTURE_AND_MECHANISMS.md`)](./docs/ARCHITECTURE_AND_MECHANISMS.md)** — Complete mathematical derivations, worked numerical traces, ODE proofs, wire formats, and database schemas.
 
@@ -77,6 +78,11 @@ StrengthOpti executes **100% of its physiological, numerical, 3D WebGL, and geos
    </details>
 
 2. **[7-Pool Biological Fatigue Engine & Acidosis-Modulated Recovery Kinetics](./docs/ARCHITECTURE_AND_MECHANISMS.md#3-7-pool-biological-fatigue-engine-and-acidosis-modulated-recovery-kinetics)**
+
+   ![Pure-Physiology Fatigue Causal Graph](./docs/fatigue_causal_graph.svg)
+
+   **[Interactive Fatigue Causal Graph & Sandbox](https://vincezit.github.io/MosulApp/fatigue_sandbox.html)**
+
    <details>
    <summary>Walkthrough preview: 7-compartment reserves, FAST vs. SLOW physiology, exact acidosis semigroup & downstream impact</summary>
 

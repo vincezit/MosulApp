@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="causal-svg" viewBox="0 0 980 620" role="img" aria-label="Causal influence graph of physiological fatigue model" font-family="Arial, sans-serif"><rect width="100%" height="100%" rx="12" fill="#0f172a"/>
+              <defs>
+                <marker id="arr-fwd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#38bdf8"/>
+                </marker>
+                <marker id="arr-fb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f43f5e"/>
+                </marker>
+                <marker id="arr-rec" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#10b981"/>
+                </marker>
+                <marker id="arr-out" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f59e0b"/>
+                </marker>
+                <marker id="arr-cal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#a855f7"/>
+                </marker>
+              </defs>
+              <!-- Layer Column Headers -->
+              <g font-size="11" font-weight="700" fill="#94a3b8" text-anchor="middle">
+                <text x="95" y="18">1. SET DATA &amp; ATHLETE</text>
+                <text x="335" y="18">2. BIOPHYSICAL DRIVES</text>
+                <text x="585" y="18">3. CONTINUOUS POOLS</text>
+                <text x="855" y="18">4. e1RM &amp; 2-OF-3 SOLVER</text>
+              </g>
+              <g id="svg-edges"><path d="M 171 65 C 215 65, 215 80, 259 80" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 65 C 215 65, 215 175, 259 175" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 65 C 215 65, 215 270, 259 270" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 65 C 215 65, 215 365, 259 365" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 65 C 215 65, 215 460, 259 460" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 145 C 215 145, 215 80, 259 80" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 145 C 215 145, 215 175, 259 175" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 145 C 215 145, 215 270, 259 270" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 145 C 215 145, 215 365, 259 365" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 145 C 215 145, 215 460, 259 460" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 225 C 215 225, 215 80, 259 80" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 225 C 215 225, 215 175, 259 175" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 225 C 215 225, 215 270, 259 270" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 225 C 215 225, 215 365, 259 365" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 225 C 215 225, 215 460, 259 460" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 385 C 215 385, 215 80, 259 80" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 385 C 215 385, 215 175, 259 175" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 385 C 215 385, 215 365, 259 365" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 385 C 215 385, 215 460, 259 460" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 465 C 215 465, 215 80, 259 80" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 465 C 215 465, 215 175, 259 175" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 465 C 215 465, 215 270, 259 270" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 465 C 215 465, 215 365, 259 365" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 465 C 215 465, 215 460, 259 460" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 171 59 C 200 59, 200 28, 240 28 L 710 28 C 738 28, 738 60, 779 60" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="5 3" marker-end="url(#arr-cal)" class="edge-path"/>
+<path d="M 171 139 C 206 139, 206 33, 240 33 L 710 33 C 732 33, 732 67, 779 67" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="5 3" marker-end="url(#arr-cal)" class="edge-path"/>
+<path d="M 171 219 C 212 219, 212 38, 240 38 L 710 38 C 726 38, 726 74, 779 74" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="5 3" marker-end="url(#arr-cal)" class="edge-path"/>
+<path d="M 931 189 C 971 135, 971 135, 931 81" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="5 3" marker-end="url(#arr-cal)" class="edge-path"/>
+<path d="M 171 305 C 340 305, 340 75, 509 75" fill="none" stroke="#10b981" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-rec)" class="edge-path"/>
+<path d="M 171 305 C 340 305, 340 165, 509 165" fill="none" stroke="#10b981" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-rec)" class="edge-path"/>
+<path d="M 171 305 C 340 305, 340 255, 509 255" fill="none" stroke="#10b981" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-rec)" class="edge-path"/>
+<path d="M 171 305 C 340 305, 340 345, 509 345" fill="none" stroke="#10b981" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-rec)" class="edge-path"/>
+<path d="M 171 305 C 340 305, 340 435, 509 435" fill="none" stroke="#10b981" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-rec)" class="edge-path"/>
+<path d="M 171 305 C 340 305, 340 525, 509 525" fill="none" stroke="#10b981" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-rec)" class="edge-path"/>
+<path d="M 411 80 C 460 80, 460 75, 509 75" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 411 175 C 460 175, 460 165, 509 165" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 275 175 C 215 270, 215 270, 275 365" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="4 3" marker-end="url(#arr-fb)" class="edge-path"/>
+<path d="M 411 270 C 460 270, 460 255, 509 255" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 411 365 C 460 365, 460 345, 509 345" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 411 365 C 460 365, 460 435, 509 435" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 411 460 C 460 460, 460 525, 509 525" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-fwd)" class="edge-path"/>
+<path d="M 615 139 C 640 120, 640 93, 615 101" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="4 3" marker-end="url(#arr-fb)" class="edge-path"/>
+<path d="M 509 157 C 454 130, 466 115, 411 90" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="4 3" marker-end="url(#arr-fb)" class="edge-path"/>
+<path d="M 509 247 C 454 220, 466 305, 411 280" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="4 3" marker-end="url(#arr-fb)" class="edge-path"/>
+<path d="M 509 427 C 454 400, 466 400, 411 375" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="4 3" marker-end="url(#arr-fb)" class="edge-path"/>
+<path d="M 509 427 C 454 400, 466 305, 411 280" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="4 3" marker-end="url(#arr-fb)" class="edge-path"/>
+<path d="M 509 517 C 454 490, 466 495, 411 470" fill="none" stroke="#f43f5e" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="4 3" marker-end="url(#arr-fb)" class="edge-path"/>
+<path d="M 661 75 C 720 75, 720 195, 779 195" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/>
+<path d="M 661 165 C 720 165, 720 195, 779 195" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/>
+<path d="M 661 255 C 720 255, 720 195, 779 195" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/>
+<path d="M 661 345 C 720 345, 720 195, 779 195" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/>
+<path d="M 661 435 C 720 435, 720 195, 779 195" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/>
+<path d="M 661 525 C 720 525, 720 195, 779 195" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/>
+<path d="M 171 385 C 475 385, 475 195, 779 195" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/>
+<path d="M 779 85 C 737 195, 737 195, 779 305" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-opacity="0.8" stroke-dasharray="5 3" marker-end="url(#arr-cal)" class="edge-path"/>
+<path d="M 855 221 L 855 289" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/>
+<path d="M 855 341 L 855 409" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/>
+<path d="M 171 73 C 198 73, 198 576, 245 576 L 705 576 C 738 576, 738 436, 779 436" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/>
+<path d="M 171 153 C 205 153, 205 585, 245 585 L 705 585 C 731 585, 731 443, 779 443" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/>
+<path d="M 171 233 C 212 233, 212 594, 245 594 L 705 594 C 724 594, 724 450, 779 450" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.8" marker-end="url(#arr-out)" class="edge-path"/></g>
+              <g id="svg-nodes"><g class="node-group" opacity="1"><rect x="19" y="39" width="152" height="52" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/><rect x="19" y="39" width="5" height="52" rx="2" fill="#06b6d4"/><text x="31" y="60" font-size="12" font-weight="700" fill="#e2e8f0">Bar Weight (kg)</text><text x="31" y="78" font-size="10.5" fill="#94a3b8">145kg (97%)</text></g>
+<g class="node-group" opacity="1"><rect x="19" y="119" width="152" height="52" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/><rect x="19" y="119" width="5" height="52" rx="2" fill="#06b6d4"/><text x="31" y="140" font-size="12" font-weight="700" fill="#e2e8f0">Reps (R)</text><text x="31" y="158" font-size="10.5" fill="#94a3b8">2.0 reps</text></g>
+<g class="node-group" opacity="1"><rect x="19" y="199" width="152" height="52" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/><rect x="19" y="199" width="5" height="52" rx="2" fill="#06b6d4"/><text x="31" y="220" font-size="12" font-weight="700" fill="#e2e8f0">Effort (RPE / RIR)</text><text x="31" y="238" font-size="10.5" fill="#94a3b8">RPE 9.5</text></g>
+<g class="node-group" opacity="1"><rect x="19" y="279" width="152" height="52" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/><rect x="19" y="279" width="5" height="52" rx="2" fill="#06b6d4"/><text x="31" y="300" font-size="12" font-weight="700" fill="#e2e8f0">Rest Interval (dt)</text><text x="31" y="318" font-size="10.5" fill="#94a3b8">0s</text></g>
+<g class="node-group" opacity="1"><rect x="19" y="359" width="152" height="52" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/><rect x="19" y="359" width="5" height="52" rx="2" fill="#06b6d4"/><text x="31" y="380" font-size="12" font-weight="700" fill="#e2e8f0">Exercise Profile</text><text x="31" y="398" font-size="10.5" fill="#94a3b8">Back Squat</text></g>
+<g class="node-group" opacity="1"><rect x="19" y="439" width="152" height="52" rx="8" fill="#111827" stroke="#06b6d4" stroke-width="1.2"/><rect x="19" y="439" width="5" height="52" rx="2" fill="#06b6d4"/><text x="31" y="460" font-size="12" font-weight="700" fill="#e2e8f0">Athlete Traits</text><text x="31" y="478" font-size="10.5" fill="#94a3b8">wc=1.00, int</text></g>
+<g class="node-group" opacity="1"><rect x="259" y="54" width="152" height="52" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.2"/><rect x="259" y="54" width="5" height="52" rx="2" fill="#38bdf8"/><text x="271" y="75" font-size="12" font-weight="700" fill="#e2e8f0">Phosphagen Flux</text><text x="271" y="93" font-size="10.5" fill="#94a3b8">-23.1% PCr</text></g>
+<g class="node-group" opacity="1"><rect x="259" y="149" width="152" height="52" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.2"/><rect x="259" y="149" width="5" height="52" rx="2" fill="#38bdf8"/><text x="271" y="170" font-size="12" font-weight="700" fill="#e2e8f0">Glycolytic Flux</text><text x="271" y="188" font-size="10.5" fill="#94a3b8">Meta-&gt;99.1%</text></g>
+<g class="node-group" opacity="1"><rect x="259" y="244" width="152" height="52" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.2"/><rect x="259" y="244" width="5" height="52" rx="2" fill="#38bdf8"/><text x="271" y="265" font-size="12" font-weight="700" fill="#e2e8f0">Work + Peak Tension</text><text x="271" y="283" font-size="10.5" fill="#94a3b8">Str-&gt;95.8%</text></g>
+<g class="node-group" opacity="1"><rect x="259" y="339" width="152" height="52" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.2"/><rect x="259" y="339" width="5" height="52" rx="2" fill="#38bdf8"/><text x="271" y="360" font-size="12" font-weight="700" fill="#e2e8f0">Neural + III/IV Drive</text><text x="271" y="378" font-size="10.5" fill="#94a3b8">CNS-A-&gt;80.9%</text></g>
+<g class="node-group" opacity="1"><rect x="259" y="434" width="152" height="52" rx="8" fill="#111827" stroke="#38bdf8" stroke-width="1.2"/><rect x="259" y="434" width="5" height="52" rx="2" fill="#38bdf8"/><text x="271" y="455" font-size="12" font-weight="700" fill="#e2e8f0">Spinal Compression</text><text x="271" y="473" font-size="10.5" fill="#94a3b8">Ax-&gt;97.1%</text></g>
+<g class="node-group" opacity="1"><rect x="509" y="49" width="152" height="52" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2"/><rect x="509" y="49" width="5" height="52" rx="2" fill="#10b981"/><text x="521" y="70" font-size="12" font-weight="700" fill="#e2e8f0">ATP-PCr Pool</text><text x="521" y="88" font-size="10.5" fill="#94a3b8">Pre 100% -&gt; Post 77%</text></g>
+<g class="node-group" opacity="1"><rect x="509" y="139" width="152" height="52" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2"/><rect x="509" y="139" width="5" height="52" rx="2" fill="#10b981"/><text x="521" y="160" font-size="12" font-weight="700" fill="#e2e8f0">Metabolic Buffer</text><text x="521" y="178" font-size="10.5" fill="#94a3b8">Pre 100.0% -&gt; Post 99.1%</text></g>
+<g class="node-group" opacity="1"><rect x="509" y="229" width="152" height="52" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2"/><rect x="509" y="229" width="5" height="52" rx="2" fill="#10b981"/><text x="521" y="250" font-size="12" font-weight="700" fill="#e2e8f0">Structural / Glycogen</text><text x="521" y="268" font-size="10.5" fill="#94a3b8">Pre 100.0% -&gt; Post 95.8%</text></g>
+<g class="node-group" opacity="1"><rect x="509" y="319" width="152" height="52" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2"/><rect x="509" y="319" width="5" height="52" rx="2" fill="#10b981"/><text x="521" y="340" font-size="12" font-weight="700" fill="#e2e8f0">CNS Acute (LFF)</text><text x="521" y="358" font-size="10.5" fill="#94a3b8">Pre 100.0% -&gt; Post 80.9%</text></g>
+<g class="node-group" opacity="1"><rect x="509" y="409" width="152" height="52" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2"/><rect x="509" y="409" width="5" height="52" rx="2" fill="#10b981"/><text x="521" y="430" font-size="12" font-weight="700" fill="#e2e8f0">CNS Chronic</text><text x="521" y="448" font-size="10.5" fill="#94a3b8">Pre 100.0% -&gt; Post 97.4%</text></g>
+<g class="node-group" opacity="1"><rect x="509" y="499" width="152" height="52" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.2"/><rect x="509" y="499" width="5" height="52" rx="2" fill="#10b981"/><text x="521" y="520" font-size="12" font-weight="700" fill="#e2e8f0">Axial Spine Reserve</text><text x="521" y="538" font-size="10.5" fill="#94a3b8">Pre 100.0% -&gt; Post 97.1%</text></g>
+<g class="node-group" opacity="1"><rect x="779" y="49" width="152" height="52" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.2"/><rect x="779" y="49" width="5" height="52" rx="2" fill="#f59e0b"/><text x="791" y="70" font-size="12" font-weight="700" fill="#e2e8f0">Perf e1RM (W,R,RPE)</text><text x="791" y="88" font-size="10.5" fill="#94a3b8">151.3 kg (base 150)</text></g>
+<g class="node-group" opacity="1"><rect x="779" y="169" width="152" height="52" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.2"/><rect x="779" y="169" width="5" height="52" rx="2" fill="#f59e0b"/><text x="791" y="190" font-size="12" font-weight="700" fill="#e2e8f0">Capacity Discount (%)</text><text x="791" y="208" font-size="10.5" fill="#94a3b8">100.00% (-0.00%)</text></g>
+<g class="node-group" opacity="1"><rect x="779" y="289" width="152" height="52" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.2"/><rect x="779" y="289" width="5" height="52" rx="2" fill="#f59e0b"/><text x="791" y="310" font-size="12" font-weight="700" fill="#e2e8f0">Effective 1eRM (kg)</text><text x="791" y="328" font-size="10.5" fill="#94a3b8">150.0 kg (base 150)</text></g>
+<g class="node-group" opacity="1"><rect x="779" y="409" width="152" height="52" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.2"/><rect x="779" y="409" width="5" height="52" rx="2" fill="#f59e0b"/><text x="791" y="430" font-size="12" font-weight="700" fill="#e2e8f0">2-of-3 Target Solver</text><text x="791" y="448" font-size="10.5" fill="#94a3b8">145 kg (fresh 143.8kg)</text></g></g>
+            </svg>
