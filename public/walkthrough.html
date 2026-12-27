@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MosulApp (StrengthOpti) — Live Interactive Architecture Walkthrough</title>
+  <title>MosulApp — Interactive User &amp; Feature Walkthrough</title>
   <link rel="icon" type="image/png" href="./pwa-192x192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,24 +21,24 @@
       <div class="brand-copy">
         <div class="brand-title-row">
           <span class="brand-name">MosulApp</span>
-          <span class="brand-pill">LIVE ARCHITECTURE WALKTHROUGH</span>
+          <span class="brand-pill">INTERACTIVE FEATURE TOUR</span>
         </div>
-        <p class="brand-subtitle">Real React + Three.js + Biometric Engine • Sandboxed In-Memory Demo (?demo=1)</p>
+        <p class="brand-subtitle">Explore the real app live on the left • Safe demo mode (?demo=1)</p>
       </div>
     </div>
 
-    <div class="tour-stepper" aria-label="Guided Engineering Tour">
+    <div class="tour-stepper" aria-label="Guided Feature Tour">
       <button type="button" id="tour-prev-btn" class="stepper-btn" aria-label="Previous walkthrough step">
         ← Prev
       </button>
       <div class="stepper-status">
         <div class="stepper-meta">
-          <span id="tour-step-badge" class="stepper-count">Step 1 / 6</span>
-          <span id="tour-step-title" class="stepper-label">Home &amp; Coupled RPE</span>
+          <span id="tour-step-badge" class="stepper-count">Step 1 / 7</span>
+          <span id="tour-step-title" class="stepper-label">Home, Sets &amp; RPE</span>
         </div>
         <svg class="tour-progress-svg" viewBox="0 0 180 5" preserveAspectRatio="none" aria-hidden="true">
           <rect class="tour-progress-track" x="0" y="0" width="180" height="5" rx="2.5"></rect>
-          <rect id="tour-progress-fill" class="tour-progress-bar" x="0" y="0" width="30" height="5" rx="2.5"></rect>
+          <rect id="tour-progress-fill" class="tour-progress-bar" x="0" y="0" width="26" height="5" rx="2.5"></rect>
         </svg>
       </div>
       <button type="button" id="tour-next-btn" class="stepper-btn stepper-btn-primary" aria-label="Next walkthrough step">
@@ -106,8 +106,8 @@
       </div>
     </section>
 
-    <!-- RIGHT COLUMN: Engineering Walkthrough & Mathematical Specification -->
-    <section class="guide-column" aria-label="Engineering Architecture Walkthrough">
+    <!-- RIGHT COLUMN: Friendly 7-Step Interactive User & Feature Guide -->
+    <section class="guide-column" aria-label="Interactive Feature Walkthrough">
       <nav id="step-selector" class="step-selector" aria-label="Walkthrough steps"></nav>
 
       <article id="guide-card" class="guide-card" aria-live="polite"></article>
@@ -116,11 +116,21 @@
         <button type="button" id="footer-prev-btn" class="footer-nav-btn">
           ← Previous Step
         </button>
-        <span id="footer-step-hint" class="footer-step-hint">Step 1 of 6</span>
+        <span id="footer-step-hint" class="footer-step-hint">Step 1 of 7</span>
         <button type="button" id="footer-next-btn" class="footer-nav-btn footer-nav-btn-primary">
           Next Step →
         </button>
       </div>
+
+      <p class="docs-footer-note">
+        Want the underlying math, fatigue equations, or database security design?
+        <a
+          href="https://github.com/vincezit/MosulApp/blob/main/docs/ARCHITECTURE_AND_MECHANISMS.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="docs-footer-link"
+        >Read the Architecture &amp; Mechanisms docs →</a>
+      </p>
     </section>
   </main>
 

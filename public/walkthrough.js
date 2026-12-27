@@ -1,5 +1,5 @@
 /**
- * MosulApp (StrengthOpti) — Live Architecture Walkthrough Controller
+ * MosulApp — Interactive 7-Step User & Feature Tour
  * Strict CSP Compliant: Zero inline scripts/styles, zero eval, zero innerHTML.
  * Drives the embedded ./index.html?demo=1 iframe via same-origin postMessage.
  */
@@ -18,443 +18,366 @@
   const STEPS = [
     {
       step: 1,
-      shortName: 'Coupled RPE',
-      stepTitle: 'Home & Coupled RPE Autoregulation',
-      archTag: 'C¹ BIJECTIVE SOLVER + O(1) ROLLING STATE',
+      shortName: 'Home & RPE',
+      stepTitle: 'Home, Logging Sets & RPE',
+      categoryTag: 'DAILY WORKOUTS & AUTOREGULATION',
       view: 'dashboard',
-      thesis:
-        'Every logged set recalibrates fresh-equivalent 1eRM weighted by sports-science RIR confidence, while decoupling Set-1 slope learning (K) from intra-session fatigue sensitivity (η) in O(1) rolling state.',
+      intro:
+        'Your Home screen is built for fast, distraction-free logging at the gym. Every set you complete automatically calibrates your session strength and dials in the smartest weight for your next set.',
       tryLive:
-        'In Bench Press Set 1 on the left, enter 120 kg × 1 rep @ RPE 8 and tap Done — watch Set 2 recalculate down to ~105.0 kg live!',
-      diagram: [
-        '                     Workout Session Data',
-        '                              │',
-        '           ┌──────────────────┴──────────────────┐',
-        '           │                                     │',
-        '           ▼                                     ▼',
-        '   Set 1 (Fatigue = 0)                   Sets 2+ (Fatigue > 0)',
-        '   • Invert I(e, K) -> K_obs             • Fresh load L_fresh from Set 1',
-        '   • Update K_pers ∈ [22, 55]            • Update η ∈ [0.005, 0.050]',
-        '           │                                     │',
-        '           └──────────────────┬──────────────────┘',
-        '                              ▼',
-        '             Persisted in mheStates[liftKey] (O(1))',
-        '         • Downward Δ <= 0.5 -> direct ground to implied1eRM',
-        '         • Monotonic guardrail -> Load_{i+1} <= Load_i^eff'
-      ].join('\n'),
-      mathTitle: 'C¹ Intensity Curve, RPE Confidence & Worked Bench Trace',
-      equations: [
-        'effectiveReps = reps + (10 - RPE) = reps + RIR',
-        '',
-        'I(e, K) = 1 - (e - 1) / K                       for e <= 12  (Brzycki)',
-        '        = I_12 * exp(-(e - 12) / tau)           for e > 12   (tau = max(6, K * I_12))',
-        '',
-        'C_RPE(RPE) = max(0.25, 1.0 - 0.10 * RIR - 0.015 * RIR^2)'
-      ].join('\n'),
-      traceTitle: 'Worked Numerical Trace — Bench Press (Demo Seed: E_prior = 139.8 kg, K = 34)',
-      trace: [
-        'Set 1 Logged : 120.0 kg × 1 rep @ RPE 8.0   (RIR = 2.0, effectiveReps e = 3)',
-        'Intensity    : I(3, 34) = 1 - (3 - 1)/34 = 32/34 ≈ 0.9412',
-        'Implied 1eRM : 120.0 / 0.9412 = 127.5 kg    (Δ = 127.5 - 139.8 = -12.3 kg)',
-        'Signal Weight: C_RPE(8.0) = 0.74 (74%), W_reps(1 rep) = 0.80 => W_obs = 0.592',
-        'Grounding    : Downward adaptation snaps runningSession1RM -> 127.5 kg',
-        'Set 2 Target : 5 reps @ RPE 9.0 (e = 6) => I(6, 34) = 29/34 ≈ 0.8529',
-        'Fresh Load   : 127.5 * 0.8529 = 108.7 kg  --[× 0.96 acute discount]--> 105.0 kg'
-      ].join('\n'),
-      tableHeaders: ['RPE', 'RIR', 'C_RPE Confidence', 'Engine Role'],
-      tableRows: [
-        ['10.0', '0.0', '100% (1.00)', 'Direct empirical failure boundary; max Bayesian weight'],
-        ['9.0', '1.0', '89% (0.89)', 'Sharp working-set signal (±0.4 RIR)'],
-        ['8.0', '2.0', '74% (0.74)', 'Primary working-set benchmark (~98% 1eRM signal accuracy)'],
-        ['7.0', '3.0', '57% (0.57)', 'Working-set floor for K learning'],
-        ['<= 5.0', '>= 5.0', '25% (0.25)', 'Submaximal warmup / exploratory noise floor']
-      ],
-      points: [
+        'On the phone on the left, open Bench Press Set 1, enter a weight, reps, and RPE (for example 115 kg × 5 @ RPE 8), and tap Done — watch Set 2 recalculate its recommended weight automatically!',
+      whereTitle: 'Where Everything Lives on Home',
+      whereItems: [
         {
-          title: 'Bijective C¹ Splice',
-          body: 'Brzycki for e <= 12 splices into slope-matched exponential decay for e > 12, preventing hyperbolic Epley blowups.'
+          badge: 'Top Card',
+          desc: 'Rival Card — shows your active head-to-head challenge, current XP league, and weekly progress at a glance.'
         },
         {
-          title: 'Direct Downregulation',
-          body: 'Underperforming Set 1 grounds runningSession1RM immediately instead of forcing unattainable weights on Sets 2–4.'
+          badge: 'Program Day Header',
+          desc: 'Shows today’s workout (e.g. Day 1 Upper Power & Hypertrophy) with < and > arrows to jump between days.'
         },
         {
-          title: 'Perfect Match Preservation',
-          body: 'Hitting prescribed fatigued targets preserves intentE1RM without penalizing the lifter for accumulated set fatigue.'
+          badge: 'Backdate Session',
+          desc: 'Forgot to log yesterday’s session? Use Backdate Session right under the day header to record it on the right date.'
         },
         {
-          title: 'Monotonic Set Ceilings',
-          body: 'Resolved working-set state prevents higher prescribed loads or reps on later sets under equal or lower target RPE.'
+          badge: 'Exercise Cards',
+          desc: 'Log weight, reps, and RPE per set, start your rest timer, and switch progression focus with the W / R / E toggle.'
         }
       ],
-      sources: [
-        'src/utils/helpers.js',
-        'src/components/ExerciseCard.jsx',
-        'src/utils/demoSeed.js'
-      ]
+      tableTitle: 'What is RPE? (Rate of Perceived Exertion)',
+      tableHeaders: ['RPE', 'Reps Left in Tank', 'How It Feels', 'Best Used For'],
+      tableRows: [
+        ['RPE 10', '0 reps left', 'Absolute max effort — could not move one more rep', 'True 1RM tests or final amrap sets'],
+        ['RPE 9', '1 rep left', 'Very heavy; maybe 1 more clean rep in reserve', 'Top heavy working sets & peaking'],
+        ['RPE 8', '2 reps left', 'Challenging but crisp — bar speed stays strong', 'Ideal sweet spot for most strength & hypertrophy sets'],
+        ['RPE 7', '3 reps left', 'Moderate, snappy reps with comfortable reserve', 'Warm-up working sets, speed work & deloads']
+      ],
+      featuresTitle: 'How Rest-Based Weight Recommendations Work',
+      features: [
+        {
+          title: 'Set 1 Calibrates Your Day',
+          body: 'Feeling unusually strong or tired today? Once you log Set 1, MosulApp measures how that weight felt at your chosen RPE and immediately updates your working target for Sets 2–4.'
+        },
+        {
+          title: 'Your Rest Timer Adjusts Set 2',
+          body: 'Short rest (like 60s) leaves less fast energy restored, so the next set’s suggested weight stays lighter. Resting a full 180s lets fast energy bounce back, bumping your recommendation higher in real time.'
+        },
+        {
+          title: 'W / R / E Progression Toggle',
+          body: 'Choose how you want to progress on any exercise card: push Weight (W) heavier, chase extra Reps (R), or keep the load steady for an Easier RPE (E) when building volume.'
+        },
+        {
+          title: 'Zero Math Required',
+          body: 'Just enter what you lifted and how hard it felt from 1–10. The app handles plate math, fatigue adjustments, and next-session targets behind the scenes.'
+        }
+      ],
+      tipTitle: 'Quick Tip — Rest Shorter vs. Longer',
+      tipBody:
+        'Try starting the rest timer after Set 1 on Bench Press: notice how the next set’s target weight ticks upward as your fast energy recovers across 60s vs. 180s.'
     },
     {
       step: 2,
-      shortName: '7-Pool Fatigue',
-      stepTitle: '7-Pool Biological Fatigue & Stats',
-      archTag: 'ACIDOSIS SEMIGROUP + TIME-CONSISTENT REPLAY',
-      view: 'analytics',
-      thesis:
-        'Seven physiological reserve compartments evolve via an analytical acidosis-modulated semigroup integral across exact inter-set timestamps, eliminating Euler step drift across arbitrary rest intervals.',
+      shortName: 'Runs & GPS',
+      stepTitle: 'Endurance & GPS Route Tracking',
+      categoryTag: 'HYBRID STRENGTH + RUNNING',
+      view: 'dashboard',
+      intro:
+        'MosulApp is a full hybrid strength and endurance tracker—not just a lifting log. Track outdoor runs with live GPS telemetry, race virtual Ghost Pacers, and share routes without ever exposing your home.',
       tryLive:
-        'Inspect the Analytics (Stats) tab on the left — review readiness gauges, 21-muscle recovery distribution, and post-Deadlift 42h fatigue curves.',
-      diagram: [
-        '  Completed Set (W_kg, reps, RPE, restSec)',
-        '         │',
-        '         ├──► Peripheral (21 muscles):',
-        '         │      ├── Excitability   (τ = 13 s)    ──┐',
-        '         │      ├── PCr Stores     (τ = 44–76 s) ──┼─► Acidosis slows PCr &',
-        '         │      ├── Metabolic H+   (τ = 465 s)   ──┘   excitability clearance',
-        '         │      └── Structural     (τ = 17.3 h)      via analytical dt_eff',
-        '         │',
-        '         └──► Systemic Pools:',
-        '                ├── CNS Acute      (τ = 445 s)',
-        '                ├── CNS Chronic    (τ = 12.65 h)',
-        '                └── Spinal Axial   (τ = 26.2 h, scales ~(W_kg/100)^0.62)'
-      ].join('\n'),
-      mathTitle: 'Acidosis-Modulated Semigroup & Prime-Mover Bottleneck',
-      equations: [
-        'dt_eff = dt + tau_meta * ln((1 + k * exp(-dt / tau_meta)) / (1 + k))',
-        '',
-        'Deficit_eff = 0.62 * WeightedMean(muscleDeficits) + 0.38 * MaxPrimeDeficit',
-        'D_i = max(0.55, 1.0 - penalty(Deficit_eff, CNS, Axial))   // Pre-set capacity [0.55, 1.0]'
-      ].join('\n'),
-      traceTitle: 'Demo Seed State — 42 Hours Post-Deadlift Replay',
-      trace: [
-        'Demo Event   : 3 × 4 Deadlift @ 185–190 kg logged 48h/42h prior',
-        'Fast Pools   : Excitability (13s), PCr (44–76s), Metabolic (465s) -> ~100% cleared',
-        'CNS Chronic  : exp(-42h / 12.65h) = 3.6% residual deficit',
-        'Structural   : exp(-42h / 17.31h) = 8.8% residual microtrauma/glycogen deficit',
-        'Spinal Axial : exp(-42h / 26.20h) = 20.1% residual paraspinal load (slowest pool)'
-      ].join('\n'),
-      tableHeaders: ['Compartment', 'Scope', 'Time Constant (τ)', 'Physiological Mechanism'],
-      tableRows: [
-        ['Excitability', 'Per-muscle', '13.0 s', 'Sarcolemmal Na+/K+ membrane excitability transient'],
-        ['PCr Stores', 'Per-muscle', '44 s (low) / 76 s (up)', 'Phosphocreatine resynthesis slowed by intracellular H+'],
-        ['Metabolic H+', 'Per-muscle', '465 s (~7.8 min)', 'Glycolytic acidosis & Pi accumulation'],
-        ['Structural', 'Per-muscle', '62,316 s (17.3 h)', 'Glycogen depletion & myofibrillar EIMD remodeling'],
-        ['CNS Acute', 'Systemic', '445 s (~7.4 min)', 'Motor-unit firing & acute arousal transient'],
-        ['CNS Chronic', 'Systemic', '45,540 s (12.65 h)', 'Autonomic & central drive recovery'],
-        ['Spinal Axial', 'Systemic', '94,320 s (26.2 h)', 'Paraspinal & disc compression tolerance']
-      ],
-      points: [
+        'Tap the > arrow on the Program Day header in the phone on the left twice to jump straight to Day 3 ("Aerobic Threshold Run" — 6.0 km Tempo Run), or open Program to browse hybrid splits.',
+      whereTitle: 'Where to Find Running & GPS Features',
+      whereItems: [
         {
-          title: 'Zero-Drift Replay',
-          body: 'Analytical semigroup advancement produces identical pool states whether advanced in 10s ticks or one 42h jump.'
+          badge: 'Home → > Arrow',
+          desc: 'Cycle the Program Day header to Day 3 (Tempo Run) or any scheduled run day to open the Run Tracker.'
         },
         {
-          title: '62% / 38% Bottleneck',
-          body: 'Blends footprint-weighted mean deficit with worst prime-mover deficit so fresh stabilizers never mask an exhausted agonist.'
+          badge: 'Program Tab',
+          desc: 'Browse built-in Endurance and Hybrid templates that pair lifting days with threshold, tempo, or long runs.'
         },
         {
-          title: 'Anti-Double-Discounting',
-          body: 'Observed set 1eRM divides out pre-set discount D_i before feeding Bayesian 1eRM calibration.'
+          badge: 'Community Routes',
+          desc: 'Inside a run session, switch to Community Routes to discover nearby loops and load a local Course Record.'
         },
         {
-          title: 'MHE Long-Term Ceiling',
-          body: 'Levenberg–Marquardt regression anchors progression toward IPF demographic priors across a 15-session horizon.'
+          badge: 'Ghost Pacer',
+          desc: 'Follow a live virtual pacer dot on your route map with real-time ahead/behind splits and off-route alerts.'
         }
       ],
-      sources: [
-        'src/utils/fatigue/biologicalBudgets.js',
-        'src/utils/timeConsistentReplay.js',
-        'src/utils/mhe/mheProgression.js'
-      ]
+      tableTitle: 'Hybrid Endurance Capabilities',
+      tableHeaders: ['Feature', 'What It Does', 'Why It Helps'],
+      tableRows: [
+        ['Live GPS Tracking', 'Logs real-time pace, distance, elapsed time, and elevation gain', 'Gives accurate cardio training load alongside lifting'],
+        ['Ghost Pacer', 'Races you against the Course Record or your own previous best', 'Shows live gap and warns you if you drift off-route'],
+        ['250 m Privacy Trim', 'Automatically clips ~250 m around your start & finish before upload', 'Protects your home street & regular starting spot'],
+        ['Unified Fatigue', 'Feeds run distance & effort into your lower-body recovery score', 'Stops heavy squats from sneaking up on tired legs']
+      ],
+      featuresTitle: 'Privacy-First Route Sharing',
+      features: [
+        {
+          title: 'Automatic 250 m Home Privacy Zone',
+          body: 'Whenever you publish a route to the community board, MosulApp automatically trims ~250 meters (randomized 200–400 m) off your start and finish—even if your loop passes back near home.'
+        },
+        {
+          title: 'Race Local Course Records',
+          body: 'Pick any nearby shared route, see the current Course Record pace, and chase the Ghost Pacer dot turn-by-turn with audio/visual off-route alerts.'
+        }
+      ],
+      tipTitle: 'Quick Tip — Switching Between Lifting & Running',
+      tipBody:
+        'You don’t need two separate apps. Both your barbell PRs and your weekly run mileage live in the same program cycle, leaderboard, and recovery engine.'
     },
     {
       step: 3,
-      shortName: '3D Physique',
-      stepTitle: 'Continuous 3D Physique & My Gym',
-      archTag: 'GLTF MORPHS + PEAK SHADER + DRACO',
-      view: 'gym',
-      thesis:
-        'Proven logged maxes and 21-muscle hypertrophy scores drive continuous glTF body morphs, Peak screen-derivative fibre shaders, 14 facial morph sliders, and shared Draco WASM decoding.',
+      shortName: 'Stats & Map',
+      stepTitle: 'Stats, Recovery & Fatigue Map',
+      categoryTag: 'READINESS & MUSCLE HEATMAP',
+      view: 'analytics',
+      intro:
+        'Open Stats to see how ready your body is to train today, track your 1RM strength progress over time, and inspect an interactive front-and-back heatmap of every muscle group.',
       tryLive:
-        'Orbit the 3D Gym on the left! Drag to rotate, inspect the loaded barbell and rack plates (driven strictly by proven logged maxes), and inspect your champion.',
-      diagram: [
-        '  Proven Logs (completed !== false) & 21-Muscle Volume Landmarks',
-        '         │',
-        '         ├──► 21-Muscle Hypertrophy Vector ──► Continuous glTF Morph Targets',
-        '         │                                   + Peak Surface Shader (dFdx/dFdy)',
-        '         │',
-        '         ├──► Head Builder (head_base.glb) ──► 14 glTF Facial Morph Sliders',
-        '         │                                   + 28-Control Fine Tuning',
-        '         │',
-        '         ├──► Shared Singleton DRACOLoader ──► Worker Pool WASM Decompression',
-        '         │',
-        '         └──► Verified SBD Maxes ────────────► Procedural Barbell & Rack Plates'
-      ].join('\n'),
-      mathTitle: 'Peak Fibre Shader & Proven-Max Rack Invariant',
-      equations: [
-        'striationLift = smoothstep(0.36, 0.90, muscleScore)     // Screen-space dFdx/dFdy normals',
-        'vascularSheen = smoothstep(0.56, 0.95, muscleScore) * cond^2',
-        '',
-        'rackLoad(lift) = max(weight in logs where set.completed !== false)   // Never projected 1eRM'
-      ].join('\n'),
-      traceTitle: 'Demo Champion 3D Hardware & Avatar State',
-      trace: [
-        'Verified Bench : 115.0 kg × 5 logged -> Procedural Bench plates reflect proven load',
-        'Verified Squat : 150.0 kg × 5 logged -> Squat rack plates calibrated from history',
-        'Verified Pull  : 190.0 kg × 4 logged -> Deadlift station loaded from proven sets',
-        'Wire Sync      : Full body + 14 head morphs + 21 muscle scores pack into ~110-byte g2: token'
-      ].join('\n'),
-      tableHeaders: ['Pipeline Stage', 'Implementation', 'Engineering Constraint'],
-      tableRows: [
-        ['Body Mesh', 'Continuous glTF morph targets + WeakMap sparse CSR', 'Frees dense GPU morphTextures to fit mobile VRAM'],
-        ['Peak Surface', 'onBeforeCompile fragment normal injection', 'Computes tangent-to-view fibre striations via dFdx/dFdy'],
-        ['Head & Face', 'head_base.glb with 14 glTF morph sliders', 'Unified male/female anchor offsets + shared hair materials'],
-        ['Mesh Decode', 'getSharedDracoLoader() singleton WASM pool', 'Prevents duplicate WASM worker instantiation per visitor'],
-        ['Gym Equipment', 'Procedural iron/knurling/plate generator', 'Strict proven-max invariant (never displays unlogged 1eRM)']
-      ],
-      points: [
+        'Scroll through the Stats tab on the left — tap between Anterior (front) and Posterior (back) on the Muscle Fatigue Map, and inspect your Readiness Score and 1RM trend charts.',
+      whereTitle: 'What You Can Inspect in Stats',
+      whereItems: [
         {
-          title: 'Sparse CSR Compaction',
-          body: 'Only non-zero morph vertices stay resident in WeakMap CSR buffers so multi-avatar gyms stay smooth on mobile.'
+          badge: 'Recovery Score',
+          desc: 'Top readiness gauge combining muscle freshness, nervous system recovery, and lower-back load into one clear percentage.'
         },
         {
-          title: 'Peak Muscle Fibres',
-          body: 'Conditioning and per-muscle scores modulate surface striation lift and subcutaneous vascular sheen in real time.'
+          badge: 'Muscle Fatigue Map',
+          desc: 'Interactive Anterior / Posterior body diagram highlighting which of your 21 muscles are fresh vs. still recovering.'
         },
         {
-          title: 'Shared Draco Pool',
-          body: 'Body, head, and gym visitor loaders share one DRACOLoader instance to avoid spawning redundant WASM workers.'
+          badge: 'Weekly Volume Load',
+          desc: 'Tracks your total weekly tonnage and hard sets per muscle group so you can spot under- or over-trained areas.'
         },
         {
-          title: 'Proven-Max Rack Rule',
-          body: 'Barbells and dumbbells reflect verified logged sets only — unattempted 1eRM projections never inflate gym hardware.'
+          badge: '1RM Strength Trends',
+          desc: 'Charts your estimated and proven 1-Rep Max progression for Squat, Bench, Deadlift, and accessory lifts over time.'
         }
       ],
-      sources: [
-        'src/avatar/championBody.js',
-        'src/avatar/peakSurface.js',
-        'src/avatar/headBuilderLoader.js',
-        'src/avatar/sharedDracoLoader.js'
-      ]
+      tableTitle: 'Fast vs. Slow Recovery (Plain-English Guide)',
+      tableHeaders: ['Recovery Speed', 'Timeframe', 'What Is Recovering', 'How It Changes Your Workout'],
+      tableRows: [
+        ['Fast Recovery', 'Seconds to ~10 minutes', 'Quick cellular energy (PCr) & short-term burn between sets', 'Resting 3 min instead of 1 min lets you lift heavier on Set 2'],
+        ['Medium Recovery', '~8–18 hours', 'Nervous system drive & muscle glycogen refuel', 'Determines how sharp you feel the very next morning'],
+        ['Slow Recovery', '1 to 3 days', 'Deep muscle soreness & spinal/lower-back load', 'Heavy Deadlifts automatically lighten overlapping Squat or Row targets until recovered']
+      ],
+      featuresTitle: 'Why Multi-Speed Recovery Matters',
+      features: [
+        {
+          title: 'Overlapping Lifts Auto-Adjust',
+          body: 'Because the demo profile logged heavy 190 kg Deadlifts two days ago, your lower back and hamstrings still show mild residual fatigue—so today’s overlapping exercises adapt automatically.'
+        },
+        {
+          title: '21-Muscle Granularity',
+          body: 'Instead of one generic "tired" score, MosulApp tracks 21 muscles individually. Smoked calves or triceps never unnecessarily reduce your fresh chest or lat targets.'
+        }
+      ],
+      tipTitle: 'Quick Tip — Reading the Colors',
+      tipBody:
+        'Tap any muscle or switch between Anterior and Posterior views on the body map to see which areas are primed for a PR and which could use an extra day.'
     },
     {
       step: 4,
-      shortName: 'Program Engine',
-      stepTitle: 'Hybrid Periodization & Program Engine',
-      archTag: 'CYCLIC SCHEDULER + TAPER + SCHEMA GUARD',
-      view: 'program',
-      thesis:
-        'A deterministic cyclic scheduler combines strength and endurance blocks, applies event-countdown volume tapering within 14 days of a peak date, and sanitizes imported JSON programs against strict schemas.',
+      shortName: '3D My Gym',
+      stepTitle: '3D My Gym & Parametric Body',
+      categoryTag: 'REAL-TIME 3D AVATAR & GYM',
+      view: 'gym',
+      intro:
+        'Welcome to your interactive 3D training space. Your avatar’s build and every plate loaded onto your gym equipment are driven directly by your real logged workouts—never fake numbers.',
       tryLive:
-        'Browse the Program tab on the left — inspect the 4-day Hybrid Upper/Lower/Run/Deadlift split, edit target sets/reps/RPE, or explore bundled plans.',
-      diagram: [
-        '  Program JSON (Bundled / User / AI Coach Import)',
-        '         │',
-        '         ▼',
-        '  validateAndParseProgramJson()',
-        '  • Strip __proto__ / constructor / prototype keys',
-        '  • Filter non-training placeholders (type === "rest" | "skip")',
-        '  • Normalize sets, reps, RPE, restSec, run targets',
-        '         │',
-        '         ▼',
-        '  Cyclic Day Resolver (dayIndex = ((currentDay - 1) % N) + 1)',
-        '         │',
-        '         ├── daysOut > 14 (or unset) ──► Full Prescribed Volume',
-        '         └── 0 <= daysOut <= 14      ──► applyTaper(dayData, daysOut, peakType)'
-      ].join('\n'),
-      mathTitle: 'Event-Countdown Taper & Cyclic Resolution',
-      equations: [
-        'activeDayKey = cycleKeys[(currentDay - 1) % cycleKeys.length]',
-        '',
-        'Strength Taper (daysOut <= 14):',
-        '  8..14d out : Core lifts -> 70% sets | Accessories -> 50% sets',
-        '  4..7d  out : Core lifts -> 50% sets, 60% reps | Accessories -> removed (null)',
-        '  2..3d  out : Core lifts -> 2 sets × 3 reps @ RPE 6 primer',
-        '  0..1d  out : Full rest before meet day'
-      ].join('\n'),
-      traceTitle: 'Demo Program Cycle — Current Day 9 Resolution',
-      trace: [
-        'Cycle Length : 4 active days (Day 1 Upper, Day 2 Lower, Day 3 Tempo Run, Day 4 Pull Peak)',
-        'Current Day  : currentDay = 9 => ((9 - 1) % 4) + 1 = Day 1 ("Upper Power & Hypertrophy")',
-        'Today First  : Bench Press — 4 sets × 5 reps @ RPE 8.0, 180s rest',
-        'Validation   : Rest-day placeholders stripped so phantom sets never render in ExerciseCard'
-      ].join('\n'),
-      tableHeaders: ['Taper Window', 'Core Lifts (S/B/D)', 'Accessories', 'Endurance Runs'],
-      tableRows: [
-        ['> 14 days out', '100% volume & intensity', '100% volume', '100% prescribed distance'],
-        ['8–14 days out', '70% sets (intensity kept)', '50% sets', '80% distance'],
-        ['4–7 days out', '50% sets, 60% reps', 'Removed', '60% distance'],
-        ['2–3 days out', '2 × 3 @ RPE 6 primer', 'Removed', '30% shakeout'],
-        ['0–1 days out', 'Rest (meet readiness)', 'Removed', 'Rest / strides']
-      ],
-      points: [
+        'Drag to orbit around the 3D Gym on the left! Zoom in on the barbell stations to see plates matched to the demo lifter’s verified maxes, or tap the avatar/appearance controls.',
+      whereTitle: 'Inside the 3D Gym Tab',
+      whereItems: [
         {
-          title: 'Hybrid Strength + Run',
-          body: 'Strength days track sets/reps/RPE/rest while endurance days prescribe distance and target pace in one unified cycle.'
+          badge: '3D Viewport',
+          desc: 'Drag to rotate, pinch/scroll to zoom around your champion and full barbell setup in real time.'
         },
         {
-          title: 'Intensity-Preserving Taper',
-          body: 'Drops accessory fatigue first and trims core volume while keeping primer neural touch sharp into meet week.'
+          badge: 'Avatar Editor',
+          desc: 'Customize facial structure with detailed sliders, skin tone, and hairstyles so your lifter looks like you.'
         },
         {
-          title: 'Prototype-Safe JSON Guard',
-          body: 'Imported or AI-generated JSON programs strip dangerous keys and clamp set/rep bounds before entering local state.'
+          badge: 'Rack & Platforms',
+          desc: 'Squat rack, bench press, and deadlift platform load authentic Olympic plates matching your proven maxes.'
         },
         {
-          title: 'Canonical Lift Identity',
-          body: 'getLiftKey() separates variants (e.g., Cable Fly vs Pec Deck vs Rear Delt Fly) so logs never cross-contaminate.'
+          badge: 'Visit Friends',
+          desc: 'From the Social tab, tap "Visit Gym" on any friend to step inside their 3D gym and compare builds and bar loads.'
         }
       ],
-      sources: [
-        'src/utils/programLoader.js',
-        'src/utils/aiCoachExport.js',
-        'src/utils/helpers.js',
-        'src/components/ProgramView.jsx'
+      tableTitle: 'How Your Training Shapes the 3D Scene',
+      tableHeaders: ['3D Element', 'Driven By', 'Realism Rule'],
+      tableRows: [
+        ['21 Muscle Morphs', 'Your logged set volume & relative strength per muscle', 'Training chest, back, legs, or arms visibly grows those exact muscles'],
+        ['Head & Hair', 'Interactive facial sliders & hairstyle selector', 'Fine-tune jawline, brow, cheekbones, and hair in the editor'],
+        ['Barbell Plates', 'Only completed, actually lifted weights (never projections)', 'A 190 kg deadlift loads 190 kg on the floor—estimates never inflate the bar'],
+        ['Friend Gyms', 'Shared lightweight profile snapshots (~110 bytes)', 'Visit friends’ gyms instantly without downloading heavy files']
+      ],
+      featuresTitle: 'Built for Authenticity',
+      features: [
+        {
+          title: 'Sculpted by 21 Muscle Groups',
+          body: 'Your parametric 3D physique isn’t a static skin. Every hard set contributes to 21 distinct muscle scores—from upper chest and rear delts to quads and calves.'
+        },
+        {
+          title: 'Proven-Max Iron Guarantee',
+          body: 'Estimated 1RM numbers are great for programming, but your 3D gym only loads weights you have actually lifted and checked off.'
+        }
       ]
     },
     {
       step: 5,
-      shortName: 'Zero-Trust & Jury',
-      stepTitle: 'Zero-Trust P2P Social, RLS & 3-Peer Median Jury',
-      archTag: 'POSTGRESQL RLS + SHA-256 + JURY CONSENSUS',
+      shortName: 'Social & Clans',
+      stepTitle: 'Social: XP Ranks, Friends & Gym Clans',
+      categoryTag: 'XP, LEAGUES, GYMS & JURY',
       view: 'community',
-      thesis:
-        'Anonymous pubkey identities bind via salted SHA-256 claim secrets in a revoked private schema, masking strangers via SECURITY DEFINER RPCs and resisting calibration inflation with a 3-peer median jury.',
+      intro:
+        'Stay motivated with RPG-style rank progression, monthly Raid Bosses, private friend battles, and opt-in local Gym Clans—all designed with strict stranger privacy by default.',
       tryLive:
-        'Open the Social tab on the left — explore the Rival & League divisions, leaderboard isolation, and community features (cloud sync stays opt-in in demo mode).',
-      diagram: [
-        '  Client (auth.uid() + user_metadata.claim_secret)',
-        '         │',
-        '         ▼  RPC / RLS Gate: is_pubkey_owner()',
-        '  private.profile_credentials (REVOKE ALL from anon, authenticated)',
-        '  └─► SHA-256(claim_secret || ":" || pubkey) matches even if auth.uid rotates',
-        '',
-        '  Discovery & Clans ──► Strangers masked ("Anonymous Lifter")',
-        '                    ──► Bilateral friend acceptance unmasks profile',
-        '                    ──► Same-gym clan RLS + server anti-DoS quotas',
-        '',
-        '  3-Peer Exercise Jury (SECURITY DEFINER + SET LOCAL app.jury_rpc="on")',
-        '  Peer 1, Peer 2, Peer 3 votes ──► percentile_cont(0.5) ──► Approved Parameter Median'
-      ].join('\n'),
-      mathTitle: 'Salted Claim-Secret Verification & Outlier-Proof Median Consensus',
-      equations: [
-        'credential_digest = encode(digest(claim_secret || ":" || lower(trim(pubkey)), "sha256"), "hex")',
-        '',
-        'Direct SQL UPDATE on community_exercises -> REJECTED unless:',
-        '  current_setting("app.jury_rpc", true) = "on"  AND  current_user = rpc_definer_owner',
-        '',
-        'Jury Parameter Consensus = percentile_cont(0.5) WITHIN GROUP (ORDER BY peer_vote)'
-      ].join('\n'),
-      traceTitle: 'Attack-Surface Mitigations Verified in Harden Script',
-      trace: [
-        'Credential Leak   : Legacy md5 hashes migrated & claim_secret_hash nulled on public.profiles',
-        'UUID Rotation     : Re-attaching a new anon auth.uid re-verifies via private.profile_credentials',
-        'Deadlock-Free Graph: lock_social_profiles acquires FOR KEY SHARE locks in lexicographical order',
-        'Troll Calibration : 3-peer votes [0.30, 0.35, 9.99] -> percentile_cont(0.5) resolves to 0.35'
-      ].join('\n'),
-      tableHeaders: ['Security Layer', 'Mechanism', 'Threat Mitigated'],
-      tableRows: [
-        ['Identity Auth', 'SHA-256(secret || ":" || pubkey) in private schema', 'Prevents public table scraping of credential hashes'],
-        ['Masked Discovery', 'SECURITY DEFINER RPCs + bilateral friendship check', 'Strangers see "Anonymous Lifter"; blocks unsolicited PII leak'],
-        ['Gym Clan Isolation', 'Scoped gym_id RLS + membership triggers', 'Prevents cross-gym data snooping and forged joins'],
-        ['3-Peer Median Jury', 'GUC app.jury_rpc + percentile_cont(0.5)', 'Blocks direct vote tampering and single-peer inflation'],
-        ['Anti-DoS Quotas', 'Server-side per-pubkey rate & row limits', 'Caps route, community exercise, and social spam floods']
-      ],
-      points: [
+        'Browse the Social tab on the left to inspect Leagues, Raid Bosses, Friends, Gym Clans, and the Exercise Jury. (Demo mode keeps cloud sync off unless you opt in.)',
+      whereTitle: 'Where Everything Lives in Social',
+      whereItems: [
         {
-          title: 'Private Schema Isolation',
-          body: 'REVOKE ALL on private.profile_credentials ensures neither anon nor authenticated roles can SELECT stored digests.'
+          badge: 'Rank & Raid Boss',
+          desc: 'See your XP Evolution Rank, current League tier, and how much damage your workouts dealt to this month’s Raid Boss.'
         },
         {
-          title: 'Receiver-Only Acceptance',
-          body: 'Database triggers enforce that only the target recipient can transition a friend request from pending to accepted.'
+          badge: 'Friends & Versus',
+          desc: 'Search lifters, share your public ID, accept mutual friend requests, and launch head-to-head Versus Battles.'
         },
         {
-          title: 'GUC-Protected Jury',
-          body: 'Privilege-separated SECURITY DEFINER RPCs set app.jury_rpc locally so clients cannot bypass 3-peer consensus.'
+          badge: 'Social → Gym',
+          desc: 'Opt-in check-in to your real-world gym to unlock your local Gym Clan leaderboard and meet training partners.'
         },
         {
-          title: 'Opt-In Cloud Sync',
-          body: 'Exact age, sex, bodyweight, and raw GPS tracks remain on device; cloud sync activates only after explicit consent.'
+          badge: 'Exercise Jury',
+          desc: 'Submit custom exercises and vote with 3 peers to certify new movements into the shared community library.'
         }
       ],
-      sources: [
-        'scripts/harden_security_prelaunch.sql',
-        'src/utils/supabase.js',
-        'src/components/Community/RivalCard.jsx'
+      tableTitle: 'Social Features & Privacy Rules',
+      tableHeaders: ['Feature', 'How It Works', 'Privacy Guarantee'],
+      tableRows: [
+        ['XP & 180+ Ranks', 'Earn XP from workouts, hard sets & runs; evolve from Bronze to Diamond tiers', 'You choose if and when to enable cloud social sync'],
+        ['Monthly Raid Boss', 'Every logged workout deals damage alongside the community to defeat monthly bosses', 'Shares progress points only—never your personal notes or raw logs'],
+        ['Mutual Friends', 'Share your public ID or send a request; only the receiver can accept', 'Strangers stay labeled "Anonymous Lifter" until both sides accept'],
+        ['Gym Clans', 'Check into your physical gym inside Social → Gym', 'Your gym affiliation is visible ONLY to other opted-in members of that exact gym'],
+        ['Exercise Jury', 'Community votes verify muscle targets & difficulty for new exercises', 'Requires 3-peer consensus so no single user can skew the library']
+      ],
+      featuresTitle: 'Compete Safely on Your Terms',
+      features: [
+        {
+          title: '180+ Evolution Ranks & Leagues',
+          body: 'Consistent lifting and running level up your badge across Bronze, Silver, Gold, Platinum, and Diamond prestige tiers while grouping you into monthly competitive Leagues.'
+        },
+        {
+          title: 'Zero Unwanted Exposure',
+          body: 'On public boards, strangers only see "Anonymous Lifter." Your display name, stats, and 3D gym only open up to people you mutually accept as friends—or fellow members who opted into the same Gym Clan.'
+        }
       ]
     },
     {
       step: 6,
-      shortName: 'Storage & Vault',
-      stepTitle: 'Local-First Storage, GPS Privacy & AI Coach Vault',
-      archTag: 'SQLITE/DEXIE + 200–400M TRIM + AES-256-GCM',
-      view: 'settings',
-      thesis:
-        'All training state persists locally via SQLite/Dexie IndexedDB, GPS exports randomize 200–400m home buffers with ~97% Douglas–Peucker compression, and portable backups seal credentials with PBKDF2 (310k) + AES-256-GCM.',
+      shortName: 'Programs & AI',
+      stepTitle: 'Programs & AI Coach',
+      categoryTag: 'TEMPLATES, TAPER & AI IMPORT',
+      view: 'program',
+      intro:
+        'Follow battle-tested Strength, Hypertrophy, Calisthenics, Kettlebell, or Hybrid templates—customize every day, schedule a meet or race Taper, or collaborate with any AI assistant.',
       tryLive:
-        'Check the Settings tab on the left — inspect the AI Coach Redacted Export, JSON/Encrypted Account Transfer backup controls, and GDPR Art. 17 erasure workflow.',
-      diagram: [
-        '  Local Persistence: Capacitor SQLite (iOS) / Dexie IndexedDB (Web)',
-        '         │',
-        '         ├──► GPS Privacy Pipeline (before optional route share):',
-        '         │      Raw 1Hz GPS ──► Strip Uniform[200m, 400m] start/end buffers',
-        '         │                  ──► Loop re-entry scan (drop any pass inside radius)',
-        '         │                  ──► Iterative Douglas-Peucker (~97% reduction)',
-        '         │                  ──► Post-1e5 quantization check (abort on breach)',
-        '         │',
-        '         ├──► AI Coach Export: Training overview with demographics OFF by default',
-        '         │',
-        '         └──► Encrypted Transfer & GDPR Erasure:',
-        '                Passphrase ──► PBKDF2-SHA256 (310,000 iter) ──► AES-256-GCM',
-        '                Delete Account ──► Confirm cloud wipe first, then wipe local DB'
-      ].join('\n'),
-      mathTitle: 'Cryptographic Key Derivation & Route Privacy Invariants',
-      equations: [
-        'KDF    = PBKDF2-SHA256(passphrase, random_salt, iterations = 310000)',
-        'Cipher = AES-256-GCM(key = KDF, iv = 96-bit random)   // kdf: "PBKDF2-SHA256-310000"',
-        '',
-        'Privacy Buffer: B_start, B_end ~ Uniform[200m, 400m] + 1m quantization safety margin',
-        'Loop Guard    : Keep only longest continuous stretch strictly outside BOTH buffers'
-      ].join('\n'),
-      traceTitle: 'GPS Compression & Redacted AI Prompt Telemetry',
-      trace: [
-        'Raw Track     : 1,240 GPS points @ 1 Hz -> Iterative DP (ε = 2.5m) -> ~38 vertices (~97% smaller)',
-        'Polyline Check: Decodes 1e-5 rounded Google Polyline locally; aborts if any chord enters buffer',
-        'AI Coach      : Compacts 28-day logs + 1RMs + pools into prompt; age/sex/bw excluded by default',
-        'GDPR Art. 17  : Keeps local recovery keys intact if cloud deletion fails so user can safely retry'
-      ].join('\n'),
-      tableHeaders: ['Subsystem', 'Specification', 'Guarantee'],
-      tableRows: [
-        ['Local DB', 'SQLite (native) / Dexie IndexedDB (web)', '100% offline workout logging & zero-latency read/write'],
-        ['GPS Privacy', '200–400m randomized start/end + loop scan', 'Prevents home address triangulation even on out-and-backs'],
-        ['Route Codec', 'Iterative Douglas–Peucker + 1e5 Polyline', '~97% compression; stack-safe on 50,000+ GPS points'],
-        ['AI Coach Export', 'Compact token-budgeted overview', 'Redacts exact demographics unless user explicitly opts in'],
-        ['Account Vault', 'PBKDF2-SHA256 (310,000 iter) + AES-256-GCM', 'Authenticated encrypted transfer of pubkey & claim_secret']
-      ],
-      points: [
+        'Explore the Program tab on the left — check the 4-day Hybrid split, adjust target sets, reps, or RPE on any exercise, or open the template browser.',
+      whereTitle: 'What You Can Do in Program',
+      whereItems: [
         {
-          title: 'Loop Re-Entry Defense',
-          body: 'Scanning interior points against both endpoint buffers stops mid-run passes near home from leaking street intersections.'
+          badge: 'Template Library',
+          desc: 'Switch between Strength, Hypertrophy, Calisthenics, Kettlebell, Endurance, and Hybrid programs in seconds.'
         },
         {
-          title: 'Stack-Safe Simplification',
-          body: 'Explicit stack + Uint8Array retention bitmap compresses 50,000+ point tracks without risking call-stack overflow.'
+          badge: 'Custom Day Editor',
+          desc: 'Add, reorder, or swap exercises, tweak target sets/reps/RPE, and set custom rest times for each day.'
         },
         {
-          title: 'Zero-Credential JSON',
-          body: 'Standard Export JSON saves training data only; portable recovery keys require passphrase-derived AES-256-GCM.'
+          badge: 'Peak / Taper Date',
+          desc: 'Set an upcoming powerlifting meet or race date—within 14 days out, MosulApp automatically tapers volume so you peak fresh.'
         },
         {
-          title: 'Fail-Safe GDPR Erasure',
-          body: 'Deletes cloud profile first and retains local keys if cloud confirmation fails, preventing orphaned un-deletable accounts.'
+          badge: 'AI Coach Export',
+          desc: 'Copy a compact summary of your training history & 1RMs, paste it into ChatGPT/Claude/Gemini, and import the JSON plan back.'
         }
       ],
-      sources: [
-        'src/utils/backupSecurity.js',
-        'src/utils/routeCompression.js',
-        'src/components/AICoachSection.jsx',
-        'src/components/SettingsView.jsx'
+      tableTitle: 'AI Coach 3-Step Workflow',
+      tableHeaders: ['Step', 'Action in MosulApp', 'Result'],
+      tableRows: [
+        ['1. Export Summary', 'Tap Export in AI Coach (demographics like age/weight stay hidden by default)', 'Copies a clean, token-friendly prompt of your recent lifts & goals'],
+        ['2. Ask Any AI', 'Paste into ChatGPT, Claude, or Gemini and ask for a custom 4–8 week block', 'The AI returns a structured JSON program tailored to your weak points'],
+        ['3. One-Tap Import', 'Paste the JSON back into MosulApp’s Import box and apply', 'Validates every day & exercise safely and loads straight into Home']
+      ],
+      featuresTitle: 'Smart Periodization Built In',
+      features: [
+        {
+          title: 'Automatic Peak & Taper',
+          body: 'When you set a Peak Date in Settings/Program, the final 2 weeks before your event gradually trim accessory clutter and reduce fatigue while keeping heavy primer reps sharp.'
+        },
+        {
+          title: 'Works With Any LLM',
+          body: 'No subscription paywall for AI coaching—you bring your favorite assistant, keep personal info redacted by default, and import validated programs straight into your split.'
+        }
       ]
+    },
+    {
+      step: 7,
+      shortName: 'Privacy & Vault',
+      stepTitle: 'Settings, Privacy & Encrypted Vault',
+      categoryTag: 'LOCAL-FIRST & PORTABLE BACKUPS',
+      view: 'settings',
+      intro:
+        'Your training data belongs to you. MosulApp runs local-first on your device with no forced sign-ups, plus password-protected encrypted transfers and one-tap full erasure.',
+      tryLive:
+        'Scroll through Settings on the left — check your unit & rest preferences, Peak Date picker, AI Coach Export, JSON Backup, Encrypted Account Transfer, and Delete Account controls.',
+      whereTitle: 'Key Controls in Settings',
+      whereItems: [
+        {
+          badge: 'Local-First Storage',
+          desc: 'Every set, run, and body metric lives directly on your phone/browser—works 100% offline with zero forced accounts.'
+        },
+        {
+          badge: 'JSON Backup Export',
+          desc: 'Save a plain JSON snapshot of your workout logs and custom programs anytime for safe keeping.'
+        },
+        {
+          badge: 'Encrypted Transfer',
+          desc: 'Create a password-protected vault file to safely move your account, friend links, and social identity to a new phone.'
+        },
+        {
+          badge: 'Delete Account',
+          desc: 'One-tap full erasure wipes both your optional cloud profile and all local device data cleanly.'
+        }
+      ],
+      tableTitle: 'Privacy & Backup Options Compared',
+      tableHeaders: ['Option', 'What It Saves / Does', 'Best Used For'],
+      tableRows: [
+        ['On-Device Storage', 'Stores all workouts locally (no tracking or forced cloud login)', 'Everyday offline gym & run logging'],
+        ['Opt-In Social Sync', 'Disabled until you explicitly consent in Social', 'Joining Leagues, Friends & Gym Clans when ready'],
+        ['JSON Backup Export', 'Exports training logs & programs (without private identity keys)', 'Quick local backups or moving training history'],
+        ['Encrypted Account Transfer', 'Seals your identity & friend keys behind your chosen passphrase', 'Switching to a new phone without losing your Social account'],
+        ['Delete Account & Wipe', 'Removes cloud social data first, then clears local storage', 'Starting completely fresh or permanent account removal']
+      ],
+      featuresTitle: 'You Control Every Byte',
+      features: [
+        {
+          title: 'Private by Default',
+          body: 'Exact age, sex, bodyweight, and raw GPS tracks never leave your device for social features. Even when sharing running routes, your home start/end zone is trimmed automatically.'
+        },
+        {
+          title: 'Zero Lock-In',
+          body: 'Export your workouts as standard JSON anytime, transfer your encrypted identity between devices with a passphrase, or wipe everything in one tap.'
+        }
+      ],
+      tipTitle: 'Ready to Train?',
+      tipBody:
+        'Tap "Open Fullscreen →" in the top bar anytime to leave demo mode and start logging your own real workouts, runs, and 3D progression.'
     }
   ];
 
@@ -534,16 +457,16 @@
     const header = el('header', 'guide-header');
     const badges = el('div', 'guide-badges');
     badges.appendChild(el('span', 'badge-step', 'STEP 0' + stepObj.step + ' / 0' + STEPS.length));
-    badges.appendChild(el('span', 'badge-arch', stepObj.archTag));
+    badges.appendChild(el('span', 'badge-arch', stepObj.categoryTag));
     header.appendChild(badges);
     header.appendChild(el('h1', 'guide-title', stepObj.stepTitle));
-    header.appendChild(el('p', 'guide-thesis', stepObj.thesis));
+    header.appendChild(el('p', 'guide-thesis', stepObj.intro));
     frag.appendChild(header);
 
     // Highlighted Try It Live Box
     const tryBox = el('div', 'try-live-box');
     const tryTop = el('div', 'try-live-top');
-    tryTop.appendChild(el('span', 'try-live-tag', 'Try It Live in the App ←'));
+    tryTop.appendChild(el('span', 'try-live-tag', 'Try It Live ←'));
 
     const viewName = VIEW_LABELS[stepObj.view] || stepObj.view;
     const jumpBtn = el('button', 'try-live-jump', 'Show ' + viewName + ' Tab');
@@ -557,68 +480,73 @@
     tryBox.appendChild(el('p', 'try-live-text', stepObj.tryLive));
     frag.appendChild(tryBox);
 
-    // Architecture ASCII Diagram
-    const diagBlock = el('section', 'section-block');
-    diagBlock.appendChild(el('h2', 'section-label', 'Architecture & Data Flow'));
-    diagBlock.appendChild(el('pre', 'ascii-diagram', stepObj.diagram));
-    frag.appendChild(diagBlock);
-
-    // Equations & Numerical Trace
-    const mathBlock = el('section', 'section-block');
-    mathBlock.appendChild(el('h2', 'section-label', stepObj.mathTitle));
-    mathBlock.appendChild(el('pre', 'eq-block', stepObj.equations));
-    mathBlock.appendChild(el('h2', 'section-label', stepObj.traceTitle));
-    mathBlock.appendChild(el('pre', 'trace-block', stepObj.trace));
-    frag.appendChild(mathBlock);
-
-    // Specification Table
-    const tableBlock = el('section', 'section-block');
-    tableBlock.appendChild(el('h2', 'section-label', 'Module Specification'));
-    const tableWrap = el('div', 'spec-table-wrap');
-    const table = el('table', 'spec-table');
-
-    const thead = document.createElement('thead');
-    const headRow = document.createElement('tr');
-    stepObj.tableHeaders.forEach((h) => {
-      headRow.appendChild(el('th', null, h));
-    });
-    thead.appendChild(headRow);
-    table.appendChild(thead);
-
-    const tbody = document.createElement('tbody');
-    stepObj.tableRows.forEach((row) => {
-      const tr = document.createElement('tr');
-      row.forEach((cell, cIdx) => {
-        tr.appendChild(el('td', cIdx === 0 ? 'spec-cell-mono' : null, cell));
+    // Where to Find It Grid
+    if (Array.isArray(stepObj.whereItems) && stepObj.whereItems.length > 0) {
+      const whereBlock = el('section', 'section-block');
+      whereBlock.appendChild(el('h2', 'section-label', stepObj.whereTitle));
+      const whereList = el('ul', 'where-list');
+      stepObj.whereItems.forEach((item) => {
+        const li = el('li', 'where-item');
+        li.appendChild(el('span', 'where-badge', item.badge));
+        li.appendChild(el('span', 'where-desc', item.desc));
+        whereList.appendChild(li);
       });
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
+      whereBlock.appendChild(whereList);
+      frag.appendChild(whereBlock);
+    }
 
-    tableWrap.appendChild(table);
-    tableBlock.appendChild(tableWrap);
-    frag.appendChild(tableBlock);
+    // Reference Table
+    if (Array.isArray(stepObj.tableRows) && stepObj.tableRows.length > 0) {
+      const tableBlock = el('section', 'section-block');
+      tableBlock.appendChild(el('h2', 'section-label', stepObj.tableTitle));
+      const tableWrap = el('div', 'spec-table-wrap');
+      const table = el('table', 'spec-table');
 
-    // Engineering Highlights
-    const pointsBlock = el('section', 'section-block');
-    pointsBlock.appendChild(el('h2', 'section-label', 'Key Engineering Invariants'));
-    const list = el('ul', 'points-list');
-    stepObj.points.forEach((pt) => {
-      const li = el('li', 'point-item');
-      li.appendChild(el('span', 'point-title', pt.title));
-      li.appendChild(el('span', 'point-body', pt.body));
-      list.appendChild(li);
-    });
-    pointsBlock.appendChild(list);
-    frag.appendChild(pointsBlock);
+      const thead = document.createElement('thead');
+      const headRow = document.createElement('tr');
+      stepObj.tableHeaders.forEach((h) => {
+        headRow.appendChild(el('th', null, h));
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
 
-    // Source Files Strip
-    const srcStrip = el('div', 'sources-strip');
-    srcStrip.appendChild(el('span', 'sources-label', 'Verified Sources:'));
-    stepObj.sources.forEach((src) => {
-      srcStrip.appendChild(el('span', 'source-pill', src));
-    });
-    frag.appendChild(srcStrip);
+      const tbody = document.createElement('tbody');
+      stepObj.tableRows.forEach((row) => {
+        const tr = document.createElement('tr');
+        row.forEach((cell, cIdx) => {
+          tr.appendChild(el('td', cIdx === 0 ? 'spec-cell-mono' : null, cell));
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+
+      tableWrap.appendChild(table);
+      tableBlock.appendChild(tableWrap);
+      frag.appendChild(tableBlock);
+    }
+
+    // Feature Cards
+    if (Array.isArray(stepObj.features) && stepObj.features.length > 0) {
+      const featBlock = el('section', 'section-block');
+      featBlock.appendChild(el('h2', 'section-label', stepObj.featuresTitle));
+      const list = el('ul', 'points-list');
+      stepObj.features.forEach((ft) => {
+        const li = el('li', 'point-item');
+        li.appendChild(el('span', 'point-title', ft.title));
+        li.appendChild(el('span', 'point-body', ft.body));
+        list.appendChild(li);
+      });
+      featBlock.appendChild(list);
+      frag.appendChild(featBlock);
+    }
+
+    // Optional Friendly Tip Callout
+    if (stepObj.tipTitle && stepObj.tipBody) {
+      const tip = el('div', 'tip-callout');
+      tip.appendChild(el('span', 'tip-callout-title', stepObj.tipTitle));
+      tip.appendChild(el('p', 'tip-callout-body', stepObj.tipBody));
+      frag.appendChild(tip);
+    }
 
     els.guideCard.replaceChildren(frag);
   }
@@ -629,7 +557,8 @@
 
     els.stepBadge.textContent = 'Step ' + stepObj.step + ' / ' + total;
     els.stepTitle.textContent = stepObj.shortName;
-    els.footerHint.textContent = 'Step ' + stepObj.step + ' of ' + total + ' • ' + (VIEW_LABELS[stepObj.view] || stepObj.view);
+    els.footerHint.textContent =
+      'Step ' + stepObj.step + ' of ' + total + ' • ' + (VIEW_LABELS[stepObj.view] || stepObj.view);
 
     const fillWidth = Math.round((stepObj.step / total) * 180);
     els.progressFill.setAttribute('width', String(fillWidth));

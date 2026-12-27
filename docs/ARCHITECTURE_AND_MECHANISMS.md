@@ -189,21 +189,62 @@ To cold-start accessory lifts, [`scalars.js`](../src/utils/mhe/scalars.js) uses 
 
 Neuromuscular readiness is represented by 7 normalized reserves $R_c \in [0.01, 1.0]$ (4 per-muscle pools across 21 muscles + 3 systemic scalars) driven through a single non-Euler semigroup pipeline:
 
-```
-  Completed Set (W, r, RPE, muscle map)
-                  │
-                  ├──► Local Pools (per muscle m)
-                  │     ├── excitability[m]  (τ0 = 13.0 s)    ──┐
-                  │     ├── pcr[m]           (τ0 = 44s / 76s) ──┼──► Slowed by acidosis
-                  │     ├── metabolic[m]     (τ0 = 465 s)     ◄─┘    d_meta(t) = 1 - R_meta
-                  │     └── structural[m]    (τ0 = 62,316 s)
-                  │
-                  └──► Systemic Pools
-                        ├── cnsAcute         (τ0 = 445 s)     (Henneman HT-MU gate)
-                        ├── cnsChronic       (τ0 = 45,540 s)  (Supraspinal / autonomic)
-                        └── axial            (τ0 = 94,320 s)  ((W_kg / 100)^0.62)
-                                                                       │
-  Next Set Capacity Discount D ∈ [0.55, 1.0] ◄─────────────────────────┘
+```text
+┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│                        INPUTS FLOWING INTO THE FATIGUE ENGINE                            │
+├──────────────────────────────────────────────┬───────────────────────────────────────────┤
+│ 1. Set Execution (depletePoolsFromSet)       │ 2. Exercise Biomechanics (Profile)        │
+│    • weight, reps, RPE/RIR (failureDrive)    │    • 21-muscle footprint (primeNormalized)│
+│    • setType: working / warmup / drop / myo  │    • CNS demand & Axial spinal factor     │
+│                                              │    • (W_kg / 100)^0.62 spinal scaling     │
+├──────────────────────────────────────────────┼───────────────────────────────────────────┤
+│ 3. Rest & Recovery Clocks (advancePools)     │ 4. Daily Readiness Check-In               │
+│    • Inter-set rest Δt (10-900 s gated)      │    • sleep, soreness, stress -> penalty   │
+│    • Inter-exercise rest (default 240 s)     │    • applyReadinessToPools scales         │
+│    • Inter-day Δt hours (exact semigroup)    │      cnsChronic & axial initial budgets   │
+├──────────────────────────────────────────────┴───────────────────────────────────────────┤
+│ 5. Learned Athlete Traits (Huber-LM over 24-session buffer)                              │
+│    • workCapacity [0.65-1.60]  • tauFastMult [0.55-1.75]  • tauSlowMult  • liftEta[k]    │
+└────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                             │
+                                             ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│                     7-POOL BIOLOGICAL FATIGUE ENGINE (R_c ∈ [0.01, 1.0])                 │
+│                                                                                          │
+│  ┌────────────────────────────────────────────────────────────────────────────────────┐  │
+│  │ FAST MECHANISMS (Seconds -> Minutes | Governs Inter-Set Rest & Drop-Sets)          │  │
+│  │                                                                                    │  │
+│  │  • Excitability [21m] (τ = 13 s, α = 0.90)  ──► Sarcolemmal Na+/K+ pump       ◄──┐ │  │
+│  │  • PCr          [21m] (τ = 44s low / 76s up, α = 3.10) ──► Immediate ATP res. ◄──┤ │  │
+│  │  • Metabolic    [21m] (τ = 465 s ≈ 7.75 min) ──► H+, Pi, Ca2+ EC-coupling ───────┘ │  │
+│  │      └─► Actively slows PCr (α = 3.10) & Excitability (α = 0.90) clearance!        │  │
+│  │  • CNS Acute    [Sys] (τ = 445 s ≈ 7.4 min)  ──► Acute motor-unit firing & arousal │  │
+│  └────────────────────────────────────────────────────────────────────────────────────┘  │
+│                                            │                                             │
+│  ┌─────────────────────────────────────────┴──────────────────────────────────────────┐  │
+│  │ SLOW MECHANISMS (Hours -> Days | Governs Multi-Day Readiness & Overtraining)       │  │
+│  │                                                                                    │  │
+│  │  • Structural   [21m] (τ = 17.3 h | ~25% @ 24h) ──► Glycogen & myofibrillar EIMD   │  │
+│  │  • CNS Chronic  [Sys] (τ = 12.65h | ~15% @ 24h) ──► Autonomic & central recovery   │  │
+│  │  • Axial/Spinal [Sys] (τ = 26.2 h | ~40% @ 24h) ──► Paraspinal & disc tolerance    │  │
+│  └────────────────────────────────────────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                             │
+                                             ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│                       DOWNSTREAM SYSTEMS AFFECTED BY FATIGUE                             │
+├──────────────────────────────────────────────────────────────────────────────────────────┤
+│  ├─► Next-Set Load / Rep / RPE Prescription (computePoolDiscount)                        │
+│  │     • 62% mean / 38% peak prime-mover bottleneck + tanh cap onto 0.55 safety floor    │
+│  ├─► Rest-Timer Live Target Adjustment (computeLiveRecoveryClock)                        │
+│  │     • Watches weight targets & e1RM capacity recover live as rest seconds tick up     │
+│  ├─► Cross-Exercise Carryover                                                            │
+│  │     • Heavy Squats/Deadlifts drain Axial + CNS + shared muscles for later lifts       │
+│  ├─► Analytics Recovery Score & Anterior/Posterior Muscle Heatmap                        │
+│  │     • projectPoolsToLegacyFatigue maps 7 pools to { peripheral[21m], cns, axial }     │
+│  └─► Time-Consistent Retroactive Replay (5-Pass Replay Engine)                           │
+│        • Backdated workout edits chronologically re-integrate all 7 pools over 14 days   │
+└──────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 | Pool | Scope | Constant (`BIOLOGICAL_CONSTANTS`) | Base $\tau_0$ | Multiplier | Physiological Basis |

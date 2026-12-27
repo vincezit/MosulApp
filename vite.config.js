@@ -72,6 +72,8 @@ export default defineConfig(({ command }) => ({
         maximumFileSizeToCacheInBytes: 3200000,
         // Capacitor embeds the hashed GLBs. On the web cache only visited packs.
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}', 'draco/**/*.wasm'],
+        globIgnores: ['walkthrough.*'],
+        navigateFallbackDenylist: [/\/walkthrough\.html$/],
         runtimeCaching: [{
           urlPattern: /[.]glb$|\/assets\/(?:fe)?male-[\w-]+[.]bin$/i,
           handler: 'CacheFirst',

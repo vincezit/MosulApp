@@ -78,7 +78,65 @@ StrengthOpti executes **100% of its physiological, numerical, 3D WebGL, and geos
 
 2. **[7-Pool Biological Fatigue Engine & Acidosis-Modulated Recovery Kinetics](./docs/ARCHITECTURE_AND_MECHANISMS.md#3-7-pool-biological-fatigue-engine-and-acidosis-modulated-recovery-kinetics)**
    <details>
-   <summary>Walkthrough preview: 7-compartment reserves, exact acidosis semigroup integral & Huber-LM identification</summary>
+   <summary>Walkthrough preview: 7-compartment reserves, FAST vs. SLOW physiology, exact acidosis semigroup & downstream impact</summary>
+
+   ```text
+   ┌──────────────────────────────────────────────────────────────────────────────────────────┐
+   │                        INPUTS FLOWING INTO THE FATIGUE ENGINE                            │
+   ├──────────────────────────────────────────────┬───────────────────────────────────────────┤
+   │ 1. Set Execution (depletePoolsFromSet)       │ 2. Exercise Biomechanics (Profile)        │
+   │    • weight, reps, RPE/RIR (failureDrive)    │    • 21-muscle footprint (primeNormalized)│
+   │    • setType: working / warmup / drop / myo  │    • CNS demand & Axial spinal factor     │
+   │                                              │    • (W_kg / 100)^0.62 spinal scaling     │
+   ├──────────────────────────────────────────────┼───────────────────────────────────────────┤
+   │ 3. Rest & Recovery Clocks (advancePools)     │ 4. Daily Readiness Check-In               │
+   │    • Inter-set rest Δt (10-900 s gated)      │    • sleep, soreness, stress -> penalty   │
+   │    • Inter-exercise rest (default 240 s)     │    • applyReadinessToPools scales         │
+   │    • Inter-day Δt hours (exact semigroup)    │      cnsChronic & axial initial budgets   │
+   ├──────────────────────────────────────────────┴───────────────────────────────────────────┤
+   │ 5. Learned Athlete Traits (Huber-LM over 24-session buffer)                              │
+   │    • workCapacity [0.65-1.60]  • tauFastMult [0.55-1.75]  • tauSlowMult  • liftEta[k]    │
+   └────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                                │
+                                                ▼
+   ┌──────────────────────────────────────────────────────────────────────────────────────────┐
+   │                     7-POOL BIOLOGICAL FATIGUE ENGINE (R_c ∈ [0.01, 1.0])                 │
+   │                                                                                          │
+   │  ┌────────────────────────────────────────────────────────────────────────────────────┐  │
+   │  │ FAST MECHANISMS (Seconds -> Minutes | Governs Inter-Set Rest & Drop-Sets)          │  │
+   │  │                                                                                    │  │
+   │  │  • Excitability [21m] (τ = 13 s, α = 0.90)  ──► Sarcolemmal Na+/K+ pump       ◄──┐ │  │
+   │  │  • PCr          [21m] (τ = 44s low / 76s up, α = 3.10) ──► Immediate ATP res. ◄──┤ │  │
+   │  │  • Metabolic    [21m] (τ = 465 s ≈ 7.75 min) ──► H+, Pi, Ca2+ EC-coupling ───────┘ │  │
+   │  │      └─► Actively slows PCr (α = 3.10) & Excitability (α = 0.90) clearance!        │  │
+   │  │  • CNS Acute    [Sys] (τ = 445 s ≈ 7.4 min)  ──► Acute motor-unit firing & arousal │  │
+   │  └────────────────────────────────────────────────────────────────────────────────────┘  │
+   │                                            │                                             │
+   │  ┌─────────────────────────────────────────┴──────────────────────────────────────────┐  │
+   │  │ SLOW MECHANISMS (Hours -> Days | Governs Multi-Day Readiness & Overtraining)       │  │
+   │  │                                                                                    │  │
+   │  │  • Structural   [21m] (τ = 17.3 h | ~25% @ 24h) ──► Glycogen & myofibrillar EIMD   │  │
+   │  │  • CNS Chronic  [Sys] (τ = 12.65h | ~15% @ 24h) ──► Autonomic & central recovery   │  │
+   │  │  • Axial/Spinal [Sys] (τ = 26.2 h | ~40% @ 24h) ──► Paraspinal & disc tolerance    │  │
+   │  └────────────────────────────────────────────────────────────────────────────────────┘  │
+   └────────────────────────────────────────────┬─────────────────────────────────────────────┘
+                                                │
+                                                ▼
+   ┌──────────────────────────────────────────────────────────────────────────────────────────┐
+   │                       DOWNSTREAM SYSTEMS AFFECTED BY FATIGUE                             │
+   ├──────────────────────────────────────────────────────────────────────────────────────────┤
+   │  ├─► Next-Set Load / Rep / RPE Prescription (computePoolDiscount)                        │
+   │  │     • 62% mean / 38% peak prime-mover bottleneck + tanh cap onto 0.55 safety floor    │
+   │  ├─► Rest-Timer Live Target Adjustment (computeLiveRecoveryClock)                        │
+   │  │     • Watches weight targets & e1RM capacity recover live as rest seconds tick up     │
+   │  ├─► Cross-Exercise Carryover                                                            │
+   │  │     • Heavy Squats/Deadlifts drain Axial + CNS + shared muscles for later lifts       │
+   │  ├─► Analytics Recovery Score & Anterior/Posterior Muscle Heatmap                        │
+   │  │     • projectPoolsToLegacyFatigue maps 7 pools to { peripheral[21m], cns, axial }     │
+   │  └─► Time-Consistent Retroactive Replay (5-Pass Replay Engine)                           │
+   │        • Backdated workout edits chronologically re-integrate all 7 pools over 14 days   │
+   └──────────────────────────────────────────────────────────────────────────────────────────┘
+   ```
 
    - **7-Pool Kinetics (`BIOLOGICAL_CONSTANTS`):** Models per-muscle `excitability` (`13.0 s`), `pcr` (`44 s` lower / `76 s` upper), `metabolic` (`465 s`), `structural` (`62,316 s`), plus systemic `cnsAcute` (`445 s`), `cnsChronic` (`45,540 s`), and `axial` (`94,320 s`).
    - **Exact Semigroup Integral:** Evaluates $\Delta t_{\text{eff}} = \Delta t + \tau_{\text{meta}}\ln\!\big(\frac{1 + k e^{-\Delta t/\tau_{\text{meta}}}}{1 + k}\big)$ so acidosis-modulated PCr recovery has zero Euler integration drift across arbitrary rest splits.
