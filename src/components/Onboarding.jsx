@@ -52,7 +52,7 @@ export function OnboardingStep1({ onSave }) {
         if (parsedAge < 16 || parsedAge > 110 || !Number.isFinite(parsedAge)) {
             setModalConfig({
                 title: "AGE REQUIREMENT (16+)",
-                description: "You must be at least 16 years old (or have explicit legal guardian supervision) to use StrengthOpti.",
+                description: "You must be at least 16 years old (or have explicit legal guardian supervision) to use Mosul.",
                 type: "warning",
                 confirmText: "OK",
                 cancelText: null,
@@ -141,7 +141,7 @@ export function OnboardingStep1({ onSave }) {
                                 <li>Are you currently taking prescribed medications for a chronic medical condition without physician clearance for heavy exertion?</li>
                             </ul>
                             <p className="text-amber-300/90 font-medium">
-                                If you answered <strong>YES</strong> to any question above, you MUST obtain clearance from a licensed physician before using StrengthOpti.
+                                If you answered <strong>YES</strong> to any question above, you MUST obtain clearance from a licensed physician before using Mosul.
                             </p>
                         </div>
 
@@ -151,7 +151,7 @@ export function OnboardingStep1({ onSave }) {
                                 2. Mathematical & Algorithmic Suggestions Disclaimer
                             </p>
                             <p>
-                                StrengthOpti is a self-regulated logbook and mathematical modeling utility. All load recommendations, Moving Horizon Estimation (MHE) outputs, 1-Rep Max (e1RM) projections, RPE targets, and fatigue scores are <strong>theoretical mathematical approximations</strong>—NOT medical advice, physical therapy, or certified human coaching.
+                                Mosul is a self-regulated logbook and mathematical modeling utility. All load recommendations, Moving Horizon Estimation (MHE) outputs, 1-Rep Max (e1RM) projections, RPE targets, and fatigue scores are <strong>theoretical mathematical approximations</strong>—NOT medical advice, physical therapy, or certified human coaching.
                             </p>
                             <p>
                                 Algorithms cannot see your biomechanics, bar speed, spotter availability, or acute tissue fatigue. <strong>Never attempt a weight or pace that exceeds your safe technical capacity.</strong> Always use safety bars, collars, or qualified spotters.
@@ -164,10 +164,10 @@ export function OnboardingStep1({ onSave }) {
                                 3. Assumption of Risk, Release & Hold Harmless Agreement
                             </p>
                             <p>
-                                Maximal strength training and endurance exercise involve inherent risks of severe bodily injury, rhabdomyolysis, cardiovascular events, permanent disability, or death. By using StrengthOpti, you voluntarily assume 100% of all risks associated with your physical training.
+                                Maximal strength training and endurance exercise involve inherent risks of severe bodily injury, rhabdomyolysis, cardiovascular events, permanent disability, or death. By using Mosul, you voluntarily assume 100% of all risks associated with your physical training.
                             </p>
                             <p>
-                                To the fullest extent permitted by applicable law, you hereby release, waive, and hold harmless the developers, contributors, and distributors of StrengthOpti from any and all claims, demands, tort liability, or damages arising out of or related to your use of this software. The software is provided strictly <strong>"AS IS"</strong> without warranties of any kind.
+                                To the fullest extent permitted by applicable law, you hereby release, waive, and hold harmless the developers, contributors, and distributors of Mosul from any and all claims, demands, tort liability, or damages arising out of or related to your use of this software. The software is provided strictly <strong>"AS IS"</strong> without warranties of any kind.
                             </p>
                         </div>
                     </div>

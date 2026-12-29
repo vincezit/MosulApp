@@ -1,5 +1,5 @@
 -- ==============================================================================
--- StrengthOpti: Globally Populated Server-Side Lifter Profiles
+-- Mosul: Globally Populated Server-Side Lifter Profiles
 -- Run this script in the Supabase Dashboard -> SQL Editor
 --
 -- Features:

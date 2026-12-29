@@ -1,4 +1,4 @@
-# StrengthOpti
+# Mosul
 
 **Local-First Hybrid Strength & Endurance Platform — Deterministic Biometric Solvers, Continuous 3D Physique Morphing, Privacy-First GPS Telemetry & Zero-Trust Cloud Sync**
 
@@ -16,7 +16,7 @@
 
 ## System Architecture
 
-StrengthOpti executes **100% of its physiological, numerical, 3D WebGL, and geospatial pipelines on-device** over a parity-tested SQLite (Android/iOS Capacitor) and Dexie/IndexedDB (Web PWA) dual storage engine. Optional social leaderboards, bilateral friendships, and peer-calibrated exercise definitions cross a **zero-trust PostgreSQL/Supabase boundary** where raw health logs, demographics, and home GPS coordinates never leave the client.
+Mosul executes **100% of its physiological, numerical, 3D WebGL, and geospatial pipelines on-device** over a parity-tested SQLite (Android/iOS Capacitor) and Dexie/IndexedDB (Web PWA) dual storage engine. Optional social leaderboards, bilateral friendships, and peer-calibrated exercise definitions cross a **zero-trust PostgreSQL/Supabase boundary** where raw health logs, demographics, and home GPS coordinates never leave the client.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐

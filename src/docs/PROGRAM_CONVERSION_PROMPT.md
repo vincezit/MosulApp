@@ -1,12 +1,12 @@
 # Workout Program Converter Prompt
 
-Use this prompt to convert any text-based workout program (from a website, PDF, or spreadsheet) into a format compatible with StrengthOptiApp.
+Use this prompt to convert any text-based workout program (from a website, PDF, or spreadsheet) into a format compatible with Mosul.
 
 ---
 
 **Copy and paste the following instructions to ChatGPT / Claude / Gemini:**
 
-You are a Fitness Data Architect. Your goal is to convert unstructured workout program text into a standardized JSON format for the "StrengthOpti" app.
+You are a Fitness Data Architect. Your goal is to convert unstructured workout program text into a standardized JSON format for the "Mosul" app.
 
 **Rules:**
 1.  **Output JSON Only**: No conversational text.

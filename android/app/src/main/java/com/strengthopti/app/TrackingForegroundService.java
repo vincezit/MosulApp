@@ -45,7 +45,7 @@ public class TrackingForegroundService extends Service {
         String rawText = intent.getStringExtra("text");
         String title = (rawTitle != null && !rawTitle.trim().isEmpty())
                 ? rawTitle.trim().substring(0, Math.min(80, rawTitle.trim().length()))
-                : "StrengthOpti Workout Active";
+                : "Mosul Workout Active";
         String text = (rawText != null && !rawText.trim().isEmpty())
                 ? rawText.trim().substring(0, Math.min(160, rawText.trim().length()))
                 : "Recording GPS route and pace in background...";
@@ -59,7 +59,7 @@ public class TrackingForegroundService extends Service {
         try {
             PowerManager powerManager = (PowerManager) getSystemService(Context.POWER_SERVICE);
             if (powerManager != null && (wakeLock == null || !wakeLock.isHeld())) {
-                wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "StrengthOpti::TrackingWakeLock");
+                wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Mosul::TrackingWakeLock");
                 wakeLock.acquire(4 * 60 * 60 * 1000L); // 4 hours max safety timeout
             }
         } catch (Exception ignored) {

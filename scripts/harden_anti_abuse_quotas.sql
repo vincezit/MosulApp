@@ -1,4 +1,4 @@
--- StrengthOpti Anti-Abuse, Storage-Exhaustion & Rate-Quota Hardening Patch
+-- Mosul Anti-Abuse, Storage-Exhaustion & Rate-Quota Hardening Patch
 -- Run in one Supabase SQL Editor session AFTER scripts/harden_security_prelaunch.sql.
 -- Safe and idempotent to re-run. Closes oversized column payload vectors and
 -- enforces server-side per-account write quotas & rolling hourly rate limits.

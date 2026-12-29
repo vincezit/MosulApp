@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * STRENGTHOPTI HEADLESS AGENT CONTROL PLANE (DEV / TEST ONLY)
+ * MOSUL HEADLESS AGENT CONTROL PLANE (DEV / TEST ONLY)
  * ============================================================================
  * Exposes `window.__AGENT_BRIDGE__` so autonomous subagents can navigate,
  * play user personas, mutate workouts/programs/settings/community, and detect

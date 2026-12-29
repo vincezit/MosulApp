@@ -275,7 +275,7 @@ export function StorageRecoveryModal({ onClose, onDataRestored }) {
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dump, null, 2));
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", `strengthopti_emergency_recovery_${new Date().toISOString().split('T')[0]}.json`);
+            downloadAnchor.setAttribute("download", `mosul_emergency_recovery_${new Date().toISOString().split('T')[0]}.json`);
             document.body.appendChild(downloadAnchor);
             downloadAnchor.click();
             downloadAnchor.remove();
@@ -436,7 +436,7 @@ export function StorageRecoveryModal({ onClose, onDataRestored }) {
                                 <span>Tip: Prevent Browser Data Purges</span>
                             </div>
                             <p className="leading-relaxed text-slate-300">
-                                Mobile browsers (especially Safari iOS) may purge website storage after 7 days of inactivity. Installing StrengthOpti to your Home Screen protects your logs in a permanent app sandbox:
+                                Mobile browsers (especially Safari iOS) may purge website storage after 7 days of inactivity. Installing Mosul to your Home Screen protects your logs in a permanent app sandbox:
                             </p>
                             <ul className="list-disc pl-4 space-y-0.5 text-slate-400">
                                 <li><strong>iOS Safari:</strong> Tap Share <span className="font-bold">⬆</span> &gt; <span className="text-white font-bold">Add to Home Screen</span>.</li>

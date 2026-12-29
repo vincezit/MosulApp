@@ -101,7 +101,7 @@ function createExerciseLookup(exercisesMap) {
 /**
  * Flatten workoutHistory into normalized exercise log entries:
  *   { exerciseName, timestamp, type, sets }
- * Supports both flat exercise logs (StrengthOptiApp default) and nested session logs ({ exercises: [...] }).
+ * Supports both flat exercise logs (Mosul default) and nested session logs ({ exercises: [...] }).
  */
 function flattenWorkoutEntries(workoutHistory) {
     if (!Array.isArray(workoutHistory) || workoutHistory.length === 0) return [];

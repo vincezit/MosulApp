@@ -41,7 +41,7 @@ class BackgroundRunner {
     // 2. Start Native Android Foreground Service (keeps CPU & GPS alive in pocket)
     if (BackgroundTracking) {
       BackgroundTracking.start({
-        title: 'StrengthOpti Tracking Active',
+        title: 'Mosul Tracking Active',
         text: 'Recording route and pace in background...'
       }).catch((err) => {
         console.debug('[BackgroundRunner] Native tracking service unavailable:', err?.message || err);

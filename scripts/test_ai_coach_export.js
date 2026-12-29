@@ -197,7 +197,7 @@ test('4. Step 2 JSON prompt includes exact schema, rest_sec, integer reps rule, 
 
 test('5. Round-trip import: fenced LLM JSON parses, validates, and adapts via adaptProgramToInternal', () => {
     const llmReply = [
-        'Here is your finalized StrengthOpti program:',
+        'Here is your finalized Mosul program:',
         '```json',
         JSON.stringify({
             id: 'coach_hybrid_4d',

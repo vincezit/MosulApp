@@ -3561,7 +3561,7 @@ TIMESTAMP:     ${new Date().toISOString()}
             const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
             const link = document.createElement('a');
             link.href = url;
-            link.download = `strengthopti_${transfer ? 'transfer' : 'training'}_${new Date().toISOString().slice(0, 10)}.json`;
+            link.download = `mosul_${transfer ? 'transfer' : 'training'}_${new Date().toISOString().slice(0, 10)}.json`;
             document.body.appendChild(link);
             try {
                 link.click();
@@ -5427,7 +5427,7 @@ TIMESTAMP:     ${new Date().toISOString()}
                                     <button onClick={() => setView('history')} className={`p-2 rounded-full transition-colors ${view === 'history' ? 'bg-slate-800 text-blue-400' : 'text-slate-400 hover:text-white'}`}><Icons.Table /></button>
                                     <button aria-label="Settings" onClick={() => setView('settings')} className={`p-2 rounded-full transition-colors ${view === 'settings' ? 'bg-slate-800 text-blue-400' : 'text-slate-400 hover:text-white'}`}><Icons.Settings /></button>
                                 </div>
-                                <div className="font-bold text-xl tracking-tight bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">StrengthOpti</div>
+                                <div className="font-bold text-xl tracking-tight bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">Mosul</div>
                             </header>
                         )}
                     </div>

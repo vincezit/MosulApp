@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">StrengthOptiApp</string>
-    <string name="title_activity_main">StrengthOptiApp</string>
+    <string name="app_name">Mosul</string>
+    <string name="title_activity_main">Mosul</string>
     <string name="package_name">com.strengthopti.app</string>
     <string name="custom_url_scheme">com.strengthopti.app</string>
 </resources>

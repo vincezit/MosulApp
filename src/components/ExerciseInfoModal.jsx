@@ -345,7 +345,7 @@ export function ExerciseInfoModal({ exerciseName, customInstructions, video, sou
                 {/* Footer Tip */}
                 {!loading && !isEditing && (
                     <div className="p-4 bg-blue-600/5 text-center">
-                        <p className="text-[10px] text-blue-400/60 font-medium">StrengthOpti Engine • Public Domain Data</p>
+                        <p className="text-[10px] text-blue-400/60 font-medium">Mosul Engine • Public Domain Data</p>
                     </div>
                 )}
             </div>

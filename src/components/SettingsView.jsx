@@ -476,7 +476,7 @@ export function SettingsView({ logs, historicalLogs = [], program = {}, deleteLo
                     <div className="text-[10px] text-slate-400 font-mono space-y-2 whitespace-pre-wrap leading-relaxed max-h-48 overflow-y-auto p-4 bg-slate-950 rounded border border-slate-800">
                         {`MIT License
 
-Copyright (c) 2026 StrengthOptiApp
+Copyright (c) 2026 Mosul
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -608,7 +608,7 @@ This application will remain free and open forever.`}
                                 </div>
                                 <div>
                                     <h3 className="text-base font-black text-white uppercase tracking-tight">Privacy Policy, GDPR & Legal Terms</h3>
-                                    <p className="text-[11px] text-slate-400">StrengthOpti • Local-First Data Protection & Liability Waiver</p>
+                                    <p className="text-[11px] text-slate-400">Mosul • Local-First Data Protection & Liability Waiver</p>
                                 </div>
                             </div>
                             <button 
@@ -625,7 +625,7 @@ This application will remain free and open forever.`}
                                     <Icons.Alert size={14} /> Medical Disclaimer, PAR-Q+ & Emergency Notice
                                 </h4>
                                 <p className="text-red-200/90 leading-relaxed">
-                                    StrengthOpti is a mathematical workout tracking and progression estimation utility, <strong>not a medical device, physician, or certified coach</strong>. All MHE load suggestions, 1RM projections, RPE targets, and fatigue metrics are statistical approximations. Never lift weights or perform cardio intensities beyond your safe physical capability.
+                                    Mosul is a mathematical workout tracking and progression estimation utility, <strong>not a medical device, physician, or certified coach</strong>. All MHE load suggestions, 1RM projections, RPE targets, and fatigue metrics are statistical approximations. Never lift weights or perform cardio intensities beyond your safe physical capability.
                                 </p>
                                 <p className="text-red-300 font-bold">
                                     EMERGENCY STOP: Immediately stop exercising and call emergency services (911 / 112 / 999) if you experience chest pain, dizziness, fainting, unusual shortness of breath, or acute musculoskeletal trauma.
@@ -635,7 +635,7 @@ This application will remain free and open forever.`}
                             <div>
                                 <h4 className="font-bold text-white uppercase tracking-wider text-sm mb-2 text-blue-400">1. Local-First Data Architecture & Data Minimization (GDPR Art. 5)</h4>
                                 <p>
-                                    By default, StrengthOpti operates 100% offline on your device using local SQLite / IndexedDB. Your granular workout history (sets, reps, RPE, notes, bodyweight, biological sex, age, and raw GPS tracks) is stored locally on your hardware. Sensitive demographic attributes (exact age, biological sex, and raw bodyweight) are <strong>never</strong> broadcast to public leaderboards; only normalized scores (e.g., DOTS / relative strength ratios and XP) are used in optional community rankings.
+                                    By default, Mosul operates 100% offline on your device using local SQLite / IndexedDB. Your granular workout history (sets, reps, RPE, notes, bodyweight, biological sex, age, and raw GPS tracks) is stored locally on your hardware. Sensitive demographic attributes (exact age, biological sex, and raw bodyweight) are <strong>never</strong> broadcast to public leaderboards; only normalized scores (e.g., DOTS / relative strength ratios and XP) are used in optional community rankings.
                                 </p>
                             </div>
 
@@ -674,7 +674,7 @@ This application will remain free and open forever.`}
                                     <strong>"AS-IS" Warranty Disclaimer:</strong> TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING WITHOUT LIMITATION ANY IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY OF BIOMECHANICAL CALCULATIONS, OR NON-INFRINGEMENT.
                                 </p>
                                 <p>
-                                    <strong>Limitation of Liability & Hold Harmless:</strong> IN NO EVENT SHALL THE AUTHORS, DEVELOPERS, OR DISTRIBUTORS OF STRENGTHOPTI BE LIABLE FOR ANY PERSONAL INJURY, BODILY HARM, CARDIAC EVENT, PROPERTY DAMAGE, DATA LOSS, OR ANY INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF THE APPLICATION OR RELIANCE ON ITS ALGORITHMIC OUTPUTS. TOTAL CUMULATIVE LIABILITY SHALL NOT EXCEED ZERO DOLLARS ($0.00 USD) OR THE AMOUNT YOU PAID FOR THE SOFTWARE. If any provision of these terms is held unenforceable, the remaining provisions shall remain in full force and effect.
+                                    <strong>Limitation of Liability & Hold Harmless:</strong> IN NO EVENT SHALL THE AUTHORS, DEVELOPERS, OR DISTRIBUTORS OF MOSUL BE LIABLE FOR ANY PERSONAL INJURY, BODILY HARM, CARDIAC EVENT, PROPERTY DAMAGE, DATA LOSS, OR ANY INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF THE APPLICATION OR RELIANCE ON ITS ALGORITHMIC OUTPUTS. TOTAL CUMULATIVE LIABILITY SHALL NOT EXCEED ZERO DOLLARS ($0.00 USD) OR THE AMOUNT YOU PAID FOR THE SOFTWARE. If any provision of these terms is held unenforceable, the remaining provisions shall remain in full force and effect.
                                 </p>
                             </div>
                         </div>
@@ -753,7 +753,7 @@ This application will remain free and open forever.`}
                         </div>
 
                         <p className="text-[11px] text-slate-400 mb-3 leading-relaxed">
-                            Paste your raw StrengthOpti exported JSON backup text below. This bypasses mobile OS file system restrictions.
+                            Paste your raw Mosul exported JSON backup text below. This bypasses mobile OS file system restrictions.
                         </p>
 
                         <div className="flex justify-end mb-2">

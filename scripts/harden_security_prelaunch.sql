@@ -1,4 +1,4 @@
--- StrengthOpti database installation and upgrade. Run this entire file in one
+-- Mosul database installation and upgrade. Run this entire file in one
 -- Supabase SQL Editor session as the database owner. It builds fresh tables or
 -- upgrades existing ones. Any ambiguous binding, orphan or unknown access
 -- policy aborts the transaction so the operator can reconcile the records.

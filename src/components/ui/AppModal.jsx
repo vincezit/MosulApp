@@ -98,7 +98,7 @@ export function AppModal({
                             {title}
                         </h3>
                         <p className="text-xs text-slate-400 mt-1 font-mono uppercase tracking-wider">
-                            StrengthOpti Verification
+                            Mosul Verification
                         </p>
                     </div>
                 </div>

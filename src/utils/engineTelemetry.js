@@ -1,4 +1,4 @@
-// Telemetry & Event Logger for StrengthOptiApp Workout Engine
+// Telemetry & Event Logger for Mosul Workout Engine
 // Tracks 1eRM calculations, fatigue application, reactive recalculations,
 // user input auto-regulation, and learnable constant updates in real-time.
 

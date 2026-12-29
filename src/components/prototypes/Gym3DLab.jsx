@@ -686,7 +686,7 @@ export default function Gym3DLab({ onBack = null }) {
         filename = `Powerlifting_Belt_${(beltThickness * 1000).toFixed(0)}mm.glb`;
       } else {
         exportTarget = sceneRef.current;
-        filename = 'StrengthOpti_Full_Gym_Room.glb';
+        filename = 'Mosul_Full_Gym_Room.glb';
       }
 
       if (!exportTarget) throw new Error('Object not ready for export');

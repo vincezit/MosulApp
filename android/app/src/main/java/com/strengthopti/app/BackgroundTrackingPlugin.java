@@ -33,7 +33,7 @@ public class BackgroundTrackingPlugin extends Plugin {
 
             Intent serviceIntent = new Intent(getContext(), TrackingForegroundService.class);
             serviceIntent.setAction(TrackingForegroundService.ACTION_START);
-            String title = clampText(call.getString("title"), "StrengthOpti Workout Active", 80);
+            String title = clampText(call.getString("title"), "Mosul Workout Active", 80);
             String text = clampText(call.getString("text"), "Recording GPS route and pace in background...", 160);
             serviceIntent.putExtra("title", title);
             serviceIntent.putExtra("text", text);

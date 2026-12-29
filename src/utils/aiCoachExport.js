@@ -516,7 +516,7 @@ export const buildCoachSystemPrompt = (overviewText) => {
         '',
         'workflow (strict):',
         '- reply 1: do NOT output a full program or JSON. give a concise audit of my data below (progression/stalls, volume balance, rpe/fatigue trends, cardio interference if any), then ask scannable intake questions covering: goals & timeline, recovery (sleep hrs/quality, nutrition/caloric balance/protein, life stress), schedule/session cap, injuries/aches, lift preferences & available equipment.',
-        '- reply 2: using my intake answers, present a complete proposed training program (make & disclose reasonable assumptions for minor gaps—do not stall with extra question rounds). end by offering tweaks AND explicitly asking: "want to import this into StrengthOpti? if so, paste the Step 2 JSON formatting prompt."',
+        '- reply 2: using my intake answers, present a complete proposed training program (make & disclose reasonable assumptions for minor gaps—do not stall with extra question rounds). end by offering tweaks AND explicitly asking: "want to import this into Mosul? if so, paste the Step 2 JSON formatting prompt."',
         '- reply 3+ (if tweaks requested): present the revised program and repeat that mandatory export offer.',
         '- json_rule: NEVER output JSON before receiving the Step 2 formatting prompt. once received, serialize the agreed program strictly per its schema.',
         '',
@@ -545,7 +545,7 @@ export const buildProgramJsonPrompt = ({ recentExercises = [], maxExerciseHints 
     }
 
     const prompt = [
-        'yes, export our finalized plan as importable StrengthOpti JSON.',
+        'yes, export our finalized plan as importable Mosul JSON.',
         'rules: output ONLY raw valid JSON (no prose). do NOT use a setScheme array; use sets(int), reps(string), rpe(string), and optional rest_sec(int seconds, 10-900, for timer-based fatigue). for reps use integers—not hyphen ranges like "8-12" (put progression ranges in note); for varying sets use comma-separated strings matching sets count (e.g. "sets":4,"reps":"1,3,3,3","rpe":"8,8.5,8.5,8.5"). include rest days with "exercises":[].',
         'valid type: "strength"|"run"|"cardio". valid group: "lower_squat"|"lower_hinge"|"upper_push"|"upper_pull"|"upper_isolation"|"lower_isolation"|"core"|"cardio"|"systemic".',
         `prefer these exact exercise names when matching (so 1RM/fatigue tracking links cleanly): ${mergedNames.join(', ')}`,
@@ -619,7 +619,7 @@ export const extractJsonFromText = (rawText) => {
 };
 
 /**
- * Validates a chatbot-generated StrengthOpti Program JSON and adapts it via adaptProgramToInternal.
+ * Validates a chatbot-generated Mosul Program JSON and adapts it via adaptProgramToInternal.
  */
 export const validateAndParseProgramJson = (rawText, user1RM = null) => {
     const errors = [];

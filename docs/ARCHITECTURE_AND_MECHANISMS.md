@@ -1,12 +1,12 @@
-# StrengthOpti: Architecture, Mathematical Models & Engineering Specification
+# Mosul: Architecture, Mathematical Models & Engineering Specification
 
-This document specifies the mathematical models, physiological kinetics, 3D rendering pipeline, geospatial privacy algorithms, zero-trust database controls, and local-first storage architecture powering **StrengthOpti**. All equations are presented in both clean monospace text and standard LaTeX math, with worked numerical traces verified directly against the production codebase.
+This document specifies the mathematical models, physiological kinetics, 3D rendering pipeline, geospatial privacy algorithms, zero-trust database controls, and local-first storage architecture powering **Mosul**. All equations are presented in both clean monospace text and standard LaTeX math, with worked numerical traces verified directly against the production codebase.
 
 ---
 
 ## 1. System Overview
 
-StrengthOpti is a **local-first, deterministic hybrid strength & endurance platform** running natively on Android/iOS (Capacitor) and in the browser (React 19 + Vite PWA). Every training solver, biological fatigue model, 3D WebGL morphing pass, GPS filter, and AI context compiler executes **100% on-device** with zero mandatory network dependency. Optional social discovery, leaderboards, community routes, and peer-calibrated exercises cross a **zero-trust Supabase/PostgreSQL boundary** where raw logs, notes, and home coordinates never leave the client.
+Mosul is a **local-first, deterministic hybrid strength & endurance platform** running natively on Android/iOS (Capacitor) and in the browser (React 19 + Vite PWA). Every training solver, biological fatigue model, 3D WebGL morphing pass, GPS filter, and AI context compiler executes **100% on-device** with zero mandatory network dependency. Optional social discovery, leaderboards, community routes, and peer-calibrated exercises cross a **zero-trust Supabase/PostgreSQL boundary** where raw logs, notes, and home coordinates never leave the client.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐

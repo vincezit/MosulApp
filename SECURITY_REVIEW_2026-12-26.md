@@ -1,4 +1,4 @@
-# StrengthOpti security review
+# Mosul security review
 
 26 December 2026 · Independent review of the working tree at `443f192`, including local changes and untracked security files
 

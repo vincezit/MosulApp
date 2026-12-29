@@ -279,7 +279,7 @@ export function AICoachSection({
                                 {copiedStep === 2 ? '✓ Copied Step 2 JSON Prompt!' : '2. Copy JSON Export Prompt (Follow-Up)'}
                             </div>
                             <div className={`text-[10px] mt-0.5 ${copiedStep === 2 ? 'text-black/80' : 'text-slate-400'}`}>
-                                Paste once your plan is finalized — gives the exact StrengthOpti JSON schema (~{step2Tokens} tokens)
+                                Paste once your plan is finalized — gives the exact Mosul JSON schema (~{step2Tokens} tokens)
                             </div>
                         </div>
                         {copiedStep === 2 ? <Icons.Check size={16} /> : <Icons.Copy size={16} />}

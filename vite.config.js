@@ -42,8 +42,8 @@ export default defineConfig(({ command }) => ({
       injectRegister: false,
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
       manifest: {
-        name: 'StrengthOpti',
-        short_name: 'StrengthOpti',
+        name: 'Mosul',
+        short_name: 'Mosul',
         description: 'Advanced Training Optimization App',
         theme_color: '#000000',
         background_color: '#000000',

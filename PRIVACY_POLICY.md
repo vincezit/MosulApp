@@ -1,14 +1,14 @@
-# Privacy Policy & Health Disclaimer for StrengthOpti
+# Privacy Policy & Health Disclaimer for Mosul
 
 **Last Updated:** December 27, 2026
 
-StrengthOpti ("we", "our", or "the App") is an independent, free, and open-source fitness optimization application. We are deeply committed to protecting your privacy and ensuring you have complete transparency and control over your personal training data.
+Mosul ("we", "our", or "the App") is an independent, free, and open-source fitness optimization application. We are deeply committed to protecting your privacy and ensuring you have complete transparency and control over your personal training data.
 
 ---
 
 ## 1. Core Privacy Philosophy: Local-First
 
-Unlike conventional fitness apps that collect your workout data on remote corporate servers for advertising or monetization, **StrengthOpti is built on a Local-First architecture**.
+Unlike conventional fitness apps that collect your workout data on remote corporate servers for advertising or monetization, **Mosul is built on a Local-First architecture**.
 
 * **Your workout logs, exercise notes, set-by-set reps, weight, and RPE are stored directly on your personal device** in SQLite on Android or IndexedDB in a web browser. Android uses the system Keystore to protect account credentials and session tokens. The training database relies on device protections. Web credentials use browser storage.
 * We do **not** sell, rent, monetize, or share your personal data with data brokers or advertising networks.
@@ -77,7 +77,7 @@ Network services receive your IP address when your device contacts them. These s
 > [!IMPORTANT]
 > **PLEASE READ CAREFULLY BEFORE USING THIS APPLICATION:**
 > 
-> * **Not Medical Advice:** StrengthOpti is an algorithmic training optimization and workout tracking tool. The suggestions, fatigue models, weight recommendations, and estimated 1-Rep Max calculations provided by the App do **not** constitute medical advice, physical therapy, diagnosis, or treatment.
+> * **Not Medical Advice:** Mosul is an algorithmic training optimization and workout tracking tool. The suggestions, fatigue models, weight recommendations, and estimated 1-Rep Max calculations provided by the App do **not** constitute medical advice, physical therapy, diagnosis, or treatment.
 > * **Consult a Physician:** Always consult with a qualified healthcare professional or physician before starting any new exercise, resistance training, running, or high-intensity athletic program.
 > * **Assumption of Risk:** Heavy resistance training and intense physical exercise carry inherent risks of injury. You acknowledge and agree that your participation in any physical activity guided or tracked by the App is entirely voluntary, and you assume all risks of injury, illness, or damage.
 
@@ -89,9 +89,9 @@ The App is not directed toward children under 16 years of age (or the applicable
 ---
 
 ## 7. Open Source & License
-StrengthOpti is distributed under the open-source **MIT License**. The application is provided "as is", without warranty of any kind.
+Mosul is distributed under the open-source **MIT License**. The application is provided "as is", without warranty of any kind.
 
 ---
 
 ## 8. Contact
-For questions, privacy inquiries, or data requests regarding StrengthOpti, please open an issue or discussion on the official project repository or contact the project maintainer.
+For questions, privacy inquiries, or data requests regarding Mosul, please open an issue or discussion on the official project repository or contact the project maintainer.

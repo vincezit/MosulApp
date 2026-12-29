@@ -1,6 +1,6 @@
 # SQL Database Structure & Data Flow
 
-This document visualizes the database schema and how data flows through the StrengthOptiApp.
+This document visualizes the database schema and how data flows through the Mosul.
 
 ## Database Schema (ERD)
 

@@ -1,5 +1,5 @@
 /**
- * MosulApp — Interactive 7-Step User & Feature Tour
+ * Mosul — Interactive 7-Step User & Feature Tour
  * Strict CSP Compliant: Zero inline scripts/styles, zero eval, zero innerHTML.
  * Drives the embedded ./index.html?demo=1 iframe via same-origin postMessage.
  */
@@ -57,7 +57,7 @@
       features: [
         {
           title: 'Set 1 Calibrates Your Day',
-          body: 'Feeling unusually strong or tired today? Once you log Set 1, MosulApp measures how that weight felt at your chosen RPE and immediately updates your working target for Sets 2–4.'
+          body: 'Feeling unusually strong or tired today? Once you log Set 1, Mosul measures how that weight felt at your chosen RPE and immediately updates your working target for Sets 2–4.'
         },
         {
           title: 'Your Rest Timer Adjusts Set 2',
@@ -83,7 +83,7 @@
       categoryTag: 'HYBRID STRENGTH + RUNNING',
       view: 'dashboard',
       intro:
-        'MosulApp is a full hybrid strength and endurance tracker—not just a lifting log. Track outdoor runs with live GPS telemetry, race virtual Ghost Pacers, and share routes without ever exposing your home.',
+        'Mosul is a full hybrid strength and endurance tracker—not just a lifting log. Track outdoor runs with live GPS telemetry, race virtual Ghost Pacers, and share routes without ever exposing your home.',
       tryLive:
         'Tap the > arrow on the Program Day header in the phone on the left twice to jump straight to Day 3 ("Aerobic Threshold Run" — 6.0 km Tempo Run), or open Program to browse hybrid splits.',
       whereTitle: 'Where to Find Running & GPS Features',
@@ -117,7 +117,7 @@
       features: [
         {
           title: 'Automatic 250 m Home Privacy Zone',
-          body: 'Whenever you publish a route to the community board, MosulApp automatically trims ~250 meters (randomized 200–400 m) off your start and finish—even if your loop passes back near home.'
+          body: 'Whenever you publish a route to the community board, Mosul automatically trims ~250 meters (randomized 200–400 m) off your start and finish—even if your loop passes back near home.'
         },
         {
           title: 'Race Local Course Records',
@@ -172,7 +172,7 @@
         },
         {
           title: '21-Muscle Granularity',
-          body: 'Instead of one generic "tired" score, MosulApp tracks 21 muscles individually. Smoked calves or triceps never unnecessarily reduce your fresh chest or lat targets.'
+          body: 'Instead of one generic "tired" score, Mosul tracks 21 muscles individually. Smoked calves or triceps never unnecessarily reduce your fresh chest or lat targets.'
         }
       ],
       tipTitle: 'Quick Tip — Reading the Colors',
@@ -300,7 +300,7 @@
         },
         {
           badge: 'Peak / Taper Date',
-          desc: 'Set an upcoming powerlifting meet or race date—within 14 days out, MosulApp automatically tapers volume so you peak fresh.'
+          desc: 'Set an upcoming powerlifting meet or race date—within 14 days out, Mosul automatically tapers volume so you peak fresh.'
         },
         {
           badge: 'AI Coach Export',
@@ -308,11 +308,11 @@
         }
       ],
       tableTitle: 'AI Coach 3-Step Workflow',
-      tableHeaders: ['Step', 'Action in MosulApp', 'Result'],
+      tableHeaders: ['Step', 'Action in Mosul', 'Result'],
       tableRows: [
         ['1. Export Summary', 'Tap Export in AI Coach (demographics like age/weight stay hidden by default)', 'Copies a clean, token-friendly prompt of your recent lifts & goals'],
         ['2. Ask Any AI', 'Paste into ChatGPT, Claude, or Gemini and ask for a custom 4–8 week block', 'The AI returns a structured JSON program tailored to your weak points'],
-        ['3. One-Tap Import', 'Paste the JSON back into MosulApp’s Import box and apply', 'Validates every day & exercise safely and loads straight into Home']
+        ['3. One-Tap Import', 'Paste the JSON back into Mosul’s Import box and apply', 'Validates every day & exercise safely and loads straight into Home']
       ],
       featuresTitle: 'Smart Periodization Built In',
       features: [
@@ -333,7 +333,7 @@
       categoryTag: 'LOCAL-FIRST & PORTABLE BACKUPS',
       view: 'settings',
       intro:
-        'Your training data belongs to you. MosulApp runs local-first on your device with no forced sign-ups, plus password-protected encrypted transfers and one-tap full erasure.',
+        'Your training data belongs to you. Mosul runs local-first on your device with no forced sign-ups, plus password-protected encrypted transfers and one-tap full erasure.',
       tryLive:
         'Scroll through Settings on the left — check your unit & rest preferences, Peak Date picker, AI Coach Export, JSON Backup, Encrypted Account Transfer, and Delete Account controls.',
       whereTitle: 'Key Controls in Settings',
