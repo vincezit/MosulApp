@@ -15,6 +15,7 @@ try {
     page.on('pageerror', e => { console.error(e); errors.push(e.message); });
     await page.setRequestInterception(true);
     page.on('request', req => {
+        if (/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(req.url())) errors.push('External font request');
         if (req.url().includes('supabase.co')) errors.push('Unexpected cloud request');
         if (/^https?:/.test(req.url()) && !req.url().startsWith(base)) req.abort();
         else req.continue();
@@ -92,6 +93,17 @@ try {
         await indexedDB.databases(), (await navigator.serviceWorker.getRegistrations()).length
     ]), ['existing', 'existing', [], 0]);
     await page.setViewport({ width: 390, height: 844 });
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    const hint = await page.evaluate(() => {
+        const el = document.querySelector('.mobile-hint');
+        const rect = el.getBoundingClientRect();
+        return {
+            visible: rect.height > 0 && rect.top >= 0 && rect.bottom <= innerHeight,
+            aboveDemo: rect.bottom <= document.querySelector('.app-iframe').getBoundingClientRect().top,
+            current: el.innerText === document.querySelector('.try-live-text').textContent
+        };
+    });
+    assert.deepEqual(hint, { visible: true, aboveDemo: true, current: true });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth ? [] :
         [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > innerWidth)
             .map(el => el.className).slice(0, 10));

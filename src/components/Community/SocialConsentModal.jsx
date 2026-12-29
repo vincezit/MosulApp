@@ -11,7 +11,7 @@ export function SocialConsentModal({ onGrant, onDecline }) {
                     <div className="w-20 h-20 bg-white/10 text-white rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm relative z-10 shadow-lg border border-white/20">
                         <Icons.GlobeLock size={40} />
                     </div>
-                    <h3 className="text-2xl font-black text-white uppercase tracking-tight relative z-10">Titan Community</h3>
+                    <h3 className="text-2xl font-black text-white uppercase tracking-tight relative z-10">Mosul Community</h3>
                     <p className="text-blue-200 mt-2 text-sm font-medium relative z-10">Secure Community Cloud Sync</p>
                 </div>
 

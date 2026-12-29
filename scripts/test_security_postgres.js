@@ -56,6 +56,15 @@ async function createDatabase() {
 
 async function run() {
     await db.exec(sql);
+    const check = await readFile(new URL('./check_mosul_deployment.sql', import.meta.url), 'utf8');
+    const baseline = await rows(check);
+    assert.equal(baseline.length, 11);
+    assert.deepEqual(baseline.filter(r => r.status === 'REVIEW'), []);
+    assert.deepEqual(baseline.filter(r => r.status === 'PUBLIC BY DESIGN').map(r => r.object_name),
+        ['community_exercises', 'community_routes', 'route_efforts']);
+    await db.exec('BEGIN; ALTER TABLE public.profiles DISABLE ROW LEVEL SECURITY');
+    assert.deepEqual((await rows(check)).filter(r => r.status === 'REVIEW').map(r => r.object_name), ['profiles']);
+    await db.exec('ROLLBACK');
     const publications = await rows("SELECT tablename FROM pg_publication_tables WHERE pubname='supabase_realtime'");
     assert.deepEqual(publications, [{ tablename: 'friend_requests' }]);
     assert.deepEqual(await rows(`SELECT count(*)::int AS n FROM pg_tables WHERE schemaname = 'public'

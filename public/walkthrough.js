@@ -25,7 +25,7 @@
       intro:
         'Your Home screen is built for fast, distraction-free logging at the gym. Every set you complete automatically calibrates your session strength and dials in the smartest weight for your next set.',
       tryLive:
-        'On the phone on the left, open Bench Press Set 1, enter a weight, reps, and RPE (for example 115 kg × 5 @ RPE 8), and tap Done — watch Set 2 recalculate its recommended weight automatically!',
+        'Open Bench Press and log 115 kg × 5 at RPE 8 for Set 1. Tap Done to see the new suggestion for Set 2.',
       whereTitle: 'Where Everything Lives on Home',
       whereItems: [
         {
@@ -85,7 +85,7 @@
       intro:
         'Mosul is a full hybrid strength and endurance tracker—not just a lifting log. Track outdoor runs with live GPS telemetry, race virtual Ghost Pacers, and share routes without ever exposing your home.',
       tryLive:
-        'Tap the > arrow on the Program Day header in the phone on the left twice to jump straight to Day 3 ("Aerobic Threshold Run" — 6.0 km Tempo Run), or open Program to browse hybrid splits.',
+        'Use the day arrows on Home to find Aerobic Threshold Run, or open Program to browse hybrid splits.',
       whereTitle: 'Where to Find Running & GPS Features',
       whereItems: [
         {
@@ -110,14 +110,14 @@
       tableRows: [
         ['Live GPS Tracking', 'Logs real-time pace, distance, elapsed time, and elevation gain', 'Gives accurate cardio training load alongside lifting'],
         ['Ghost Pacer', 'Races you against the Course Record or your own previous best', 'Shows live gap and warns you if you drift off-route'],
-        ['250 m Privacy Trim', 'Automatically clips ~250 m around your start & finish before upload', 'Protects your home street & regular starting spot'],
+        ['Endpoint trimming', 'Removes 200–400 m around each endpoint before publication', 'The remaining route may still reveal places you visit'],
         ['Unified Fatigue', 'Feeds run distance & effort into your lower-body recovery score', 'Stops heavy squats from sneaking up on tired legs']
       ],
       featuresTitle: 'Privacy-First Route Sharing',
       features: [
         {
-          title: 'Automatic 250 m Home Privacy Zone',
-          body: 'Whenever you publish a route to the community board, Mosul automatically trims ~250 meters (randomized 200–400 m) off your start and finish—even if your loop passes back near home.'
+          title: 'How route trimming works',
+          body: 'Mosul removes points within a randomized 200–400 m radius around each endpoint, including points where a loop returns to that area. The remaining route is public.'
         },
         {
           title: 'Race Local Course Records',
@@ -137,7 +137,7 @@
       intro:
         'Open Stats to see how ready your body is to train today, track your 1RM strength progress over time, and inspect an interactive front-and-back heatmap of every muscle group.',
       tryLive:
-        'Scroll through the Stats tab on the left — tap between Anterior (front) and Posterior (back) on the Muscle Fatigue Map, and inspect your Readiness Score and 1RM trend charts.',
+        'Scroll through the Stats tab — tap between Anterior (front) and Posterior (back) on the Muscle Fatigue Map, and inspect your Readiness Score and 1RM trend charts.',
       whereTitle: 'What You Can Inspect in Stats',
       whereItems: [
         {
@@ -188,7 +188,7 @@
       intro:
         'Welcome to your interactive 3D training space. Your avatar’s build and every plate loaded onto your gym equipment are driven directly by your real logged workouts—never fake numbers.',
       tryLive:
-        'Drag to orbit around the 3D Gym on the left! Zoom in on the barbell stations to see plates matched to the demo lifter’s verified maxes, or tap the avatar/appearance controls.',
+        'Drag to orbit around the 3D Gym! Zoom in on the barbell stations to see plates matched to the demo lifter’s verified maxes, or tap the avatar/appearance controls.',
       whereTitle: 'Inside the 3D Gym Tab',
       whereItems: [
         {
@@ -258,12 +258,12 @@
         }
       ],
       tableTitle: 'Social Features & Privacy Rules',
-      tableHeaders: ['Feature', 'How It Works', 'Privacy Guarantee'],
+      tableHeaders: ['Feature', 'How It Works', 'Sharing details'],
       tableRows: [
         ['XP & 180+ Ranks', 'Earn XP from workouts, hard sets & runs; evolve from Bronze to Diamond tiers', 'You choose if and when to enable cloud social sync'],
         ['Monthly Raid Boss', 'Every logged workout deals damage alongside the community to defeat monthly bosses', 'Shares progress points only—never your personal notes or raw logs'],
-        ['Mutual Friends', 'Share your public ID or send a request; only the receiver can accept', 'Strangers stay labeled "Anonymous Lifter" until both sides accept'],
-        ['Gym Clans', 'Check into your physical gym inside Social → Gym', 'Your gym affiliation is visible ONLY to other opted-in members of that exact gym'],
+        ['Mutual Friends', 'Send a request using a public ID', 'The recipient sees your name while the request is pending. Friends see your avatar, physique, lifts and relative strength.'],
+        ['Gym Clans', 'Enable gym visibility in Social', 'Members can search your name. Only visible members of the same gym see your gym affiliation.'],
         ['Exercise Jury', 'Community votes verify muscle targets & difficulty for new exercises', 'Requires 3-peer consensus so no single user can skew the library']
       ],
       featuresTitle: 'Compete Safely on Your Terms',
@@ -273,8 +273,8 @@
           body: 'Consistent lifting and running level up your badge across Bronze, Silver, Gold, Platinum, and Diamond prestige tiers while grouping you into monthly competitive Leagues.'
         },
         {
-          title: 'Zero Unwanted Exposure',
-          body: 'On public boards, strangers only see "Anonymous Lifter." Your display name, stats, and 3D gym only open up to people you mutually accept as friends—or fellow members who opted into the same Gym Clan.'
+          title: 'What other members see',
+          body: 'Members can see your public ID, level, scores and rank. Your name normally appears as Anonymous Lifter unless you are friends, send them a request or enable gym visibility.'
         }
       ]
     },
@@ -287,7 +287,7 @@
       intro:
         'Follow battle-tested Strength, Hypertrophy, Calisthenics, Kettlebell, or Hybrid templates—customize every day, schedule a meet or race Taper, or collaborate with any AI assistant.',
       tryLive:
-        'Explore the Program tab on the left — check the 4-day Hybrid split, adjust target sets, reps, or RPE on any exercise, or open the template browser.',
+        'Explore the Program tab — check the 4-day Hybrid split, adjust target sets, reps, or RPE on any exercise, or open the template browser.',
       whereTitle: 'What You Can Do in Program',
       whereItems: [
         {
@@ -335,7 +335,7 @@
       intro:
         'Your training data belongs to you. Mosul runs local-first on your device with no forced sign-ups, plus password-protected encrypted transfers and one-tap full erasure.',
       tryLive:
-        'Scroll through Settings on the left — check your unit & rest preferences, Peak Date picker, AI Coach Export, JSON Backup, Encrypted Account Transfer, and Delete Account controls.',
+        'Scroll through Settings — check your unit & rest preferences, Peak Date picker, AI Coach Export, JSON Backup, Encrypted Account Transfer, and Delete Account controls.',
       whereTitle: 'Key Controls in Settings',
       whereItems: [
         {
@@ -372,7 +372,7 @@
         },
         {
           title: 'Zero Lock-In',
-          body: 'Export your workouts as standard JSON anytime, transfer your encrypted identity between devices with a passphrase, or wipe everything in one tap.'
+          body: 'Export your workouts as standard JSON anytime, transfer your encrypted identity between devices with a passphrase, or request cloud deletion and wipe local data after confirmation.'
         }
       ],
       tipTitle: 'Ready to Train?',
@@ -466,7 +466,7 @@
     // Highlighted Try It Live Box
     const tryBox = el('div', 'try-live-box');
     const tryTop = el('div', 'try-live-top');
-    tryTop.appendChild(el('span', 'try-live-tag', 'Try It Live ←'));
+    tryTop.appendChild(el('span', 'try-live-tag', 'Try It Live'));
 
     const viewName = VIEW_LABELS[stepObj.view] || stepObj.view;
     const jumpBtn = el('button', 'try-live-jump', 'Show ' + viewName + ' Tab');
@@ -557,6 +557,7 @@
 
     els.stepBadge.textContent = 'Step ' + stepObj.step + ' / ' + total;
     els.stepTitle.textContent = stepObj.shortName;
+    document.querySelector('.mobile-hint').textContent = stepObj.tryLive;
     els.footerHint.textContent =
       'Step ' + stepObj.step + ' of ' + total + ' • ' + (VIEW_LABELS[stepObj.view] || stepObj.view);
 

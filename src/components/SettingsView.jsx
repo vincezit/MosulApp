@@ -635,14 +635,14 @@ This application will remain free and open forever.`}
                             <div>
                                 <h4 className="font-bold text-white uppercase tracking-wider text-sm mb-2 text-blue-400">1. Local-First Data Architecture & Data Minimization (GDPR Art. 5)</h4>
                                 <p>
-                                    By default, Mosul operates 100% offline on your device using local SQLite / IndexedDB. Your granular workout history (sets, reps, RPE, notes, bodyweight, biological sex, age, and raw GPS tracks) is stored locally on your hardware. Sensitive demographic attributes (exact age, biological sex, and raw bodyweight) are <strong>never</strong> broadcast to public leaderboards; only normalized scores (e.g., DOTS / relative strength ratios and XP) are used in optional community rankings.
+                                    Mosul stores training data on your device in SQLite or IndexedDB. You can log workouts offline. Online features such as maps can contact external services even with Community off. Your granular workout history (sets, reps, RPE, notes, bodyweight, biological sex, age, and raw GPS tracks) is stored locally on your hardware. Sensitive demographic attributes (exact age, biological sex, and raw bodyweight) are <strong>never</strong> broadcast to public leaderboards; members see your public ID, level, scores and rank. Friends can infer approximate bodyweight from lifts and relative strength.
                                 </p>
                             </div>
 
                             <div>
                                 <h4 className="font-bold text-white uppercase tracking-wider text-sm mb-2 text-blue-400">2. Lawful Basis & Explicit Consent (GDPR Art. 6 & Art. 7)</h4>
                                 <p>
-                                    Cloud synchronization for the Titan Community (leaderboards, gym clans, friend rivalries, and community exercise/route sharing) is <strong>strictly opt-in</strong> based on your explicit consent (GDPR Art. 6(1)(a)). You may withdraw your consent at any time in <strong>Settings &rarr; Community &amp; Social Arena</strong>. Withdrawing consent stops new community sync and requests account deletion. If confirmation fails, keep the app installed and retry in Settings.
+                                    Cloud synchronization for Mosul Community (leaderboards, gym clans, friend rivalries, and community exercise/route sharing) is <strong>strictly opt-in</strong> based on your explicit consent (GDPR Art. 6(1)(a)). You may withdraw your consent at any time in <strong>Settings &rarr; Community &amp; Social Arena</strong>. Withdrawing consent stops new community sync and requests account deletion. If confirmation fails, keep the app installed and retry in Settings.
                                 </p>
                             </div>
 

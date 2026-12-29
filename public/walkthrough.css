@@ -931,7 +931,19 @@ button {
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 
+.mobile-hint { display: none; }
+
 @media (max-width: 1120px) {
+  .mobile-hint {
+    display: block;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: #cbd5e1;
+  }
+
+  .try-live-box .try-live-text { display: none; }
+
   .workspace {
     grid-template-columns: minmax(0, 1fr);
   }

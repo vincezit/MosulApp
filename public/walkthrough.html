@@ -3,27 +3,25 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MosulApp — Interactive User &amp; Feature Walkthrough</title>
+  <title>Mosul — Interactive User &amp; Feature Walkthrough</title>
   <link rel="icon" type="image/png" href="./pwa-192x192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./fonts/fonts.css" />
   <link rel="stylesheet" href="./walkthrough.css" />
 </head>
 
 <body>
   <header class="topbar" role="banner">
     <div class="topbar-brand">
-      <img src="./pwa-192x192.png" alt="MosulApp icon" class="brand-logo" width="38" height="38" />
+      <img src="./pwa-192x192.png" alt="Mosul icon" class="brand-logo" width="38" height="38" />
       <div class="brand-copy">
         <div class="brand-title-row">
-          <span class="brand-name">MosulApp</span>
+          <span class="brand-name">Mosul</span>
           <span class="brand-pill">INTERACTIVE FEATURE TOUR</span>
         </div>
-        <p class="brand-subtitle">Explore the real app live on the left • Safe demo mode (?demo=1)</p>
+        <p class="brand-subtitle">Explore Mosul with temporary sample data</p>
       </div>
     </div>
 
@@ -55,8 +53,8 @@
   </header>
 
   <main class="workspace">
-    <!-- LEFT COLUMN: Live Embedded MosulApp inside Phone Frame -->
-    <section class="phone-column" aria-label="Live Embedded MosulApp Preview">
+    <!-- LEFT COLUMN: Live Embedded Mosul inside Phone Frame -->
+    <section class="phone-column" aria-label="Live Embedded Mosul Preview">
       <div class="phone-toolbar">
         <div class="toolbar-top-row">
           <div class="sandbox-status">
@@ -80,6 +78,7 @@
         </nav>
       </div>
 
+      <p class="mobile-hint" aria-live="polite"></p>
       <div class="phone-bezel">
         <div class="phone-hardware-top" aria-hidden="true">
           <div class="phone-island">
@@ -92,7 +91,7 @@
           <iframe
             id="live-app-frame"
             src="./index.html?demo=1"
-            title="Live MosulApp Interactive Preview"
+            title="Live Mosul Interactive Preview"
             class="app-iframe"
           ></iframe>
         </div>

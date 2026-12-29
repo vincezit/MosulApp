@@ -19,7 +19,7 @@ Unlike conventional fitness apps that collect your workout data on remote corpor
 ## 2. Information We Process
 
 ### A. Local training data
-The app stores the following information on your device. You can include it in a backup or copy selected details using AI Coach.
+Mosul also keeps a rolling recovery copy of up to 200 recent log entries and selected settings in local storage when space permits. Clearing app or site data can erase both copies. Export a separate backup to protect against device loss. The app stores the following information on your device. You can include it in a backup or copy selected details using AI Coach.
 * Detailed workout history (exercises performed, sets, reps, weight, RPE, rest intervals, and personal notes).
 * Target weights, fatigue indicators, and local recovery state.
 * Local training program schedules and preferences.
@@ -57,7 +57,7 @@ Network services receive your IP address when your device contacts them. These s
 5. **YouTube Privacy-Enhanced Mode (youtube-nocookie.com):**
    * *Purpose:* Embedded video player for exercise form demonstrations. Loading videos may be subject to Google/YouTube's privacy practices.
 
-6. **Google Fonts** supplies web fonts when the page loads.
+The app and walkthrough serve their fonts locally.
 
 ---
 
