@@ -1,6 +1,6 @@
 # Privacy Policy & Health Disclaimer for Mosul
 
-**Last Updated:** December 27, 2026
+**Last Updated:** December 29, 2026
 
 Mosul ("we", "our", or "the App") is an independent, free, and open-source fitness optimization application. We are deeply committed to protecting your privacy and ensuring you have complete transparency and control over your personal training data.
 
@@ -25,12 +25,14 @@ Mosul also keeps a rolling recovery copy of up to 200 recent log entries and sel
 * Local training program schedules and preferences.
 
 ### B. Data Synced to the Cloud (Only If Community / Social is Enabled)
-Community sync is optional. When you enable it, Supabase stores your account, public ID, display name, game statistics, rankings, friend requests, and shared avatar information. Access is limited using database policies and functions.
+Community is optional. Requesting access creates a Supabase account and a minimal profile. The organizer reviews your public ID, request time and membership status. To help them recognize you, send them your public ID privately. The app checks your status while open. You can withdraw and request account deletion in Settings at any stage.
+
+After approval, Mosul syncs your display name, game statistics, rankings, friend requests and shared avatar information. Rejection or suspension blocks further community access. Previously stored data remains until removed. Existing accounts keep their records while awaiting review.
 
 * Members can see your public ID, level, scores and ranking. Your name is shown to friends and people you send a friend request to.
 * Accepted friends can also see your avatar, physique, training statistics, lift estimates and relative strength. Combining lift and strength data can reveal approximate bodyweight.
 * Enabling gym visibility makes your name searchable by members. Your gym name and identifier are shown to visible members of the same gym. A removal may remain pending until the server confirms the change.
-* Routes, efforts, and exercise submissions you publish are public and can include a public ID. Others can save copies. Route trimming reduces location exposure, but the remaining path and any name or city you enter can still reveal places you visit.
+* Approved members can see your published routes, efforts and exercise submissions, including associated public IDs. Others can save copies. Previously public contributions may already have been copied. Route trimming reduces location exposure, but the remaining path and any name or city you enter can still reveal places you visit.
 
 ### C. Device Permissions Used
 * **Location (GPS):** When using the Run Tracker or searching for nearby gym facilities, the App requests device location permissions via `@capacitor/geolocation`.

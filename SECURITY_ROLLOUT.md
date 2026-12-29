@@ -1,5 +1,26 @@
 # Mosul security rollout
 
+## Community approval
+
+29 December 2026
+
+1. Follow the backup and staging steps below. Run the entire updated [migration](scripts/harden_security_prelaunch.sql) as project owner. It adds manual review for all real accounts, including yours. Existing profiles, relationships and workout records are preserved. Reruns preserve decisions. Older clients will lose community access until approved and cannot show the waiting screen.
+2. Run the [read-only diagnostic](scripts/check_mosul_deployment.sql). Expect 13 MATCH rows. On staging, verify a pending account cannot sync, approve it and confirm sync resumes. Suspend it and confirm access stops. Check deletion for a pending test account. The diagnostic only checks metadata.
+3. Deploy the matching web client and distribute the updated Android build. Coordinate with your friends before switching production. Without the migration, this client cannot confirm membership. The previous database still has its original access rules.
+4. Open Social. Have each friend send the full public ID from their waiting screen through a channel where you already know them. Never request recovery keys, tokens or backups.
+5. In Supabase Table Editor open **public.community_memberships**. Filter **pubkey** by the exact ID. Edit only **status** and save. Approve your own ID the same way. Leave unfamiliar IDs pending. The app checks each minute while visible, on focus, on reconnect and on **Check status**.
+
+| Status | Effect |
+| --- | --- |
+| pending | Awaiting review |
+| approved | Community access and automatic sync enabled while opted in |
+| rejected | Request declined until an administrator changes the decision |
+| suspended | Access revoked until an administrator restores it |
+
+Status changes do not erase data or retract downloaded copies. Members can withdraw and request account deletion in Settings in every state. Deletion removes the membership row. New identities always require approval. This gate controls Social access. It does not prevent anonymous Auth registrations or pending requests.
+
+## Previous release
+
 27 December 2026
 
 The [December review](SECURITY_REVIEW_2026-12-26.md) describes the earlier working tree. This release pairs a database migration with changes to the web and Android clients. The local verification used synthetic accounts and locations. No hosted database changes are part of that verification.

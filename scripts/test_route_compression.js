@@ -20,7 +20,8 @@ import {
     getLocalCommunityRoutes,
     getNearbyCommunityRoutes,
     recordRouteEffort,
-    getRouteLeaderboard
+    getRouteLeaderboard,
+    setCommunityAccess
 } from '../src/utils/supabase.js';
 import { detectRegionalZone, alignTrackElevation, ElevationCache } from '../src/utils/elevationService.js';
 
@@ -290,6 +291,7 @@ async function runTests() {
     const uploads = [];
     try {
         await Preferences.set({ key: 'raid_sharing_consent', value: 'true' });
+        setCommunityAccess(true);
         Math.random = () => 0.5;
         supabase.from = table => ({
             insert: async rows => {

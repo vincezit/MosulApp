@@ -117,7 +117,7 @@
       features: [
         {
           title: 'How route trimming works',
-          body: 'Mosul removes points within a randomized 200–400 m radius around each endpoint, including points where a loop returns to that area. The remaining route is public.'
+          body: 'Mosul removes points within a randomized 200–400 m radius around each endpoint, including points where a loop returns to that area. Approved members can see the remaining route.'
         },
         {
           title: 'Race Local Course Records',
@@ -237,7 +237,7 @@
       intro:
         'Stay motivated with RPG-style rank progression, monthly Raid Bosses, private friend battles, and opt-in local Gym Clans—all designed with strict stranger privacy by default.',
       tryLive:
-        'Open Social to see the consent screen. Cloud sync and joining a clan are disabled in the demo.',
+        'Open Social to see how to request access. The organizer approves each public ID. Cloud sync and joining a clan are disabled in the demo.',
       whereTitle: 'Where Everything Lives in Social',
       whereItems: [
         {
@@ -359,7 +359,7 @@
       tableHeaders: ['Option', 'What It Saves / Does', 'Best Used For'],
       tableRows: [
         ['On-Device Storage', 'Stores all workouts locally (no tracking or forced cloud login)', 'Everyday offline gym & run logging'],
-        ['Opt-In Social Sync', 'Disabled until you explicitly consent in Social', 'Joining Leagues, Friends & Gym Clans when ready'],
+        ['Opt-In Social Sync', 'Requires your consent and manual approval', 'Joining Leagues, Friends & Gym Clans when ready'],
         ['JSON Backup Export', 'Exports training logs & programs (without private identity keys)', 'Quick local backups or moving training history'],
         ['Encrypted Account Transfer', 'Seals your identity & friend keys behind your chosen passphrase', 'Switching to a new phone without losing your Social account'],
         ['Delete Account & Wipe', 'Removes cloud social data first, then clears local storage', 'Starting completely fresh or permanent account removal']

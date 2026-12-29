@@ -387,6 +387,64 @@ BEGIN
 END $$;
 
 
+-- Approval follows the verified profile key across Auth session recovery.
+-- Existing real accounts enter review once. Never reset a moderator's decision.
+CREATE UNIQUE INDEX IF NOT EXISTS mosul_profile_key_fk ON public.profiles(pubkey);
+CREATE TABLE IF NOT EXISTS public.community_memberships (
+    pubkey text PRIMARY KEY REFERENCES public.profiles(pubkey) ON DELETE CASCADE,
+    status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','approved','rejected','suspended')),
+    requested_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE public.community_memberships ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.community_memberships FROM PUBLIC, anon, authenticated;
+INSERT INTO public.community_memberships(pubkey)
+SELECT pubkey FROM public.profiles WHERE pubkey !~ '^00000000'
+ON CONFLICT DO NOTHING;
+
+CREATE OR REPLACE FUNCTION private.approved_member(pk text)
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+    SELECT EXISTS (SELECT 1 FROM public.community_memberships m
+                   WHERE m.pubkey = pk AND m.status = 'approved')
+$$;
+
+CREATE OR REPLACE FUNCTION private.approved_session()
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+    SELECT EXISTS (
+        SELECT 1 FROM public.profiles p
+        WHERE (p.id = auth.uid() OR p.pubkey = lower(trim(auth.jwt()->'user_metadata'->>'pubkey')))
+          AND private.approved_member(p.pubkey) AND public.is_pubkey_owner(p.pubkey))
+$$;
+REVOKE ALL ON FUNCTION private.approved_session(), private.approved_member(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION private.approved_session(), private.approved_member(text) TO authenticated;
+
+-- The only registration path. Reuse the normal profile trigger for credential
+-- binding. No caller-supplied name, workout data or approval state is accepted.
+CREATE OR REPLACE FUNCTION public.request_community_membership(p_pubkey text)
+RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+DECLARE
+    pk text := lower(trim(p_pubkey));
+    decision text;
+BEGIN
+    IF pk IS NULL OR pk !~ '^[0-9a-f]{64}$' OR pk ~ '^00000000' THEN
+        RAISE EXCEPTION 'Invalid account key';
+    END IF;
+    PERFORM 1 FROM auth.users WHERE id = auth.uid() FOR KEY SHARE;
+    IF NOT FOUND THEN RAISE EXCEPTION 'Authentication required'; END IF;
+    IF NOT EXISTS (SELECT 1 FROM public.profiles p WHERE p.pubkey = pk) THEN
+        INSERT INTO public.profiles(id,pubkey,name,stats_payload)
+        VALUES (auth.uid(),pk,'Lifter','{}'::jsonb) ON CONFLICT DO NOTHING;
+    END IF;
+    IF NOT public.is_pubkey_owner(pk) THEN RAISE EXCEPTION 'Forbidden'; END IF;
+    SELECT m.status INTO decision FROM public.community_memberships m WHERE m.pubkey = pk;
+    IF NOT FOUND THEN
+        INSERT INTO public.community_memberships(pubkey) VALUES (pk) ON CONFLICT DO NOTHING;
+        SELECT m.status INTO decision FROM public.community_memberships m WHERE m.pubkey = pk;
+    END IF;
+    RETURN decision;
+END $$;
+REVOKE ALL ON FUNCTION public.request_community_membership(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.request_community_membership(text) TO authenticated;
+
 CREATE OR REPLACE FUNCTION private.profile_exists(pk text)
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
     SELECT EXISTS (SELECT 1 FROM public.profiles WHERE pubkey = lower(trim(pk)))
@@ -404,7 +462,7 @@ $$;
 CREATE OR REPLACE FUNCTION private.can_request(sender text, recipient text)
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
     SELECT public.is_pubkey_owner(sender) AND NOT private.pair_blocked(sender, recipient)
-       AND EXISTS (SELECT 1 FROM public.profiles WHERE pubkey = lower(trim(recipient)))
+       AND private.approved_member(lower(trim(recipient)))
 $$;
 CREATE OR REPLACE FUNCTION private.are_friends(a text, b text)
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
@@ -474,6 +532,7 @@ BEGIN
             'Authors can delete pending community_exercises',
             'Authors can update pending community_exercises',
             'Public community_exercises insert',
+            'Members community_exercises read',
             'Public community_exercises read',
             'Public community_exercises update'
         ]),
@@ -482,6 +541,7 @@ BEGIN
             'Creators can delete own community_routes',
             'Creators can update own community_routes',
             'Public community_routes insert',
+            'Members community_routes read',
             'Public community_routes read',
             'Public community_routes update'
         ]),
@@ -515,6 +575,7 @@ BEGIN
         ('route_efforts', ARRAY[
             'Authenticated users can insert own route_efforts',
             'Public route_efforts insert',
+            'Members route_efforts read',
             'Public route_efforts read',
             'Users can delete own route_efforts'
         ]),
@@ -524,12 +585,15 @@ BEGIN
     ) AS expected(table_name, known_policies) LOOP
         FOR existing_policy IN SELECT policyname FROM pg_policies
             WHERE schemaname = 'public' AND tablename = rel.table_name LOOP
-            IF NOT existing_policy = ANY(rel.known_policies) THEN
+            IF existing_policy <> 'Approved session required' AND NOT existing_policy = ANY(rel.known_policies) THEN
                 RAISE EXCEPTION 'Review unexpected policy % on % before upgrade', existing_policy, rel.table_name;
             END IF;
             EXECUTE format('DROP POLICY %I ON public.%I', existing_policy, rel.table_name);
         END LOOP;
         EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', rel.table_name);
+        EXECUTE format('CREATE POLICY "Approved session required" ON public.%I AS RESTRICTIVE
+            FOR ALL TO authenticated USING ((SELECT private.approved_session()))
+            WITH CHECK ((SELECT private.approved_session()))', rel.table_name);
         EXECUTE format('REVOKE ALL ON public.%I FROM PUBLIC, anon, authenticated', rel.table_name);
         SELECT string_agg(quote_ident(attname), ', ') INTO all_columns
         FROM pg_attribute WHERE attrelid = format('public.%I', rel.table_name)::regclass
@@ -646,12 +710,6 @@ END $$;
 -- Harden profiles RLS
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Users can insert own profile" ON public.profiles;
-CREATE POLICY "Users can insert own profile"
-ON public.profiles
-FOR INSERT
-TO authenticated
-WITH CHECK (id = auth.uid());
-
 DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
 CREATE POLICY "Users can update own profile"
 ON public.profiles
@@ -989,7 +1047,7 @@ DECLARE
     m_med NUMERIC;
 BEGIN
     PERFORM 1 FROM public.profiles WHERE pubkey = caller_pk FOR KEY SHARE;
-    IF NOT FOUND OR NOT public.is_pubkey_owner(caller_pk) THEN
+    IF NOT FOUND OR NOT public.is_pubkey_owner(caller_pk) OR NOT private.approved_member(caller_pk) THEN
         RAISE EXCEPTION 'Unauthorized voter session';
     END IF;
     IF clean_vote NOT IN ('approve', 'reject') THEN
@@ -1231,20 +1289,19 @@ USING (public.is_pubkey_owner(user_id));
 -- The caller can see the returned new row during INSERT ... RETURNING even
 -- though a STABLE function cannot see that row in the statement snapshot.
 CREATE POLICY "Owners and friends read profiles" ON public.profiles FOR SELECT TO authenticated
-USING ((id = auth.uid() AND private.live_session()) OR private.can_read_profile(pubkey));
+USING ((id = auth.uid() AND private.live_session()) OR (private.approved_member(pubkey) AND private.can_read_profile(pubkey)));
 CREATE POLICY "Owners and friends read standings" ON public.league_standings FOR SELECT TO authenticated
-USING (private.can_read_profile(pubkey));
+USING (private.approved_member(pubkey) AND private.can_read_profile(pubkey));
 GRANT SELECT (id,pubkey,name,stats_payload,updated_at,level,power_score,league_tier,is_gym_visible,gym_avatar_state),
-      INSERT (id,pubkey,name,stats_payload,updated_at,level,power_score,league_tier,is_gym_visible,gym_avatar_state,gym_id,gym_name),
       UPDATE (id,pubkey,name,stats_payload,updated_at,level,power_score,league_tier,is_gym_visible,gym_avatar_state,gym_id,gym_name)
 ON public.profiles TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.league_standings, public.friend_requests,
     public.user_blocks, public.community_routes, public.community_exercises TO authenticated;
 GRANT SELECT, INSERT, DELETE ON public.route_efforts TO authenticated;
-GRANT SELECT ON public.community_routes, public.route_efforts, public.community_exercises TO anon;
-CREATE POLICY "Public community_routes read" ON public.community_routes FOR SELECT USING (true);
-CREATE POLICY "Public route_efforts read" ON public.route_efforts FOR SELECT USING (true);
-CREATE POLICY "Public community_exercises read" ON public.community_exercises FOR SELECT USING (true);
+-- All community reads also require the restrictive membership policy.
+CREATE POLICY "Members community_routes read" ON public.community_routes FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Members route_efforts read" ON public.route_efforts FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Members community_exercises read" ON public.community_exercises FOR SELECT TO authenticated USING (true);
 
 -- Never publish raw profile or standings rows. In particular, DELETE events
 -- cannot apply a per-viewer field projection. Clients poll masked standings.
@@ -1253,7 +1310,7 @@ DECLARE
     tbl text;
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_publication WHERE pubname = 'supabase_realtime') THEN
-        FOREACH tbl IN ARRAY ARRAY['profiles','league_standings'] LOOP
+        FOREACH tbl IN ARRAY ARRAY['profiles','league_standings','community_memberships'] LOOP
             IF EXISTS (SELECT 1 FROM pg_publication_tables WHERE pubname = 'supabase_realtime'
                        AND schemaname = 'public' AND tablename = tbl) THEN
                 EXECUTE format('ALTER PUBLICATION supabase_realtime DROP TABLE public.%I', tbl);
@@ -1288,6 +1345,7 @@ DECLARE
     term text := lower(trim(coalesce(p_search, '')));
 BEGIN
     IF NOT public.is_pubkey_owner(viewer) THEN RAISE EXCEPTION 'Forbidden'; END IF;
+    IF NOT private.approved_member(viewer) THEN RAISE EXCEPTION 'Approval required'; END IF;
     RETURN QUERY
     WITH visible_profiles AS (
         SELECT p.pubkey, private.visible_handle(viewer, p.pubkey, p.is_gym_visible, p.name) AS handle,
@@ -1301,7 +1359,7 @@ BEGIN
                  THEN p.gym_name::text END AS permitted_gym_name,
             p.is_gym_visible
         FROM public.profiles p JOIN public.profiles me ON me.pubkey = viewer
-        WHERE NOT private.pair_blocked(viewer,p.pubkey)
+        WHERE (p.pubkey ~ '^00000000' OR private.approved_member(p.pubkey)) AND NOT private.pair_blocked(viewer,p.pubkey)
     )
     SELECT v.pubkey, v.handle, v.score, v.league_tier,
         jsonb_build_object('level',v.level,'powerScore',v.score,'monthlyPowerScore',v.score,'leagueTier',v.league_tier,
@@ -1334,10 +1392,11 @@ DECLARE
     viewer text := lower(trim(p_self_pubkey));
 BEGIN
     IF NOT public.is_pubkey_owner(viewer) THEN RAISE EXCEPTION 'Forbidden'; END IF;
+    IF NOT private.approved_member(viewer) THEN RAISE EXCEPTION 'Approval required'; END IF;
     RETURN QUERY SELECT l.pubkey,l.month_id,private.visible_handle(viewer,p.pubkey,p.is_gym_visible,p.name),
         l.league_tier,l.points,l.prev_month_points,l.species_icon,l.rank_name,l.logo_id,l.updated_at
     FROM public.league_standings l JOIN public.profiles p ON p.pubkey = lower(l.pubkey)
-    WHERE l.month_id = p_month_id AND NOT private.pair_blocked(viewer,p.pubkey)
+    WHERE l.month_id = p_month_id AND private.approved_member(p.pubkey) AND NOT private.pair_blocked(viewer,p.pubkey)
     ORDER BY l.points DESC,l.pubkey
     LIMIT least(200,greatest(1,coalesce(p_limit,100))) OFFSET greatest(0,coalesce(p_offset,0));
 END $$;

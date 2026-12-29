@@ -114,6 +114,7 @@ async function resetLocalState({ consent = true, pubkey = null, secret = null, m
     memLocalStorage.clear();
     clearIdentityCache();
     if (consent) {
+        sbModule.setCommunityAccess(true);
         await Preferences.set({ key: 'raid_sharing_consent', value: 'true' });
     }
     if (pubkey || secret || mirroredSession) {

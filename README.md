@@ -192,7 +192,7 @@ Mosul executes **100% of its physiological, numerical, 3D WebGL, and geospatial 
 
 ## Local-First & Zero-Trust Security Guarantees
 
-- **Strict Consent & Zero-Leakage Telemetry:** No network requests or anonymous Supabase Auth sessions initialize until explicit user opt-in (`raid_sharing_consent === 'true'`). Raw workout logs, notes, and demographics are stripped client-side (`sanitizeStatsPayload`) and rejected server-side by PostgreSQL triggers.
+- **Community access** requires opt-in and manual approval. New requests create a minimal profile. Only approved members can sync stats and access community content. See [member approval and rollout](./SECURITY_ROLLOUT.md#community-approval).
 - **Strict Content Security Policy (CSP):** Both the walkthrough and production surfaces enforce strict CSP boundaries (`default-src 'self'; script-src 'self'; object-src 'none'`).
 - **Two-Tier Backups:** Portable JSON exports strip all credentials and session tokens; encrypted account transfers embed `pubkey` + `claim_secret` inside WebCrypto **`PBKDF2-SHA256` (310,000 iterations) + `AES-256-GCM`** envelopes restored via a crash-recoverable two-phase commit.
 - **Documentation:** See [`PRIVACY_POLICY.md`](./PRIVACY_POLICY.md) and [`SECURITY_ROLLOUT.md`](./SECURITY_ROLLOUT.md).

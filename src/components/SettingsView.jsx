@@ -10,7 +10,7 @@ import { TimeInput } from './ui/TimeInput';
 import { REST_PRESETS } from '../utils/fatigue/biologicalBudgets';
 import { AICoachSection } from './AICoachSection';
 
-export function SettingsView({ logs, historicalLogs = [], program = {}, deleteLog, handleExport, handleImport, onReset, onResetProgram, onRecalibrate, onApplyOutlierFixes, onErase1eRMHistory, currentGoal, currentUltra, currentPeak, currentPeakType, onUpdateGoal, user1RM, userRunProfile, currentUserName, onUpdateProfile, fatigueEnabled, setFatigueEnabled, weightSuggestionsEnabled, setWeightSuggestionsEnabled, preferredRestSec = null, setPreferredRestSec = null, disableDailyCheckin, onToggleDailyCheckin, hasSocialConsent, onGrantSocialConsent, onDeclineSocialConsent, deleting, deletionPending, mheStates = {}, fatigueParams = {}, fatiguePools = null, systemicFatigue = null, dailyReadiness = null, kBase = 36, userBodyweight = 75, userAge = 25, userSex = 'M', expLevel = 'int', onApplyImportedProgram, onSaveProgramTemplate }) {
+export function SettingsView({ logs, historicalLogs = [], program = {}, deleteLog, handleExport, handleImport, onReset, onResetProgram, onRecalibrate, onApplyOutlierFixes, onErase1eRMHistory, currentGoal, currentUltra, currentPeak, currentPeakType, onUpdateGoal, user1RM, userRunProfile, currentUserName, onUpdateProfile, fatigueEnabled, setFatigueEnabled, weightSuggestionsEnabled, setWeightSuggestionsEnabled, preferredRestSec = null, setPreferredRestSec = null, disableDailyCheckin, onToggleDailyCheckin, hasSocialConsent, membershipStatus, onGrantSocialConsent, onDeclineSocialConsent, deleting, deletionPending, mheStates = {}, fatigueParams = {}, fatiguePools = null, systemicFatigue = null, dailyReadiness = null, kBase = 36, userBodyweight = 75, userAge = 25, userSex = 'M', expLevel = 'int', onApplyImportedProgram, onSaveProgramTemplate }) {
     const [modalConfig, setModalConfig] = useState(null);
     const [showOutlierScanner, setShowOutlierScanner] = useState(false);
     const [showPrivacyModal, setShowPrivacyModal] = useState(false);
@@ -213,16 +213,16 @@ export function SettingsView({ logs, historicalLogs = [], program = {}, deleteLo
                             <h2 className="text-lg font-black text-white uppercase tracking-tight">Community & Social Arena</h2>
                         </div>
                         <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg border ${
-                            hasSocialConsent 
+                            hasSocialConsent && membershipStatus === 'approved'
                                 ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30' 
                                 : 'text-slate-400 bg-slate-800 border-slate-700'
                         }`}>
-                            {deleting ? 'Deleting…' : deletionPending ? 'Deletion pending' : hasSocialConsent ? 'Active' : 'Disabled'}
+                            {deleting ? 'Deleting…' : deletionPending ? 'Deletion pending' : hasSocialConsent ? (membershipStatus === 'approved' ? 'Active' : membershipStatus) : 'Disabled'}
                         </span>
                     </div>
 
                     <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                        Community sync shares your public ID, level, scores and rank. Friends can see your name, avatar, physique, lift estimates and relative strength, which can reveal approximate bodyweight. Friend requests show your name. Gym visibility makes your name searchable and shows your gym to other visible members of that gym.
+                        Requesting access sends your public ID for manual approval. Once approved, Community sync shares your public ID, level, scores and rank. Friends can see your name, avatar, physique, lift estimates and relative strength, which can reveal approximate bodyweight. Friend requests show your name. Gym visibility makes your name searchable and shows your gym to other visible members of that gym.
                     </p>
                     {deletionPending && (
                         <div role="status" className="mb-4 text-xs text-amber-300">
@@ -237,7 +237,7 @@ export function SettingsView({ logs, historicalLogs = [], program = {}, deleteLo
                         <div className="pr-4">
                             <div className="text-sm font-bold text-white">Community Features & Cloud Sync</div>
                             <div className="text-[11px] text-slate-400 mt-0.5">
-                                {hasSocialConsent ? 'Disable to opt out, remove cloud profile, and disable all animations' : 'Enable to join leagues, rivalries, and community leaderboards'}
+                                {hasSocialConsent ? 'Disable to withdraw and delete your cloud account' : 'Enable to request community access'}
                             </div>
                         </div>
                         <button
@@ -642,7 +642,7 @@ This application will remain free and open forever.`}
                             <div>
                                 <h4 className="font-bold text-white uppercase tracking-wider text-sm mb-2 text-blue-400">2. Lawful Basis & Explicit Consent (GDPR Art. 6 & Art. 7)</h4>
                                 <p>
-                                    Cloud synchronization for Mosul Community (leaderboards, gym clans, friend rivalries, and community exercise/route sharing) is <strong>strictly opt-in</strong> based on your explicit consent (GDPR Art. 6(1)(a)). You may withdraw your consent at any time in <strong>Settings &rarr; Community &amp; Social Arena</strong>. Withdrawing consent stops new community sync and requests account deletion. If confirmation fails, keep the app installed and retry in Settings.
+                                    Access requires manual approval. Cloud synchronization for Mosul Community (leaderboards, gym clans, friend rivalries, and community exercise/route sharing) is <strong>strictly opt-in</strong> based on your explicit consent (GDPR Art. 6(1)(a)). You may withdraw your consent at any time in <strong>Settings &rarr; Community &amp; Social Arena</strong>. Withdrawing consent stops new community sync and requests account deletion. If confirmation fails, keep the app installed and retry in Settings.
                                 </p>
                             </div>
 

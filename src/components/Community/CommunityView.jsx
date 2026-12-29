@@ -672,10 +672,10 @@ TIMESTAMP:     ${new Date().toISOString()}
                         </p>
                         <p className="font-bold text-white mb-2">Data Sharing Summary:</p>
                         <ul className="list-disc pl-5 space-y-2 text-slate-400">
-                            <li>Members see your public ID, level, score and rank. Friend requests show your name.</li>
+                            <li>Your public ID goes to the organizer for manual approval. After approval, members see your public ID, level, score and rank. Friend requests show your name.</li>
                             <li>Friends see your name, avatar, physique, lift estimates and relative strength. Together these can reveal approximate bodyweight.</li>
                             <li>Gym visibility makes your name searchable. Visible members of the same gym can see your gym affiliation.</li>
-                            <li>Published routes, efforts and exercise submissions are public.</li>
+                            <li>Approved members can see shared routes, efforts and exercise submissions.</li>
                             <li>You can withdraw consent or permanently erase your cloud profile at any time in Settings.</li>
                         </ul>
                     </div>

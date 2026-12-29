@@ -34,10 +34,14 @@ async function rows(statement, params = []) {
 
 async function register(index, name) {
     await login(index);
-    return rows(`INSERT INTO public.profiles(id,pubkey,name,stats_payload)
-        VALUES ($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET name = excluded.name
-        RETURNING pubkey`, [ids[index], keys[index], name,
-        JSON.stringify({name,level:2,user1RM:{test:125},gym_avatar_state:{private:true}})]);
+    const status = await rows('SELECT request_community_membership($1) AS status',[keys[index]]);
+    if (status[0].status === 'pending') {
+        await admin();
+        await rows("UPDATE community_memberships SET status='approved' WHERE pubkey=$1",[keys[index]]);
+        await login(index);
+    }
+    return rows('UPDATE profiles SET name=$2, stats_payload=$3 WHERE pubkey=$1 RETURNING pubkey',
+        [keys[index], name, JSON.stringify({name,level:2,user1RM:{test:125},gym_avatar_state:{private:true}})]);
 }
 
 async function createDatabase() {
@@ -58,10 +62,8 @@ async function run() {
     await db.exec(sql);
     const check = await readFile(new URL('./check_mosul_deployment.sql', import.meta.url), 'utf8');
     const baseline = await rows(check);
-    assert.equal(baseline.length, 11);
+    assert.equal(baseline.length, 13);
     assert.deepEqual(baseline.filter(r => r.status === 'REVIEW'), []);
-    assert.deepEqual(baseline.filter(r => r.status === 'PUBLIC BY DESIGN').map(r => r.object_name),
-        ['community_exercises', 'community_routes', 'route_efforts']);
     await db.exec('BEGIN; ALTER TABLE public.profiles DISABLE ROW LEVEL SECURITY');
     assert.deepEqual((await rows(check)).filter(r => r.status === 'REVIEW').map(r => r.object_name), ['profiles']);
     await db.exec('ROLLBACK');
@@ -260,6 +262,8 @@ async function runLegacyUpgrade() {
     assert.deepEqual(await rows("SELECT tablename FROM pg_publication_tables WHERE pubname='supabase_realtime'"), [{ tablename:'friend_requests' }]);
     await db.exec(sql);
     assert.deepEqual((await rows('SELECT updated_at FROM profiles WHERE id=$1', [ids[0]]))[0].updated_at, upgraded.updated_at);
+    assert.deepEqual(await rows("SELECT DISTINCT status FROM community_memberships"), [{status:'pending'}]);
+    await db.exec("UPDATE community_memberships SET status='approved'");
     await login(3,0,'incorrect-fixture');
     assert.deepEqual(await rows('SELECT is_pubkey_owner($1) AS ok', [keys[0]]), [{ ok:false }]);
     await login(3,0);
@@ -331,7 +335,61 @@ async function runJuryUpgrade() {
     console.log('PASS all 25 legacy jury records, hold enforcement, account removal and rerun');
 }
 
+async function testMembership() {
+    await db.exec(sql);
+    const request = async (index = 0) => (await rows('SELECT request_community_membership($1) AS status',[keys[index]]))[0].status;
+    await login(0);
+    assert.equal(await request(), 'pending');
+    await assert.rejects(rows("UPDATE community_memberships SET status='approved'"));
+    await assert.rejects(rows('SELECT * FROM community_memberships'));
+    await assert.rejects(request(1));
+    await admin();
+    assert.deepEqual(await rows('SELECT name,stats_payload FROM profiles'), [{ name:'Lifter', stats_payload:{} }]);
+    await register(1, 'Second member');
+    assert.deepEqual(await rows('SELECT pubkey FROM get_masked_profiles($1)',[keys[1]]),[{pubkey:keys[1]}]);
+    await admin();
+    await db.exec("SET ROLE anon");
+    for (const table of ['community_routes','route_efforts','community_exercises','community_memberships']) {
+        await assert.rejects(rows('SELECT * FROM '+table));
+    }
+    await assert.rejects(request());
+    for (const state of ['pending','approved','suspended','rejected']) {
+        await admin();
+        await rows('UPDATE community_memberships SET status=$1 WHERE pubkey=$2',[state,keys[0]]);
+        if (state === 'suspended') await db.exec(sql);
+        await login(0);
+        assert.equal(await request(), state);
+        if (state === 'approved') {
+            assert.equal((await rows('SELECT * FROM get_masked_profiles($1)',[keys[0]])).length,2);
+            await rows("INSERT INTO community_exercises(id,name,submitted_by,voters) VALUES ('test1','Test lift',$1,ARRAY[$1])",[keys[0]]);
+            assert.equal((await rows('SELECT * FROM community_exercises')).length,1);
+            continue;
+        }
+        for (const table of ['profiles','friend_requests','community_exercises','community_routes','route_efforts','league_standings','user_blocks']) {
+            assert.deepEqual(await rows('SELECT 1 FROM '+table),[]);
+        }
+        assert.deepEqual(await rows("UPDATE profiles SET name='hidden' RETURNING pubkey"),[]);
+        await assert.rejects(rows('SELECT * FROM get_masked_profiles($1)',[keys[0]]),/Approval required/);
+        await assert.rejects(rows("SELECT * FROM get_masked_league_standings($1,'2026-12')",[keys[0]]),/Approval required/);
+        await assert.rejects(rows("SELECT cast_exercise_jury_vote('test1','approve')"),/Unauthorized voter/);
+        await assert.rejects(rows("INSERT INTO friend_requests(sender_pubkey,receiver_pubkey) VALUES ($1,$2)",[keys[0],keys[1]]));
+    }
+    await login(2,0,'incorrect');
+    await assert.rejects(request());
+    await login(0);
+    assert.equal((await rows('SELECT delete_my_cloud_account($1) AS ok',[keys[0]]))[0].ok,true);
+    await login(3);
+    assert.equal(await request(3),'pending');
+    assert.equal((await rows('SELECT delete_my_cloud_account($1) AS ok',[keys[3]]))[0].ok,true);
+    await admin();
+    assert.deepEqual(await rows('SELECT pubkey FROM community_memberships'),[{pubkey:keys[1]}]);
+    console.log('PASS membership review, access transitions, rerun and deletion');
+}
+
 try {
+    await createDatabase();
+    await testMembership();
+    await db.close();
     await createDatabase();
     await run();
     await db.close();

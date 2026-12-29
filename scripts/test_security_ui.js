@@ -12,6 +12,8 @@ const browser = await puppeteer.launch({ headless: true, args: ['--disable-backg
 const page = await browser.newPage();
 const errors = [];
 const requests = [];
+let membership = null;
+const communityCalls = [];
 const mime = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', json: 'application/json' };
 try {
     page.setDefaultTimeout(12000);
@@ -22,6 +24,23 @@ try {
         const url = new URL(request.url());
         if (url.origin !== origin) {
             requests.push(url.hostname);
+            if (membership && url.hostname.endsWith('.supabase.co')) {
+                const headers = { 'Access-Control-Allow-Origin': origin,
+                    'Access-Control-Allow-Headers': request.headers()['access-control-request-headers'] || '*',
+                    'Access-Control-Allow-Methods': 'POST, GET, PATCH, OPTIONS' };
+                const respond = data => request.respond({ status: 200, contentType: 'application/json', headers, body: JSON.stringify(data) });
+                if (request.method() === 'OPTIONS') return respond({});
+                communityCalls.push(url.pathname);
+                if (url.pathname === '/auth/v1/signup') return respond({
+                    access_token: 'fixture', refresh_token: 'fixture', token_type: 'bearer', expires_in: 3600,
+                    user: { id: '10000000-0000-0000-0000-000000000001', user_metadata: { pubkey: pk, claim_secret: password } }
+                });
+                if (url.pathname.endsWith('/rpc/request_community_membership')) {
+                    assert.deepEqual(JSON.parse(request.postData()), { p_pubkey: pk });
+                    return respond(membership);
+                }
+                return respond([]);
+            }
             return request.respond({ status: 403, contentType: 'application/json',
                 headers: { 'Access-Control-Allow-Origin': origin }, body: '{"message":"Offline fixture"}' });
         }
@@ -77,6 +96,28 @@ try {
     assert.equal((await readBackupJSON(transfer, phrase)).identity.supabaseKeys.password, password);
     await click('OK');
     assert.ok(!requests.some(host => host.endsWith('.supabase.co')));
+    membership = 'pending';
+    await page.click('#nav-tab-social');
+    await click('I Agree, Connect Me');
+    const waitForText = text => page.waitForFunction(t => document.body.textContent.includes(t), {}, text);
+    await waitForText('Awaiting approval');
+    await waitForText(pk);
+    membership = 'rejected';
+    await click('Check status');
+    await waitForText('Request declined');
+    assert.ok(communityCalls.every(path => path.endsWith('/signup') || path.endsWith('/request_community_membership')));
+    membership = 'approved';
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.waitForFunction(() => !document.body.textContent.includes('Request declined'));
+    await settings();
+    await page.waitForFunction(() => [...document.querySelectorAll('span')].some(s => s.textContent === 'Active'));
+    membership = 'suspended';
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await page.click('#nav-tab-social');
+    await waitForText('Access suspended');
+    console.log('PASS membership request, decline, automatic approval refresh and suspension');
+    membership = null;
+    await settings();
     await click('Delete Account & Wipe All Data');
     await click('WIPE & DELETE ALL');
     await page.waitForFunction(() => document.body.textContent.includes('Retry account deletion'));

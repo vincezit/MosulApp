@@ -15,7 +15,7 @@ globalThis.fetch = () => { throw new Error('Tests must stay offline'); };
 const { Preferences } = await import('@capacitor/preferences');
 const { storage, createProtectedStore } = await import('../src/utils/storage.js');
 const {
-    supabase, hasSocialConsent, isCloudDeletionPending, deleteCloudAccount, clearIdentityCache,
+    supabase, setCommunityAccess, hasSocialConsent, isCloudDeletionPending, deleteCloudAccount, clearIdentityCache,
     getIdentity, getLocalPubkey, publishStats, hasPendingGymRemoval, prepareIdentityRestore,
     getGymClan, getOwnGym, searchProfiles, getTierLifters, syncFriends, fetchFriendGymState
 } = await import('../src/utils/supabase.js');
@@ -53,6 +53,7 @@ const newAccount = async () => {
     await storage.set(credentials);
     active = { ...tokens, user };
     await consent(true);
+    setCommunityAccess(true);
     assert.equal(await getIdentity(), pk);
 };
 
@@ -143,6 +144,8 @@ assert.equal(await publishStats(stats, null, false), false);
 assert.equal(hasPendingGymRemoval(), true);
 assert.equal(localStorage.getItem('pwa_gym_details'), null);
 clearIdentityCache();
+assert.equal(await hasSocialConsent(), false);
+setCommunityAccess(true);
 failWrite = false;
 assert.equal(await publishStats(stats), true);
 assert.equal(hasPendingGymRemoval(), false);

@@ -29,7 +29,7 @@ import { compileStats, calculateTotalXP } from './utils/gamification';
 import { calculateLevel } from './utils/XPUtils';
 import { getCurrentLeagueTier } from './utils/leagueSystem';
 import { Warehouse } from 'lucide-react';
-import { hasSocialConsent as sharingAllowed, isCloudDeletionPending, hasPendingGymRemoval, publishStats, syncMyLeagueStanding, updateCloudProfileName, syncFriends, deleteCloudAccount, getIdentity, getLocalPubkey, syncFriendships, getPendingFriendRequests, respondFriendRequest, clearIdentityCache, prepareIdentityRestore, subscribeFriendRequests, getPendingCommunityExercises } from './utils/supabase';
+import { hasCommunityOptIn as sharingAllowed, isCloudDeletionPending, hasPendingGymRemoval, publishStats, syncMyLeagueStanding, updateCloudProfileName, syncFriends, deleteCloudAccount, getIdentity, getLocalPubkey, syncFriendships, getPendingFriendRequests, respondFriendRequest, clearIdentityCache, prepareIdentityRestore, subscribeFriendRequests, getPendingCommunityExercises } from './utils/supabase';
 import { GOALS, STRENGTH_TEMPLATES, CORE_EXERCISES } from './utils/constants';
 import { isSimulatedPubkey } from './utils/simulatedLifters';
 import { publicUrl } from './utils/publicUrl';
@@ -67,7 +67,8 @@ const MyGymTab = React.lazy(() => import('./components/Community/MyGymTab'));
 const BiologicalDebugPanel = import.meta.env.DEV
     ? React.lazy(() => import('./components/dev/BiologicalDebugPanel'))
     : null;
-import { SocialConsentModal } from './components/Community/SocialConsentModal';
+import { MembershipStatus } from './components/Community/MembershipStatus';
+import { useMembership } from './components/Community/useMembership';
 import { FriendRequestModal } from './components/Community/FriendRequestModal';
 import { AppModal } from './components/ui/AppModal';
 import { Preferences } from '@capacitor/preferences';
@@ -265,9 +266,19 @@ function App() {
     const [dbConsent, setDbConsent] = useState(false);
     const [dbConsentVersion, setDbConsentVersion] = useState(1);
     const [hasSeenLibrary, setHasSeenLibrary] = useState(false);
-    const [hasSocialConsent, setHasSocialConsent] = useState(false);
+    const [communityOptIn, setCommunityOptIn] = useState(false);
     const [deletionPending, setDeletionPending] = useState(false);
     const [deleting, setDeleting] = useState(false);
+    const checkMembership = communityOptIn && isLoaded && !isDemoMode && !deleting && !deletionPending;
+    const [membership, refreshMembership] = useMembership(checkMembership);
+    const hasSocialConsent = checkMembership && membership.status === 'approved';
+    useEffect(() => {
+        if (!hasSocialConsent) {
+            setPendingFriendRequests([]);
+            setViewingFriendGym(null);
+            setFriendsStats({});
+        }
+    }, [hasSocialConsent]);
     const [lastAdvanceDate, setLastAdvanceDate] = useState(null); // ISO Date String YYYY-MM-DD
     const lastAdvanceDateRef = useRef(lastAdvanceDate);
     useLayoutEffect(() => { lastAdvanceDateRef.current = lastAdvanceDate; }, [lastAdvanceDate]);
@@ -356,7 +367,7 @@ function App() {
                 if (window.isResetting) return;
                 window.isResetting = true;
                 let deleted = false;
-                setHasSocialConsent(false);
+                setCommunityOptIn(false);
                 setDeleting(true);
                 try {
                     await saveQueueRef.current;
@@ -642,7 +653,7 @@ function App() {
             setUserRunProfile(seed.userRunProfile);
             setPeakXP(seed.peakXP);
             setLifetimeStats(seed.lifetimeStats);
-            setHasSocialConsent(false);
+            setCommunityOptIn(false);
             setIsDbReady(true);
             setIsLoaded(true);
             return;
@@ -656,7 +667,7 @@ function App() {
                 // Initialize consent checking
                 const [sharing, pending] = await Promise.all([sharingAllowed(), isCloudDeletionPending()]);
                 if (isMounted) {
-                    setHasSocialConsent(sharing);
+                    setCommunityOptIn(sharing);
                     setDeletionPending(pending);
                 }
 
@@ -3612,7 +3623,7 @@ TIMESTAMP:     ${new Date().toISOString()}
             }
             if (backup.identity) {
                 const { value } = await Preferences.get({ key: 'raid_sharing_consent' }).catch(() => ({}));
-                setHasSocialConsent(value === 'true');
+                setCommunityOptIn(value === 'true');
             }
             window.isRestoringBackup = false;
             window.isResetting = false;
@@ -4807,41 +4818,13 @@ TIMESTAMP:     ${new Date().toISOString()}
             return;
         }
         await Preferences.set({ key: 'raid_sharing_consent', value: 'true' });
-        setHasSocialConsent(true);
-        try {
-            let statsToPublish = userStats;
-            if (!statsToPublish || Object.keys(statsToPublish).length === 0) {
-                const committedLogs = (logsRef.current || logs || []).filter(l => l.status !== 'pending');
-                statsToPublish = compileStats(
-                    committedLogs,
-                    user1RMRef.current || user1RM,
-                    userBodyweight,
-                    userName || 'Lifter',
-                    lifetimeStatsRef.current || lifetimeStats,
-                    program,
-                    currentDay,
-                    peakXPRef.current || peakXP
-                );
-                if (statsToPublish) {
-                    userStatsRef.current = statsToPublish;
-                    setUserStats(statsToPublish);
-                    dbService.updateStats(statsToPublish).catch(() => { });
-                }
-            }
-            if (statsToPublish && Object.keys(statsToPublish).length > 0) {
-                const ok = await publishStats(statsToPublish);
-                if (ok) {
-                    lastPublishedRef.current = buildPublishFingerprint(statsToPublish);
-                }
-            }
-        } catch (err) {
-            console.warn("[SocialConsent] Failed to publish initial stats after consent:", err);
-        }
+        // The normal sync effects publish only after the server approves this ID.
+        setCommunityOptIn(true);
     };
 
     const handleDeclineSocialConsent = async () => {
         if (deleting || window.isResetting) return;
-        setHasSocialConsent(false);
+        setCommunityOptIn(false);
         setDeleting(true);
         const complete = await deleteCloudAccount();
         setDeleting(false);
@@ -5215,7 +5198,8 @@ TIMESTAMP:     ${new Date().toISOString()}
                                 setPreferredRestSec={handleUpdatePreferredRest}
                                 disableDailyCheckin={disableDailyCheckin}
                                 onToggleDailyCheckin={handleToggleDailyCheckin}
-                                hasSocialConsent={hasSocialConsent}
+                                hasSocialConsent={communityOptIn}
+                                membershipStatus={membership.status}
                                 onGrantSocialConsent={handleGrantSocialConsent}
                                 onDeclineSocialConsent={handleDeclineSocialConsent}
                                 deleting={deleting}
@@ -5249,7 +5233,9 @@ TIMESTAMP:     ${new Date().toISOString()}
                                     setView('community');
                                 }}
                             />}
-                            {view === 'community' && <CommunityView
+                            {view === 'community' && communityOptIn && !hasSocialConsent &&
+                                <MembershipStatus membership={membership} onRefresh={refreshMembership} />}
+                            {view === 'community' && (!communityOptIn || hasSocialConsent) && <CommunityView
                                 userStats={userStats}
                                 lifetimeStats={lifetimeStats}
                                 friends={friends}

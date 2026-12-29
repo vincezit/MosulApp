@@ -257,7 +257,7 @@ export async function isCloudDeletionPending() {
     return deletionBlocked || (await Preferences.get({ key: 'cloud_deletion_pending' })).value === 'true';
 }
 
-export async function hasSocialConsent() {
+export async function hasCommunityOptIn() {
     if (identityPaused()) return false;
     try {
         const [consent, pending, restoring] = await Promise.all([
@@ -271,6 +271,30 @@ export async function hasSocialConsent() {
     }
 }
 
+// Consent permits the minimal membership request. Training sync additionally
+// needs a fresh approval for this session. The server independently enforces it.
+let approved = false;
+export function setCommunityAccess(enabled) {
+    approved = enabled === true;
+}
+
+export async function hasSocialConsent() {
+    return approved && await hasCommunityOptIn() && approved;
+}
+
+export async function requestMembership(signal) {
+    if (IS_DEMO_MODE || !await hasCommunityOptIn()) throw new Error('Opt-in required');
+    const pubkey = await getIdentity();
+    if (!pubkey || !isSessionVerified || signal.aborted || !await hasCommunityOptIn()) {
+        throw new Error('Session unavailable');
+    }
+    const { data, error } = await supabase.rpc('request_community_membership', { p_pubkey: pubkey }).abortSignal(signal);
+    if (error || !['pending', 'approved', 'suspended', 'rejected'].includes(data) || !await hasCommunityOptIn()) {
+        throw new Error('Membership unavailable');
+    }
+    return { status: data, pubkey };
+}
+
 function bindAuthPersistenceListener() {
     if (authListenerBound) return;
     authListenerBound = true;
@@ -278,7 +302,7 @@ function bindAuthPersistenceListener() {
         if (identityPaused() || (!session?.refresh_token && event !== 'SIGNED_OUT')) return;
         // Never re-enter the Auth client from its own callback.
         mirrorQueue = mirrorQueue.then(async () => {
-            if (!await hasSocialConsent()) return;
+            if (!await hasCommunityOptIn()) return;
             const current = await storage.get() || {};
             if (identityPaused()) return;
             if (event === 'SIGNED_OUT') {
@@ -533,7 +557,7 @@ export async function getIdentity() {
     if (!localKey || identityPaused()) return null;
     // PRIVACY GUARD: If the user has not explicitly consented to community games,
     // do NOT create an invisible session or touch Supabase auth! Return local pubkey only.
-    const isConsented = await hasSocialConsent();
+    const isConsented = await hasCommunityOptIn();
     if (!isConsented) {
         return cachedPubkey;
     }
@@ -635,7 +659,7 @@ export async function getIdentity() {
 
             // 3. Create permanent anonymous session with embedded pubkey & claim_secret if no session exists
             if (!session) {
-                if (!await hasSocialConsent()) return null;
+                if (!await hasCommunityOptIn()) return null;
                 const { data: anonData, error: anonError } = await supabase.auth.signInAnonymously({
                     options: {
                         data: {
@@ -1007,6 +1031,7 @@ export async function updateCloudProfileName(newName) {
  * 5. Fallback to 'Anonymous Lifter'
  */
 export function clearIdentityCache() {
+    approved = false;
     cachedPubkey = null;
     currentGymId = null;
     isSessionVerified = false;
@@ -2294,6 +2319,7 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
 export function deleteCloudAccount() {
     if (globalThis.isRestoringBackup || globalThis.window?.isRestoringBackup) return Promise.resolve(false);
     if (!deletionPromise) {
+        approved = false;
         deletionBlocked = true;
         deletionPromise = completeCloudDeletion().finally(() => { deletionPromise = null; });
     }

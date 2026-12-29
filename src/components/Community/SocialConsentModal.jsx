@@ -34,7 +34,7 @@ export function SocialConsentModal({ onGrant, onDecline }) {
                             <div className="mt-1 text-blue-400"><Icons.FileText size={24} /></div>
                             <div>
                                 <h4 className="text-white font-bold mb-1">Workout Privacy</h4>
-                                <p className="text-xs text-slate-400">Members see your public ID, level, score and rank. Requests show your name. Friends see your avatar, physique, lifts and relative strength, which can reveal approximate bodyweight. Gym visibility makes your name searchable and shows your gym to visible members of the same gym.</p>
+                                <p className="text-xs text-slate-400">Your public ID goes to the organizer for approval. Approved members see your public ID, level, score and rank. Requests show your name. Friends see your avatar, physique, lifts and relative strength, which can reveal approximate bodyweight. Gym visibility makes your name searchable and shows your gym to visible members of the same gym.</p>
                             </div>
                         </div>
 
@@ -42,7 +42,7 @@ export function SocialConsentModal({ onGrant, onDecline }) {
                             <div className="mt-1 text-indigo-400"><Icons.Zap size={24} /></div>
                             <div>
                                 <h4 className="text-white font-bold mb-1">Automatic Background Sync</h4>
-                                <p className="text-xs text-slate-400">When enabled, your progress and raid boss damage sync automatically after workouts. You can disable this anytime or wipe your cloud profile in Settings.</p>
+                                <p className="text-xs text-slate-400">After approval, your progress and raid boss damage sync automatically after workouts. You can disable this anytime or wipe your cloud profile in Settings.</p>
                             </div>
                         </div>
                     </div>
@@ -53,7 +53,7 @@ export function SocialConsentModal({ onGrant, onDecline }) {
                             onClick={onGrant}
                             className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-black uppercase tracking-widest text-sm rounded-xl transition-all shadow-lg active:scale-[0.98] flex items-center justify-center gap-2"
                         >
-                            Enable Community Sync
+                            Request Community Access
                         </button>
                         <button
                             onClick={onDecline}
